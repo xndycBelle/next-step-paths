@@ -24,10 +24,9 @@
   .sub{color:var(--muted);font-size:15px;}
   .divider{height:1px;background:var(--line);}
 
-  /* hero */
   .hero{padding:72px 0 48px;}
   .hero h1 span{color:var(--accent);}
-  .hero .sub{margin-top:18px;max-width:460px;}
+  .hero .sub{margin-top:18px;max-width:470px;}
   .kicker{display:inline-flex;align-items:center;gap:8px;background:var(--accent-soft);color:var(--accent);
     font-size:12px;padding:5px 12px;border-radius:999px;margin-bottom:22px;}
   .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);}
@@ -39,14 +38,12 @@
   .btn:disabled{opacity:.32;cursor:not-allowed;transform:none;}
   .hero .btn{margin-top:30px;}
 
-  /* pain */
   .pain{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
   .pain .item{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 18px;}
   .pain .num{font-size:12px;color:var(--muted);margin-bottom:10px;font-variant-numeric:tabular-nums;}
   .pain .t{font-weight:600;font-size:15px;margin-bottom:6px;}
   .pain .d{font-size:13px;color:var(--muted);line-height:1.6;}
 
-  /* questions */
   .q{border:1px solid var(--line);background:var(--card);border-radius:var(--radius);
     padding:18px 18px 16px;margin-bottom:12px;}
   .q .qh{display:flex;gap:10px;margin-bottom:14px;}
@@ -54,6 +51,7 @@
     color:var(--muted);font-size:11px;display:flex;align-items:center;justify-content:center;margin-top:3px;
     font-variant-numeric:tabular-nums;}
   .q .qt{font-size:15px;font-weight:500;}
+  .q .qn{font-size:12px;color:#9A948B;margin-top:2px;}
   .opts{display:flex;flex-wrap:wrap;gap:8px;}
   .opt{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 15px;
     font-size:13.5px;color:var(--ink);cursor:pointer;font-family:inherit;
@@ -63,17 +61,30 @@
   .genbar{display:flex;align-items:center;gap:16px;margin-top:24px;}
   .genbar .hint{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;}
 
-  /* result */
   #result{display:none;}
-  .summary{background:var(--accent-soft);border-radius:var(--radius);padding:18px 20px;
-    font-size:14px;color:#0A4E3D;margin-bottom:22px;line-height:1.7;}
-  .summary b{font-weight:600;}
+  .diag{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);
+    border-radius:0 var(--radius) var(--radius) 0;padding:20px 22px;margin-bottom:10px;}
+  .diag .dtag{font-size:11px;letter-spacing:.08em;color:var(--accent);margin-bottom:6px;}
+  .diag .dname{font-size:20px;font-weight:600;line-height:1.4;margin-bottom:8px;}
+  .diag .ddesc{font-size:13.5px;line-height:1.75;color:var(--ink);}
+  .diag .dextra{font-size:13px;line-height:1.7;color:var(--muted);margin-top:10px;
+    padding-top:10px;border-top:1px dashed var(--line);}
+  .order-note{font-size:12.5px;color:var(--muted);margin:14px 0 18px;}
+
   .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
     margin-bottom:14px;overflow:hidden;}
   .card-hd{padding:20px 20px 0;}
+  .badges{display:flex;align-items:center;gap:6px;margin-bottom:12px;}
   .rank{display:inline-block;font-size:11px;letter-spacing:.06em;color:var(--muted);
-    background:var(--bg);border-radius:5px;padding:2px 8px;margin-bottom:12px;}
+    background:var(--bg);border-radius:5px;padding:2px 8px;}
   .rank.top{background:var(--accent);color:#fff;}
+  .tbadge{font-size:11px;border-radius:5px;padding:2px 8px;}
+  .t-cash{background:#FAEEDA;color:#854F0B;}
+  .t-skill{background:#E6F1FB;color:#185FA5;}
+  .t-info{background:#EEEDFE;color:#534AB7;}
+  .t-academic{background:#E1F5EE;color:#0F6E56;}
+  .t-state{background:#FBEAF0;color:#993556;}
+  .t-stability{background:#F1EFE8;color:#5F5E5A;}
   .card h3{font-size:17.5px;font-weight:600;line-height:1.45;}
   .card .one{font-size:13.5px;color:var(--muted);margin-top:6px;}
   .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px;}
@@ -98,14 +109,12 @@
     margin-right:9px;animation:pl 1s infinite ease-in-out;}
   @keyframes pl{0%,100%{opacity:.25;transform:scale(.85)}50%{opacity:1;transform:scale(1)}}
 
-  /* method */
   .method .row{display:grid;grid-template-columns:24px 1fr;gap:14px;padding:18px 0;border-top:1px solid var(--line);}
   .method .row:last-child{border-bottom:1px solid var(--line);}
   .method .mk{font-size:12px;color:var(--muted);padding-top:3px;font-variant-numeric:tabular-nums;}
   .method .mt{font-weight:600;font-size:15px;margin-bottom:4px;}
   .method .md{font-size:13.5px;color:var(--muted);line-height:1.7;}
 
-  /* footer */
   footer{padding:56px 0 72px;border-top:1px solid var(--line);}
   footer .sub{margin-bottom:20px;max-width:420px;}
   .mailbox{display:flex;gap:8px;flex-wrap:wrap;}
@@ -136,8 +145,8 @@
 
   <div class="hero">
     <div class="kicker"><span class="dot"></span>路径规划 · 内测版</div>
-    <h1>不知道该往哪走的时候，<br>先用六道题换<span>三条能走的路</span>。</h1>
-    <p class="sub">不是给你建议，是给你路径：每条都写清楚为什么成立、这周做什么、什么时候该放弃。</p>
+    <h1>不是所有迷茫都缺方案。<br>先分清你是<span>哪一种</span>。</h1>
+    <p class="sub">有人缺信息，有人缺状态，有人缺的只是排除。同一张建议卡，给错人会变成废话。六个问题，先定位你卡在哪一层。</p>
     <button class="btn" onclick="document.getElementById('diagnose').scrollIntoView({behavior:'smooth'})">开始诊断</button>
   </div>
 
@@ -147,18 +156,18 @@
     <div class="pain">
       <div class="item">
         <div class="num">01</div>
-        <div class="t">跟风</div>
-        <div class="d">别人考公你也考，别人考研你也考。选的是氛围，不是方向。</div>
+        <div class="t">给错药</div>
+        <div class="d">明明缺的是信息，却被告知「先动起来」。动错方向比不动更贵。</div>
       </div>
       <div class="item">
         <div class="num">02</div>
-        <div class="t">摇摆</div>
-        <div class="d">手上只有一条路，走不通就等于零，所以迟迟不敢开始。</div>
+        <div class="t">选不出</div>
+        <div class="d">每条都想试，每条都没试深。缺的不是选项，是排除。</div>
       </div>
       <div class="item">
         <div class="num">03</div>
-        <div class="t">虚度</div>
-        <div class="d">方向天天想，动作一个没有。时间在犹豫里过完了。</div>
+        <div class="t">做不动</div>
+        <div class="d">知道该干什么，就是干不动。这时候规划再多也落不了地。</div>
       </div>
     </div>
   </section>
@@ -168,7 +177,7 @@
   <section id="diagnose">
     <div class="eyebrow">第一步 · 诊断</div>
     <h2>六个问题，三分钟</h2>
-    <p class="sub" style="margin-bottom:26px;">按真实情况填，越诚实建议越准。这些条件决定哪些路直接不成立。</p>
+    <p class="sub" style="margin-bottom:26px;">按真实情况填。第 5 题最关键——它决定给你哪一类的建议。</p>
     <div id="qlist"></div>
     <div class="genbar">
       <button class="btn" id="genBtn" disabled onclick="generate()">生成我的三条路线</button>
@@ -177,7 +186,7 @@
   </section>
 
   <section id="result">
-    <div class="eyebrow">第二步 · 你的路线</div>
+    <div class="eyebrow">第二步 · 诊断结果</div>
     <div id="summaryBox"></div>
     <div id="cards"></div>
     <p class="tip">每条路都以「一周内能做的第一小步」结尾。先做那一小步，再谈要不要长期投入。</p>
@@ -188,7 +197,7 @@
   <section>
     <div class="eyebrow">样例 · 完整的方案长什么样</div>
     <h2>一个大二学生的路线</h2>
-    <p class="sub" style="margin:10px 0 24px;">家里月给 1500，数学还行，英语一般，没有实习经历，想有点自己的收入。这是给他生成的进取线全文。</p>
+    <p class="sub" style="margin:10px 0 24px;">家里月给 1500，数学还行，英语一般，没有实习经历，想有点自己的收入。这是给他生成的变现线全文。</p>
     <div id="sampleCard"></div>
   </section>
 
@@ -196,23 +205,30 @@
 
   <section class="method">
     <div class="eyebrow">方法 · 为什么这样设计</div>
-    <h2 style="margin-bottom:24px;">三个和「问 AI」不一样的地方</h2>
+    <h2 style="margin-bottom:24px;">四个和「问 AI」不一样的地方</h2>
     <div class="row">
       <div class="mk">01</div>
       <div>
-        <div class="mt">先排除，再推荐</div>
-        <div class="md">硬约束——钱、时间、家庭责任——有一票否决权。不成立的路在诊断阶段就删掉，不靠你自己想到再问。</div>
+        <div class="mt">先分清是哪种迷茫</div>
+        <div class="md">缺信息的人需要采集，缺状态的人需要修复，选项太多的人需要排除。四种迷茫对应四套完全不同的建议，不先分类就直接给方案，等于给错药。</div>
       </div>
     </div>
     <div class="row">
       <div class="mk">02</div>
+      <div>
+        <div class="mt">建议分六类，不止是赚钱</div>
+        <div class="md">变现、能力、信息、学业、状态、稳定。一个每天睡到中午的人，最该拿到的不是家教方案。</div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="mk">03</div>
       <div>
         <div class="mt">每条路都有止损条件</div>
         <div class="md">摇摆不是因为你不够坚定，是因为没人告诉你什么时候该退出。给出退出信号，才敢开始。</div>
       </div>
     </div>
     <div class="row">
-      <div class="mk">03</div>
+      <div class="mk">04</div>
       <div>
         <div class="mt">信息带日期，会过期</div>
         <div class="md">薪资、政策、岗位表每年都在变。所有数字都标来源和更新时间，过期的不展示。</div>
@@ -256,10 +272,11 @@ const QUESTIONS = [
     {v:'grade', t:'只有成绩单'},
     {v:'none', t:'都还在起步'}
   ]},
-  {id:'q5', t:'现在最想要的是？', o:[
-    {v:'stable', t:'先有稳定收入'},
-    {v:'up', t:'尽快上一个台阶'},
-    {v:'clarity', t:'想清楚自己适合什么'}
+  {id:'q5', qn:'这一题决定给你哪一类建议', t:'现在最卡的是哪一步？', o:[
+    {v:'no_options', t:'不知道有哪些选择'},
+    {v:'too_many', t:'选项太多，选不出来'},
+    {v:'cant_do', t:'知道想干什么，但做不到'},
+    {v:'no_energy', t:'做什么都提不起劲'}
   ]},
   {id:'q6', t:'能接受多久没有回报？', o:[
     {v:'1m', t:'1 个月内要见效'},
@@ -268,50 +285,114 @@ const QUESTIONS = [
   ]}
 ];
 
+const TYPE_LABEL = {
+  cash:'变现', skill:'能力', info:'信息',
+  academic:'学业', state:'状态', stability:'稳定'
+};
+
 const C = {
   campus:[
-    {id:'tutor', name:'家教：用已有学科存量换现金流',
+    {id:'interview', type:'info', name:'信息采集：找三个人聊，比自己想三个月有用',
+     one:'两周内约到 3 个不同路径的人，各聊 30 分钟',
+     tags:['周期 2 周','成本 一顿饭','门槛 敢开口'],
+     cash:1, growth:3, risk:1, time:1,
+     reason:'你现在的问题不是没能力，是不知道场上有哪些位置。信息采集是所有行动的先行步骤——先看清有哪几条路，再谈选哪条。三个真实样本，就能把模糊的「未来」变成一个有名有姓的职业。',
+     plan:'第 1 周：列 10 个想了解的人（学长、亲戚、网上认识的人），发出 5 条消息。\n第 1–2 周：约到 3 个，每次 30 分钟。\n每次聊完写 200 字：他一天在做什么、他后悔什么、他建议我先补什么。\n第 2 周末：看这 300 字里，有没有一个让你想多问几句的方向。',
+     prep:'一段 20 秒自我介绍；五个固定问题：你一天在干什么 / 最难的部分是什么 / 如果重来你会怎么走 / 我这个背景能进吗 / 你会让我先补什么；一个共享文档记笔记。',
+     channel:'校友群、学院老师、亲戚朋友、小红书与知乎私信、行业社群。开场白越短回复率越高。',
+     cost:'两周，约 5 小时；一顿饭或两杯咖啡的钱。',
+     verify:'三次聊完，能不能说出一句「我不想要哪一种」。说不出来，说明问的问题太泛，不是人找错了。',
+     stop:'发出 10 条消息只有 0–1 个回复 → 不是没人愿意帮，是开场白太长。改成「我是 X，想请教一个具体问题，5 分钟就够」。',
+     week:'本周列出 10 个名字，发出 5 条消息。只问一个问题，别写小作文。',
+     src:'访谈信息以对话当时为准，建议记录受访者身份与日期'},
+
+    {id:'reset', type:'state', name:'状态修复：先把每天的状态拉回来，再谈方向',
+     one:'两周，把作息和注意力拉回可用状态',
+     tags:['周期 2 周','成本 0','门槛 无'],
+     cash:1, growth:1, risk:1, time:1,
+     reason:'你说做什么都提不起劲，这通常不是懒，是精力被透支了。给一个透支的人做五年规划没有意义——他连明天早上都起不来。先修最基础的一层，上面所有方案才有落点。',
+     plan:'第 1 周：固定起床时间（不管几点睡），每天出门走 20 分钟。\n第 2 周：加一条——每天做一件 25 分钟能完成的事，做完打个勾。\n第 3–4 周：睡前把手机放到另一个房间。',
+     prep:'一个闹钟（不要用手机）；一张纸做打卡；把短视频 App 移出首屏；告诉室友或家人你在做这件事。',
+     channel:'不需要渠道。这件事的门槛不在资源，在把阻力降到最低。',
+     cost:'两周；不需要花钱。',
+     verify:'连续 7 天有没有做到「同一时间起床」。做到说明方法可行；做不到说明标准定太高，把时间往后推一小时再来。',
+     stop:'两周后仍然每天睡到中午、对什么都提不起兴趣 → 这可能不是自律问题。去学校心理中心聊一次，别自己硬扛。',
+     week:'今晚定一个明天必须起来的理由，把闹钟放到床上够不着的地方。',
+     src:'睡眠与情绪建议参照公开健康指南；持续两周以上无改善建议寻求专业帮助'},
+
+    {id:'gpa', type:'academic', name:'绩点抢救：先别让任何一条路提前关门',
+     one:'一个学期，把均分拉回能保住选择权的水平',
+     tags:['周期 1 学期','成本 0','门槛 在校'],
+     cash:1, growth:2, risk:1, time:3,
+     reason:'绩点不是成绩，是选择权。保研、出国、转专业、部分校招，门槛都卡在均分上。你现在不需要决定走哪条路，但需要先别让其中任何一条提前关上——关上的门，后面要花十倍力气才能重新打开。',
+     plan:'第 1 周：查清你专业前 30% 的均分线，算出自己差多少分。\n第 2 周：挑 2 门学分权重高、给分友好的课，重点投入。\n整学期：选修课当策略课选，必修课抓平时分。\n期末前：找学长要往年题，别从零复习。',
+     prep:'培养方案与学分权重表；往届给分情况（问学长最准）；每门课的考核方式与占比。',
+     channel:'教务处系统；学长学姐；学院公示的成绩排名。',
+     cost:'每学期约 150 小时；机会成本是少做一两个项目。',
+     verify:'期中之后看排名有没有动。没动说明方法错——大概率是在低权重课上花了太多时间。',
+     stop:'一学期提不动 → 说明基础缺口太大，别死磕绩点，改用项目和实习补另一条腿。',
+     week:'本周查一次你专业的均分线和自己的排名，把差距写成一个数字。',
+     src:'各校保研比例与门槛每年调整，以当年推免细则为准'},
+
+    {id:'skillup', type:'skill', name:'技能交付：把「学过」变成「做过」',
+     one:'8 周，做出一个别人愿意用的东西',
+     tags:['周期 8 周','成本 < 500','门槛 已选方向'],
+     cash:1, growth:3, risk:2, time:2,
+     reason:'你有一项能拿出手的技能，但它还停在「会」的阶段。会和能交付之间差一个作品。做出来一个，你就从「学过」变成「做过」——这两者在面试和接单时是完全不同的信用等级。',
+     plan:'第 1 周：定一个小到能做完的题目（一个网页 / 一份分析 / 一套图）。\n第 2–6 周：每周固定 6 小时推进，不许扩需求。\n第 7 周：找一个真实用户试用，收集 3 条意见。\n第 8 周：改完，发出去，写一段复盘。',
+     prep:'一个明确的作品题目（一句话说清）；3 个能帮你试用的潜在用户；一个发布的地方。',
+     channel:'GitHub、小红书、学院比赛、开源社区、朋友圈。',
+     cost:'8 周，每周 6 小时；现金投入通常不到 500。',
+     verify:'第 2 周结束时有没有做出可看的第一版。没有，说明题目定太大了。',
+     stop:'6 周还没做出能给人看的东西 → 砍掉一半功能，先交一个丑但能用的。再拖就是完美主义在挡路。',
+     week:'本周把题目写下来：一句话，不超过 20 字，必须包含「给谁用」。',
+     src:'技能需求变化快，参照当期招聘 JD 与社区反馈'},
+
+    {id:'tutor', type:'cash', name:'家教：用已有学科存量换现金流',
      one:'四周内接到第一单，验证你能不能靠输出换钱',
      tags:['周期 1 个月起','现金投入 ≈ 0','门槛 单科 120+'],
      cash:3, growth:2, risk:2, time:2,
      reason:'你有高考单科的存量，这是唯一本周就能产生现金流、又不占整块时间的选项。相比实习（3 个月起、多半无薪）和自媒体（6 个月无回报），它能在 4 周内给你一个明确答案：你的讲解能力到底值不值钱。',
-     plan:'第 1 周：定学段与科目，录一份 10 分钟试讲视频。\n第 2–4 周：三个渠道同时挂单，目标 2 单。\n第 2 个月：稳定每周 4–6 课时，时薪从 70 提到 90，开始做家长转介绍。\n第 3 个月：判断是否放大——提价、组 2–3 人小班、或转成「学科 + 学习方法」打包。',
-     prep:'高中数学知识框架梳理（一周内完成）；10 分钟试讲视频，手机加纸笔白板就够；成绩单或获奖截图；一份家长沟通话术：先问孩子卡在哪，再讲方案，最后报价。',
-     channel:'小区与学校家长群；闲鱼搜「家教」加本校区关键词；学校勤工助学中心；本地家教中介（抽成 20–30%，前期可用）；小红书发本地笔记。',
-     cost:'每周 6–10 小时；前 2–3 周大概率零收入；现金投入几乎为零，只有打印和交通。',
-     verify:'本周内在 3 个渠道挂出单。有咨询说明需求真实；零咨询说明定价或渠道选错，不是你不行。',
-     stop:'连续 3 周零咨询 → 转机构兼职，那里有保底课时。接了单但每次备课超过 2 小时 → 方法没沉淀，先解决「怎么讲」再谈提价。月收入连续 2 个月低于 800 → 不值得，转投实习。',
+     plan:'第 1 周：定学段与科目，录一份 10 分钟试讲视频。\n第 2–4 周：三个渠道同时挂单，目标 2 单。\n第 2 个月：稳定每周 4–6 课时，时薪从 70 提到 90。\n第 3 个月：判断是否放大——提价、组小班、或转成「学科 + 方法」打包。',
+     prep:'知识框架梳理（一周）；10 分钟试讲视频，手机加纸笔就够；成绩单或获奖截图；一份家长话术：先问孩子卡在哪，再讲方案，最后报价。',
+     channel:'小区与学校家长群；闲鱼搜「家教」加本校区关键词；学校勤工助学中心；本地中介（抽成 20–30%，前期可用）。',
+     cost:'每周 6–10 小时；前 2–3 周大概率零收入；现金投入几乎为零。',
+     verify:'本周在 3 个渠道挂出单。有咨询说明需求真实；零咨询说明定价或渠道选错，不是你不行。',
+     stop:'连续 3 周零咨询 → 转机构兼职，那里有保底课时。每次备课超过 2 小时 → 方法没沉淀。月收入连续 2 个月低于 800 → 转投实习。',
      week:'本周三件事：定科目、录试讲视频、在 2 个家长群和闲鱼各挂一次单。',
-     src:'本地家教挂牌价参照 2025–2026 年市场行情，每季度复核一次'},
-    {id:'assist', name:'校内岗：用时间换稳定，把风险降到零',
+     src:'本地家教挂牌价参照 2025–2026 年市场行情，每季度复核'},
+
+    {id:'assist', type:'cash', name:'校内岗：用时间换稳定，把风险降到零',
      one:'两周内上岗，月入 400–800，不耽误主线',
      tags:['周期 2 周','现金投入 0','门槛 在校生'],
      cash:2, growth:1, risk:1, time:2,
-     reason:'当你每周可支配时间不多、也不想承担不确定性时，校内岗是唯一「申请就有概率、失败也无成本」的选项。它解决不了上限问题，但能解决「手里一分钱没有」的焦虑，让你有心力想方向。',
-     plan:'第 1 周：查学校勤工助学中心岗位表，同时问辅导员。\n第 2 周：投 3 个岗，实验室助理优先于图书馆。\n第 1 个月：上岗，固定每周 8–10 小时。\n第 2–3 个月：把岗位当跳板，争取进项目组，让它能写进简历。',
-     prep:'一页简历，写清项目和成绩；提前跟辅导员打个招呼；把课表排好，别让班次和上课撞。',
-     channel:'学校勤工助学中心官网与公众号；辅导员和任课老师；学院实验室招助理公告；校园论坛。',
-     cost:'每周 8–10 小时；机会成本是这些时间本可以用来做一个能写进简历的项目。',
-     verify:'两周内有没有拿到面试。有，说明渠道有效；没有，说明岗位已满或信息滞后，换成直接问老师。',
+     reason:'当你每周可支配时间不多、也不想承担不确定性时，校内岗是唯一「申请就有概率、失败也无成本」的选项。它解决不了上限问题，但能解决「手里一分钱没有」的焦虑，让你有心力去想方向。',
+     plan:'第 1 周：查勤工助学岗位表，同时问辅导员。\n第 2 周：投 3 个岗，实验室助理优先于图书馆。\n第 1 个月：上岗，固定每周 8–10 小时。\n第 2–3 个月：把岗位当跳板，争取进项目组。',
+     prep:'一页简历，写清项目和成绩；提前跟辅导员打招呼；把课表排好，别让班次和上课撞。',
+     channel:'学校勤工助学中心官网与公众号；辅导员和任课老师；学院实验室招助理公告。',
+     cost:'每周 8–10 小时；机会成本是这些时间本可以做一个能写进简历的项目。',
+     verify:'两周内有没有拿到面试。有说明渠道有效；没有说明岗位已满或信息滞后，换成直接问老师。',
      stop:'干满一个月发现学不到任何能写进简历的东西 → 换实验室岗，别硬耗时间。',
-     week:'今天查一次勤工助学岗位表，明天找辅导员问一句「实验室还缺助理吗」。',
-     src:'各校岗位与补贴标准不一，以本校当期公告为准'},
-    {id:'agency', name:'机构兼职：有保底课时，代价是时间被排班绑住',
-     one:'有人替你招生，但你得按别人的表走',
-     tags:['周期 2–4 周','现金投入 0','门槛 通过试讲'],
-     cash:3, growth:2, risk:2, time:3,
-     reason:'自己挂单最大的问题是没生源。机构替你解决获客，代价是抽成 30–50%、排班不由你定。适合「想练讲课但完全不会招生」的阶段，不适合长期干。',
-     plan:'第 1 周：投 3 家本地机构，优先中型，避开纯销售型。\n第 2 周：准备 15 分钟试讲。\n第 1 个月：接每周 2–4 课时。\n第 2–3 个月：攒够 50 课时后，把讲课能力搬回自己手上。',
-     prep:'试讲逐字稿；板书和课件基础；了解该机构的教材体系，试讲时用他们的说法。',
-     channel:'本地教培机构招聘（BOSS、58）；学校就业群；直接去机构前台问。',
-     cost:'每周 6–12 小时；抽成高；排班被绑定，考试周会很被动。',
-     verify:'试讲后有没有被排课。被排说明能力过关；不排说明问题在表达而不在知识，针对性改。',
-     stop:'连续两个月课时少于每周 4 节 → 这家机构本身没生源，换一家。被要求做销售拉人 → 直接走。',
-     week:'本周投 3 家机构，同时录一份 15 分钟试讲备用。',
-     src:'教培行业受政策影响较大，投递前先确认机构资质与合规情况'}
+     week:'今天查一次岗位表，明天问辅导员一句「实验室还缺助理吗」。',
+     src:'各校岗位与补贴标准不一，以本校当期公告为准'}
   ],
+
   early:[
-    {id:'deepen', name:'深耕：在现有岗位上做出一件可量化的事',
+    {id:'interview2', type:'info', name:'职业访谈：看清 3 个你想成为的人真实的一天',
+     one:'一个月，和 3 个比你早 5 年的人聊透',
+     tags:['周期 1 个月','成本 3 顿饭','门槛 已在职场'],
+     cash:1, growth:3, risk:1, time:1,
+     reason:'工作 1–3 年最容易高估「换赛道」的收益、低估「看清赛道」的价值。你已经知道现在这条路长什么样，但不知道别的路真实长什么样——招聘 JD 写的是理想状态，访谈给的是实际状态，两者差得很远。',
+     plan:'第 1 周：从同事、校友、行业社群里挑 3 个比你早 5 年的人。\n第 2–4 周：各聊 40 分钟，只问三件事：你一天在干什么、这条路 3 年后的天花板在哪、如果重来你会怎么走。\n每次聊完写一段：哪些和我原来想的不一样。',
+     prep:'一份 20 秒自我介绍；三个固定问题；一份该行业的术语表——别问外行问题，那会浪费对方耐心。',
+     channel:'前同事、校友会、行业社群、脉脉。熟人介绍的成功率是陌生私信的 5 倍。',
+     cost:'1 个月，约 6 小时，加三顿饭。',
+     verify:'聊完能不能明确说出「这条路我不想走」或「我想走但要先补 X」。都说不出，说明问得太客气。',
+     stop:'约不到人 → 退一步，看 10 份该岗位的年度总结或复盘文章，效果打折但可行。',
+     week:'本周列出 5 个候选访谈对象，发出 2 条邀约，说明只想请教 30 分钟。',
+     src:'访谈内容以对话当时为准；行业信息建议标注受访者职位与年份'},
+
+    {id:'deepen', type:'cash', name:'深耕：在现有岗位上做出一件可量化的事',
      one:'6 个月内拿到一个能被写进简历的结果',
      tags:['周期 6 个月','现金投入 0','门槛 已在岗'],
      cash:2, growth:2, risk:1, time:2,
@@ -324,11 +405,26 @@ const C = {
      stop:'半年做不出任何可量化结果 → 要么是能力缺口，要么是岗位限制。先试内部转岗，再考虑跳槽。',
      week:'本周约上级聊 20 分钟，问「我这半年做成什么，你会觉得有价值」。',
      src:'各行业晋升周期差异大，以本公司近 3 年实际晋升记录为准'},
-    {id:'migrate', name:'迁移：把现有能力搬到需求更旺的地方',
+
+    {id:'skill2', type:'skill', name:'第二技能：给自己开一个逃生口',
+     one:'3 个月，把业余水平练到能收钱',
+     tags:['周期 3 个月','现金投入 < 500','门槛 每天 1 小时'],
+     cash:2, growth:3, risk:2, time:2,
+     reason:'你现在的收入完全绑在雇主身上。多一项能对外交付的技能，不是为了马上副业，是为了在被动的时候有得选。有没有逃生口，决定你在谈判桌上敢不敢开口。',
+     plan:'第 1 个月：选定一项（写作 / 剪辑 / 数据分析 / 设计），找 3 个真实需求。\n第 2 个月：做 2 个练手项目，公开出来。\n第 3 个月：接 1 个付费单，哪怕只有 200 元。',
+     prep:'每天固定 1 小时，写进日历；一个作品存放处；一个能随时问的人。',
+     channel:'闲鱼、小红书、猪八戒、行业社群、前同事的私活。',
+     cost:'3 个月，每天 1 小时；现金投入不到 500。',
+     verify:'第 6 周有没有人愿意为你的作品付钱或主动转发。没有，说明需求判断错了，不是技能不行。',
+     stop:'3 个月接不到任何单 → 先换一次渠道，还不行就换技能。别在同一件事上加倍投入。',
+     week:'本周选出 1 项技能，写下 3 个别人会为它付钱的具体场景。',
+     src:'技能变现价格随平台变化，接单前查当期行情'},
+
+    {id:'migrate', type:'skill', name:'迁移：把现有能力搬到需求更旺的地方',
      one:'不重新开始，只换一个付你更多的场景',
      tags:['周期 3–6 个月','现金投入 1–3k','门槛 技能可复用'],
      cash:1, growth:3, risk:3, time:2,
-     reason:'你的技能大概率能用在不止一个行业。迁移比转行便宜得多——不用从零学，只需要换语境。而且失败了能退回原岗，下行有底。',
+     reason:'你的技能大概率能用在不止一个行业。迁移比转行便宜得多——不用从零学，只需要换语境。而且失败了能退回原岗，下行有底，这是它比裸辞转行更值得先试的原因。',
      plan:'第 1 个月：列 5 个能用你技能的相邻行业，各找 3 份 JD。\n第 2 个月：拆出 JD 里你缺的 1–2 项，补掉。\n第 3–4 个月：投 20 家，面 5 家，拿 1 个 offer 做对照。\n第 5–6 个月：决定跳还是留。',
      prep:'简历按目标岗位重写，不是修改，是重写；2 个能证明迁移能力的项目；和目标行业的人聊 3 次。',
      channel:'BOSS、猎聘；行业垂直社群；前同事和前同事的朋友，这条最有效。',
@@ -337,7 +433,8 @@ const C = {
      stop:'面了 5 家全挂在第一轮 → 缺的是硬门槛（学历、证书、年限），要么补，要么放弃这条路。',
      week:'本周列出 5 个相邻行业，每个行业找 3 份 JD 存下来。',
      src:'岗位需求随行业周期变化，每季度重看一次 JD'},
-    {id:'gov', name:'体制内：用确定性换上限',
+
+    {id:'gov', type:'stability', name:'体制内：用确定性换上限',
      one:'一年周期，考上就锁住下限，考不上损失一年',
      tags:['周期 12 个月','现金投入 2–5k','门槛 岗位表限制'],
      cash:1, growth:1, risk:3, time:3,
@@ -349,14 +446,43 @@ const C = {
      verify:'第 1 个月做完 2 套真题，看分数离目标岗位进面线差多少。差 20 分以内可以搏。',
      stop:'备考 3 个月模考分数没有提升 → 方法错或不适配，趁早退出，别拖到第二年。',
      week:'本周下载去年岗位表，用你的专业筛一遍，看还剩几个岗。',
-     src:'岗位表与政策每年变化，必须以当年公告为准'},
+     src:'岗位表与政策每年变化，必须以当年公告为准'}
   ],
+
   shift:[
-    {id:'product', name:'产品化：把经验变成能卖的东西',
+    {id:'probe', type:'info', name:'行情探测：先摸清水温，再决定要不要动',
+     one:'3 个月，不辞职，把你现在值多少钱问清楚',
+     tags:['周期 3 个月','成本 0','门槛 在岗'],
+     cash:1, growth:2, risk:1, time:1,
+     reason:'35+ 最大的风险不是能力不够，是在不知道行情的情况下做决定。招聘网站上的薪资是标价不是成交价，你需要的是成交价和真实门槛——这两样只有真人能告诉你。',
+     plan:'第 1 个月：找 5 个同行聊，问实际薪资区间和真实招聘要求。\n第 2 个月：投 10 家，不为跳，为拿面试反馈。\n第 3 个月：汇总成一份自己的「行情表」：我能去的岗位、真实薪资、差什么条件。',
+     prep:'一份更新过的简历；一份行业人脉清单；一个记录表，把每次听到的数字记下来。',
+     channel:'前同事；猎头——最好的信息源，直接问「我这个背景现在市场价多少」；行业社群。',
+     cost:'3 个月业余时间，几乎零现金投入。',
+     verify:'3 个月内有没有拿到 2 次面试。有，说明行情还在；没有，说明已经冷了——这本身就是答案。',
+     stop:'聊了 5 个人都说「现在不好动」→ 先别动，转去做「双通道」那条路。',
+     week:'本周找一个猎头，只问一句「我这个背景现在市场价多少」。',
+     src:'薪资行情以访谈与面试反馈为准，建议标注时间与城市'},
+
+    {id:'rebuild', type:'state', name:'状态重建：把身体和精力当成项目来做',
+     one:'6 个月，先把地基修稳',
+     tags:['周期 6 个月','成本 体检费','门槛 每周 3 小时'],
+     cash:1, growth:1, risk:1, time:2,
+     reason:'所有转型方案都默认你有精力。如果每天下班已经空了，任何「再学一门技能」的计划都会在第 3 周死掉。状态是所有方案的地基——地基不稳，方案再对也执行不了。',
+     plan:'第 1 个月：固定睡眠，23:30 前躺下。\n第 2–3 个月：每周 3 次、每次 30 分钟运动，走路也算。\n第 4–6 个月：把体检异常项逐项处理掉。',
+     prep:'一次全面体检；一个固定的运动时间；家人配合——分担一部分家务，这是必要条件不是借口。',
+     channel:'附近健身房或球场；体检报告；公司 EAP（如有）。',
+     cost:'6 个月，每周 3 小时。',
+     verify:'1 个月后早上起床还觉得累吗。有改善说明方向对。',
+     stop:'持续疲劳超过 2 个月且体检无异常 → 可能是情绪问题，找专业咨询，不要硬扛，也不要当成意志力问题。',
+     week:'本周约一次体检，把报告里的异常项列成清单。',
+     src:'健康建议参照公开医学指南；持续症状请就医，不要以本文替代诊断'},
+
+    {id:'product', type:'skill', name:'产品化：把经验变成能卖的东西',
      one:'从「卖时间」转成「卖方法」',
      tags:['周期 3–6 个月','现金投入 < 1k','门槛 5 年以上经验'],
      cash:1, growth:3, risk:3, time:2,
-     reason:'你有别人没有的行业细节。把它整理成可交付的东西——咨询、课程、工具、模板——单价立刻脱离工时。风险是前期没人买，所以先做一次免费交付验证需求。',
+     reason:'你有别人没有的行业细节。把它整理成可交付的东西——咨询、课程、工具、模板——单价立刻脱离工时。风险是前期没人买，所以先做一次免费交付验证需求，别一上来就做课。',
      plan:'第 1 个月：写下你能解答的 10 个具体问题。\n第 2 个月：选 1 个，做一次免费交付，收集反馈。\n第 3 个月：定价，卖 3 单。\n第 4–6 个月：迭代，或横向扩品类。',
      prep:'一个能展示的交付物样例；定价依据，看同类服务收多少；一个能触达目标客户的渠道。',
      channel:'行业社群；知识星球、小报童；前同事与老客户转介绍，这条转化率最高。',
@@ -365,7 +491,8 @@ const C = {
      stop:'卖了 3 个月零成交 → 要么人群错，要么问题不够痛。换问题，别换形式。',
      week:'本周写下你能解答的 10 个具体问题，越具体越好。',
      src:'同类服务定价随平台与行业波动，发布前查当期行情'},
-    {id:'dual', name:'双通道：要么带人，要么做深',
+
+    {id:'dual', type:'stability', name:'双通道：要么带人，要么做深',
      one:'35 岁前必须选一条，别两头都占',
      tags:['周期 12–24 个月','现金投入 0','门槛 在岗'],
      cash:2, growth:2, risk:1, time:1,
@@ -376,22 +503,53 @@ const C = {
      cost:'12–24 个月；机会成本是放弃另一条路。',
      verify:'半年内有没有拿到带人或核心项目的授权。没有，说明公司在别处下注，该看外部机会。',
      stop:'连续 2 年原地不动 → 不是耐心问题，是结构问题。换环境比熬时间有效。',
-     week:'本周列出你所在团队里「只有你会做」的三件事，看有没有一件是真的。',
+     week:'本周列出团队里「只有你会做」的三件事，看有没有一件是真的。',
      src:'各行业年龄结构差异大，参考本公司中层实际年龄分布'},
-    {id:'pivot', name:'转向：接受降级，换一条更长的坡',
+
+    {id:'pivot', type:'skill', name:'转向：接受降级，换一条更长的坡',
      one:'短期收入下降 20–40%，换一个还在增长的行业',
      tags:['周期 6–12 个月','现金投入 2–5k','门槛 可迁移技能'],
      cash:1, growth:2, risk:3, time:3,
-     reason:'当原行业在收缩，硬撑的代价是 3 年后彻底出局。主动降一档进入增长行业，比被动失业后再找便宜得多——后者没有议价权。',
+     reason:'当原行业在收缩，硬撑的代价是 3 年后彻底出局。主动降一档进入增长行业，比被动失业后再找便宜得多——后者没有议价权，前者还有。',
      plan:'第 1 个月：锁定 2 个还在招人的相邻行业。\n第 2–4 个月：补该行业的基础认证和工具。\n第 5–8 个月：以「降半级」的姿态投递。\n第 9–12 个月：入职，用 1 年重建。',
      prep:'家庭现金流测算，确认能否承受降薪 12 个月；目标行业入门证书；一个行业内的引路人。',
      channel:'猎聘；行业垂直社群；前同事。',
      cost:'6–12 个月；收入下降 20–40%；心理成本比经济成本高。',
-     verify:'先聊 3 个目标行业的人，问「我这个背景进来会卡在哪」。答案具体说明可行，答案含糊就别去。',
-     stop:'投 20 家无人问 → 不是姿态问题，是技能不可迁移，回到第一条路重新想。',
+     verify:'先聊 3 个目标行业的人，问「我这个背景进来会卡在哪」。答案具体说明可行，含糊就别去。',
+     stop:'投 20 家无人问 → 不是姿态问题，是技能不可迁移，回到「行情探测」那条路重新想。',
      week:'本周找 2 个目标行业的人聊 20 分钟，只问一个「我会卡在哪」。',
-     src:'行业景气度以当年招聘量为准，参考招聘平台的行业报告'}
+     src:'行业景气度以当年招聘量为准，参考招聘平台行业报告'}
   ]
+};
+
+const TYPE_PREF = {
+  no_options: {info:3, skill:1, academic:1},
+  too_many:   {cash:2, info:1, state:1},
+  cant_do:    {skill:3, academic:2},
+  no_energy:  {state:4, info:1}
+};
+
+const DIAG = {
+  no_options: {
+    name:'信息缺失型',
+    desc:'你不是没有方向，是不知道场上有哪些位置。这类迷茫给行动方案没用——先采集信息，看清有哪几条路，才谈得上选哪条。',
+    extra:'所以下面第一条不是让你去赚钱或去学习，而是让你去见人。'
+  },
+  too_many: {
+    name:'选项过载型',
+    desc:'你知道有路可走，但每条都想试、每条都没试深。这类迷茫不缺选项，缺的是排除——先砍掉两条，剩下一条做四周再说。',
+    extra:'所以最前面那条，通常是成本最低、四周内能出结果的那个。'
+  },
+  cant_do: {
+    name:'能力兑现型',
+    desc:'你已经知道自己想去哪，卡在执行力或门槛上。这时候需要的是补最短的那块板，而不是重新找方向——反复找方向本身就是在回避那个短板。',
+    extra:'所以最前面那条，聚焦在把某样东西真正做出来。'
+  },
+  no_energy: {
+    name:'状态透支型',
+    desc:'提不起劲往往不是懒，是精力已经被耗掉了。给一个透支的人做五年规划没有意义，他连明天早上都起不来。先修最基础的一层，上面才有落点。',
+    extra:'所以最前面那条可能是修状态，而不是找工作或学技能。'
+  }
 };
 
 const answers = {};
@@ -399,7 +557,13 @@ const answers = {};
 function renderQuestions(){
   document.getElementById('qlist').innerHTML = QUESTIONS.map((q,i)=>`
     <div class="q">
-      <div class="qh"><div class="idx">${i+1}</div><div class="qt">${q.t}</div></div>
+      <div class="qh">
+        <div class="idx">${i+1}</div>
+        <div>
+          <div class="qt">${q.t}</div>
+          ${q.qn ? `<div class="qn">${q.qn}</div>` : ''}
+        </div>
+      </div>
       <div class="opts">
         ${q.o.map(o=>`<button class="opt" data-q="${q.id}" data-v="${o.v}" onclick="pick(this)">${o.t}</button>`).join('')}
       </div>
@@ -424,10 +588,10 @@ function weights(a){
   if(a.q3==='lt10'){ w.time+=2; }
   if(a.q3==='gt20'){ w.growth+=1; }
   if(a.q4==='skill'){ w.cash+=1; }
-  if(a.q4==='none'){ w.growth+=1; w.cash+=1; }
-  if(a.q5==='stable'){ w.risk+=3; w.cash+=1; }
-  if(a.q5==='up'){ w.growth+=3; }
-  if(a.q5==='clarity'){ w.risk+=1; w.growth+=1; }
+  if(a.q4==='none'){ w.cash+=1; }
+  if(a.q5==='cant_do'){ w.growth+=2; }
+  if(a.q5==='no_energy'){ w.time+=2; w.risk+=2; }
+  if(a.q5==='too_many'){ w.cash+=1; w.risk+=1; }
   if(a.q6==='1m'){ w.cash+=2; w.time+=2; }
   if(a.q6==='1y'){ w.growth+=1; }
   return w;
@@ -437,16 +601,12 @@ function setOf(a){
   return a.q1==='early' ? 'early' : a.q1==='shift' ? 'shift' : 'campus';
 }
 
-function explain(a){
-  const s = [];
-  if(a.q2==='need_money') s.push('你需要尽快有收入，所以现金流快的路排在前面。');
-  if(a.q3==='lt10') s.push('你每周可支配时间不多，时间成本高的选项被往后放。');
-  if(a.q5==='stable') s.push('你要的是稳定，高风险的路不放在第一位。');
-  if(a.q5==='up') s.push('你想上一个台阶，所以成长空间权重更高。');
-  if(a.q5==='clarity') s.push('你还没想清楚方向，所以低成本试水的路优先。');
-  if(a.q6==='1m') s.push('1 个月内要见效这个条件，直接筛掉了长周期的选项。');
-  if(s.length===0) s.push('你的条件比较宽松，选项按稳妥到进取排列。');
-  return s.slice(0,2).join('');
+function extraNote(a){
+  if(a.q2==='need_money') return '另外，「需要尽快有收入」这个硬约束会直接筛掉长周期的选项，不管它多有价值。';
+  if(a.q3==='lt10') return '另外，每周可支配时间不到 10 小时，时间成本高的路会被排到后面。';
+  if(a.q6==='1m') return '另外，「1 个月内要见效」这个条件会排除掉大部分需要积累的路径。';
+  if(a.q2==='free') return '另外，家里不需要你操心，你有条件选一条上限更高但不那么快的路。';
+  return '';
 }
 
 function cardHTML(c, idx, top){
@@ -457,7 +617,10 @@ function cardHTML(c, idx, top){
   return `
   <div class="card fade" style="animation-delay:${idx*0.1}s">
     <div class="card-hd">
-      <span class="rank ${top?'top':''}">${top?'更匹配你':'备选'}</span>
+      <div class="badges">
+        <span class="rank ${top?'top':''}">${top?'更匹配你':'备选'}</span>
+        <span class="tbadge t-${c.type}">${TYPE_LABEL[c.type]}</span>
+      </div>
       <h3>${c.name}</h3>
       <div class="one">${c.one}</div>
       <div class="tags">${c.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
@@ -480,10 +643,10 @@ function generate(){
   box.style.display = 'block';
   box.scrollIntoView({behavior:'smooth'});
   document.getElementById('summaryBox').innerHTML =
-    '<div class="loading"><span class="pulse"></span>正在比对你的约束条件…</div>';
+    '<div class="loading"><span class="pulse"></span>正在识别你的迷茫类型…</div>';
   document.getElementById('cards').innerHTML = '';
 
-  const steps = ['正在识别硬约束…','正在排除不成立的路…','正在排优先级…'];
+  const steps = ['正在识别你的迷茫类型…','正在排除不成立的路…','正在按你的约束排序…'];
   let i = 0;
   const timer = setInterval(()=>{
     i++;
@@ -494,13 +657,35 @@ function generate(){
   setTimeout(()=>{
     clearInterval(timer);
     const w = weights(answers);
-    const list = C[setOf(answers)].map(c=>({
+    const pref = TYPE_PREF[answers.q5] || {};
+    const d = DIAG[answers.q5];
+
+    const scored = C[setOf(answers)].map(c=>({
       c,
       s: w.cash*c.cash + w.growth*c.growth - w.risk*c.risk - w.time*c.time
-    })).sort((x,y)=>y.s-x.s);
+         + (pref[c.type]||0) * 3
+    })).sort((x,y)=> (Math.abs(y.s-x.s) > 0.01 ? y.s-x.s : x.c.time - y.c.time));
 
-    document.getElementById('summaryBox').innerHTML =
-      `<div class="summary"><b>按你填的 6 项条件：</b>${explain(answers)}下面三条按适配度排序，每条都给出了退出信号。</div>`;
+    const list = [];
+    const first = scored[0];
+    list.push(first);
+    const second = scored.slice(1).find(x => x.c.type !== first.c.type);
+    if(second) list.push(second);
+    for(const x of scored){
+      if(list.length >= 3) break;
+      if(!list.includes(x)) list.push(x);
+    }
+
+    const note = extraNote(answers);
+    document.getElementById('summaryBox').innerHTML = `
+      <div class="diag fade">
+        <div class="dtag">你的迷茫属于</div>
+        <div class="dname">${d.name}</div>
+        <div class="ddesc">${d.desc}</div>
+        <div class="dextra">${d.extra}${note?'<br>'+note:''}</div>
+      </div>
+      <div class="order-note">下面是三条路线，按适配度排序。第一条不一定是收入最高的，但通常是最该先动的。</div>`;
+
     document.getElementById('cards').innerHTML =
       list.map((x,i)=>cardHTML(x.c, i, i===0)).join('');
   }, 1650);
@@ -516,6 +701,11 @@ function subscribe(){
 }
 
 renderQuestions();
+
+document.getElementById('sampleCard').innerHTML =
+  cardHTML(C.campus.find(c=>c.id==='tutor'), 0, false);
+document.querySelector('#sampleCard .rank').textContent = '示例';
+document.querySelector('#sampleCard .rank').classList.remove('top');
 </script>
 </body>
 </html>

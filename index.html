@@ -85,6 +85,7 @@
   .t-academic{background:#E1F5EE;color:#0F6E56;}
   .t-state{background:#FBEAF0;color:#993556;}
   .t-stability{background:#F1EFE8;color:#5F5E5A;}
+  .t-proof{background:#E0F2F4;color:#0C6E7A;}
   .card h3{font-size:17.5px;font-weight:600;line-height:1.45;}
   .card .one{font-size:13.5px;color:var(--muted);margin-top:6px;}
   .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px;}
@@ -433,7 +434,7 @@ const QUESTIONS = [
 
 const TYPE_LABEL = {
   cash:'变现', skill:'能力', info:'信息',
-  academic:'学业', state:'状态', stability:'稳定'
+  academic:'学业', state:'状态', stability:'稳定', proof:'科创'
 };
 
 const C = {
@@ -479,6 +480,36 @@ const C = {
      stop:'一学期提不动 → 说明基础缺口太大，别死磕绩点，改用项目和实习补另一条腿。',
      week:'本周查一次你专业的均分线和自己的排名，把差距写成一个数字。',
      src:'各校保研比例与门槛每年调整，以当年推免细则为准'},
+
+    {id:'compete', type:'proof', name:'竞赛：先加一支队，别自己当队长',
+     one:'一个学期，用一场比赛标定你在同龄人里的真实位置',
+     tags:['周期 4–6 个月','现金投入 0–300','门槛 找得到队友'],
+     cash:1, growth:3, risk:2, time:2,
+     fit:{q4:['grade','none'], b:6},
+     reason:'竞赛是校内唯一能低成本拿到「外部认证」的方式：奖项是硬的，能进简历、能加保研分、能让老师记住你。它还有一个更少被提到的价值——你会第一次知道自己和同龄人的差距具体差在哪，这比绩点真实得多。<br>第一次参赛不要当队长。队长要处理报名、分工、催进度、写材料，这些事会吃掉你本该用来学东西的时间。',
+     plan:'第 1 个月：锁定 1 个对口赛事（数模、ACM/蓝桥、电子设计、大英赛、挑战杯、互联网+），把去年赛题和时间轴找出来。\n第 2 个月：凑 2 个队友 + 1 位指导老师，从校赛、校创立项或大创开始——这三条是最容易迈进去的门。\n第 3–5 个月：照去年赛题完整走一遍流程，允许结果很糙。\n赛前 2 周：只做复盘和文档，不要再加新功能。',
+     prep:'一份往届获奖作品，照着拆它的结构，这一步比选赛题更重要；一个靠谱队友，比选对赛道重要；一位指导老师——直接问任课老师，多数人愿意带；一张报名与组队截止时间表。',
+     channel:'学校竞赛管理平台与教务处通知；学院科协、创新创业学院；学长学姐的往届队伍；大创（大学生创新创业训练计划）校级立项——它是最容易拿到的第一个项目和第一笔经费。',
+     cost:'4–6 个月，每周 8–12 小时；报名与材料费通常 0–300，部分赛事学校可报销。',
+     verify:'第 2 周能不能凑齐 3 个人加 1 位老师。凑不齐说明渠道选错——去加现成的队，不要自己从零组。',
+     stop:'连续两次参赛都是「交了但没进复赛」，且复盘说不出差在哪 → 换赛道。不是你不行，是没人带你，先去做「进实验室」那条。已经大四的，竞赛对保研不再加分，别为它挤掉实习。',
+     week:'本周查 2 个对口赛事的去年赛题，再问一位任课老师一句「您今年带不带队」。',
+     src:'各赛事赛制、时间与保研加分认定每年调整，以本校当年竞赛认定目录为准'},
+
+    {id:'lab', type:'proof', name:'进实验室：从给师兄跑数据开始',
+     one:'一个学期，换一封能写出细节的推荐信',
+     tags:['周期 1 学期起','现金投入 0','门槛 不挂科'],
+     cash:1, growth:4, risk:1, time:3,
+     fit:{q4:['exp','skill'], b:4},
+     reason:'实验室是最被低估的入口——它几乎不看你会什么，只看你肯不肯干活。进去之后你拿到的是三样别处拿不到的东西：一封能写出具体细节的推荐信、一个可能署名的成果、一条保研或出国的内部信息。这三样，成绩单给不了你。',
+     plan:'第 1–2 周：翻学院官网师资页，列出 5 位方向你能看懂的老师。\n第 2–3 周：发邮件或直接去办公室，只说一句——「我每周能来 X 小时，想从最基础的事做起」。\n第 1–2 个月：接一件具体杂活（标数据、跑实验、查文献、维护设备），做到不用人催。\n第 3–6 个月：主动要一小块能独立交付的任务，做出结果。',
+     prep:'一页简历：成绩、会用的工具、每周能投入的小时数；读过该老师 2 篇论文的摘要，能说出他在做什么；邮件里给一个明确的时间承诺——这比「我很努力」有用得多。',
+     channel:'学院官网师资页；任课老师，下课直接问最快；学长学姐内推；本科生科研训练计划、大创项目挂靠实验室。',
+     cost:'每学期 100–200 小时；无现金投入；机会成本是少做一份兼职。',
+     verify:'一个月后有没有被交办第二件事。有，说明你被接纳了；一直只让你做一次性杂活，说明该换组。',
+     stop:'一学期下来既没任务也没人指导，只是「在实验室坐着」→ 换组。跟一个不带你的人，时间成本比你想的高。',
+     week:'本周列 5 位老师，给其中 1 位发一封 150 字以内的邮件，写明每周能来几小时。',
+     src:'各校本科生科研政策与保研认定标准不同，以本校当年文件为准'},
 
     {id:'skillup', type:'skill', name:'技能交付：把「学过」变成「做过」',
      one:'8 周，做出一个别人愿意用的东西',
@@ -669,9 +700,9 @@ const C = {
 };
 
 const TYPE_PREF = {
-  no_options: {info:3, skill:1, academic:1},
-  too_many:   {cash:2, info:1, state:1},
-  cant_do:    {skill:3, academic:2},
+  no_options: {info:3, skill:1, academic:1, proof:1},
+  too_many:   {cash:2, info:1, state:1, proof:1},
+  cant_do:    {skill:3, academic:2, proof:2},
   no_energy:  {state:4, info:1}
 };
 
@@ -727,7 +758,7 @@ function pick(el){
 }
 
 function weights(a){
-  const w = {cash:0, growth:0, risk:0, time:0};
+  const w = {cash:0, growth:0, risk:0, time:0, proof:0};
   if(a.q2==='need_money'){ w.cash+=3; w.risk+=1; }
   if(a.q2==='support'){ w.growth+=2; }
   if(a.q2==='free'){ w.growth+=2; }
@@ -740,6 +771,15 @@ function weights(a){
   if(a.q5==='too_many'){ w.cash+=1; w.risk+=1; }
   if(a.q6==='1m'){ w.cash+=2; w.time+=2; }
   if(a.q6==='1y'){ w.growth+=1; }
+
+  // 竞赛与科创：只在「在校 + 时间够 + 家里不等着用钱」同时成立时才优先。
+  // 缺钱或每周不到 10 小时的人，比赛和进组都不该排前面——这是有意的排除。
+  if(a.q2!=='need_money' && a.q3!=='lt10'){
+    if(a.q1==='campus_early') w.proof += 5;
+    else if(a.q1==='campus_late') w.proof += 3;
+  }
+  // 家里等着用钱：竞赛和科研都不产生现金流，直接压到底，别让它挤掉能挣钱的路
+  if(a.q2==='need_money') w.proof = -14;
   return w;
 }
 
@@ -810,13 +850,18 @@ function generate(){
       c,
       s: w.cash*c.cash + w.growth*c.growth - w.risk*c.risk - w.time*c.time
          + (pref[c.type]||0) * 3
+         + (c.type === 'proof' ? w.proof : 0)
+         // fit：这条路要的入场券你手上正好有，就该往前走一格
+         + (c.fit && c.fit.q4.includes(answers.q4) ? c.fit.b : 0)
     })).sort((x,y)=> (Math.abs(y.s-x.s) > 0.01 ? y.s-x.s : x.c.time - y.c.time));
 
-    const list = [];
-    const first = scored[0];
-    list.push(first);
-    const second = scored.slice(1).find(x => x.c.type !== first.c.type);
-    if(second) list.push(second);
+    const list = [scored[0]];
+    const seen = new Set([scored[0].c.type]);
+    // 第二、三张强制不同类型：三条都在讲「再学点东西」等于只给了一条路
+    for(const x of scored){
+      if(list.length >= 3) break;
+      if(!seen.has(x.c.type)){ list.push(x); seen.add(x.c.type); }
+    }
     for(const x of scored){
       if(list.length >= 3) break;
       if(!list.includes(x)) list.push(x);

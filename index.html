@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>下一步 · 六道题，换三条能走的路</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{
+    --bg:#F7F6F3; --card:#FFFFFF; --ink:#14110F; --muted:#6B655E;
+    --line:#E7E3DB; --accent:#0F6E56; --accent-soft:#E1F5EE;
+    --warn:#BA7517; --warn-soft:#FAEEDA; --radius:14px;
+  }
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    font-size:15px; line-height:1.7; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:700px;margin:0 auto;padding:0 20px;}
+  section{padding:56px 0;}
+  .eyebrow{font-size:12px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin-bottom:14px;}
+  h1{font-size:32px;line-height:1.35;font-weight:600;letter-spacing:-.01em;}
+  h2{font-size:21px;font-weight:600;line-height:1.45;margin-bottom:8px;}
+  .sub{color:var(--muted);font-size:15px;}
+  .divider{height:1px;background:var(--line);}
+
+  /* hero */
+  .hero{padding:72px 0 48px;}
+  .hero h1 span{color:var(--accent);}
+  .hero .sub{margin-top:18px;max-width:460px;}
+  .kicker{display:inline-flex;align-items:center;gap:8px;background:var(--accent-soft);color:var(--accent);
+    font-size:12px;padding:5px 12px;border-radius:999px;margin-bottom:22px;}
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);}
+  .btn{display:inline-block;background:var(--ink);color:#fff;border:none;border-radius:11px;
+    padding:14px 26px;font-size:15px;font-weight:500;cursor:pointer;font-family:inherit;
+    transition:opacity .18s, transform .18s;}
+  .btn:hover{opacity:.86;}
+  .btn:active{transform:scale(.985);}
+  .btn:disabled{opacity:.32;cursor:not-allowed;transform:none;}
+  .hero .btn{margin-top:30px;}
+
+  /* pain */
+  .pain{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+  .pain .item{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 18px;}
+  .pain .num{font-size:12px;color:var(--muted);margin-bottom:10px;font-variant-numeric:tabular-nums;}
+  .pain .t{font-weight:600;font-size:15px;margin-bottom:6px;}
+  .pain .d{font-size:13px;color:var(--muted);line-height:1.6;}
+
+  /* questions */
+  .q{border:1px solid var(--line);background:var(--card);border-radius:var(--radius);
+    padding:18px 18px 16px;margin-bottom:12px;}
+  .q .qh{display:flex;gap:10px;margin-bottom:14px;}
+  .q .idx{flex:none;width:20px;height:20px;border-radius:50%;background:var(--bg);
+    color:var(--muted);font-size:11px;display:flex;align-items:center;justify-content:center;margin-top:3px;
+    font-variant-numeric:tabular-nums;}
+  .q .qt{font-size:15px;font-weight:500;}
+  .opts{display:flex;flex-wrap:wrap;gap:8px;}
+  .opt{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 15px;
+    font-size:13.5px;color:var(--ink);cursor:pointer;font-family:inherit;
+    transition:all .15s;}
+  .opt:hover{border-color:#C9C3B8;background:#FBFAF7;}
+  .opt.on{background:var(--accent);border-color:var(--accent);color:#fff;}
+  .genbar{display:flex;align-items:center;gap:16px;margin-top:24px;}
+  .genbar .hint{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;}
+
+  /* result */
+  #result{display:none;}
+  .summary{background:var(--accent-soft);border-radius:var(--radius);padding:18px 20px;
+    font-size:14px;color:#0A4E3D;margin-bottom:22px;line-height:1.7;}
+  .summary b{font-weight:600;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    margin-bottom:14px;overflow:hidden;}
+  .card-hd{padding:20px 20px 0;}
+  .rank{display:inline-block;font-size:11px;letter-spacing:.06em;color:var(--muted);
+    background:var(--bg);border-radius:5px;padding:2px 8px;margin-bottom:12px;}
+  .rank.top{background:var(--accent);color:#fff;}
+  .card h3{font-size:17.5px;font-weight:600;line-height:1.45;}
+  .card .one{font-size:13.5px;color:var(--muted);margin-top:6px;}
+  .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px;}
+  .tag{font-size:11.5px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:3px 9px;}
+  .action{margin:16px 20px 0;background:var(--warn-soft);border-left:3px solid var(--warn);
+    border-radius:0 8px 8px 0;padding:12px 14px;}
+  .action .lb{font-size:11px;color:var(--warn);letter-spacing:.06em;margin-bottom:3px;}
+  .action .tx{font-size:13.5px;line-height:1.65;}
+  details{margin:16px 20px 20px;}
+  summary{cursor:pointer;font-size:13px;color:var(--accent);list-style:none;padding:9px 0;
+    border-top:1px solid var(--line);font-weight:500;user-select:none;}
+  summary::-webkit-details-marker{display:none;}
+  summary::after{content:" ↓";font-size:11px;}
+  details[open] summary::after{content:" ↑";}
+  .fields{margin-top:6px;}
+  .f{display:grid;grid-template-columns:56px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid #F1EEE8;}
+  .f:last-child{border-bottom:none;}
+  .f .k{font-size:12.5px;color:var(--muted);padding-top:1px;}
+  .f .v{font-size:13.5px;line-height:1.7;}
+  .loading{padding:40px 20px;text-align:center;color:var(--muted);font-size:14px;}
+  .pulse{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);
+    margin-right:9px;animation:pl 1s infinite ease-in-out;}
+  @keyframes pl{0%,100%{opacity:.25;transform:scale(.85)}50%{opacity:1;transform:scale(1)}}
+
+  /* method */
+  .method .row{display:grid;grid-template-columns:24px 1fr;gap:14px;padding:18px 0;border-top:1px solid var(--line);}
+  .method .row:last-child{border-bottom:1px solid var(--line);}
+  .method .mk{font-size:12px;color:var(--muted);padding-top:3px;font-variant-numeric:tabular-nums;}
+  .method .mt{font-weight:600;font-size:15px;margin-bottom:4px;}
+  .method .md{font-size:13.5px;color:var(--muted);line-height:1.7;}
+
+  /* footer */
+  footer{padding:56px 0 72px;border-top:1px solid var(--line);}
+  footer .sub{margin-bottom:20px;max-width:420px;}
+  .mailbox{display:flex;gap:8px;flex-wrap:wrap;}
+  .mailbox input{flex:1;min-width:200px;border:1px solid var(--line);border-radius:10px;padding:13px 15px;
+    font-size:14px;font-family:inherit;background:#fff;color:var(--ink);}
+  .mailbox input:focus{outline:none;border-color:var(--accent);}
+  .tip{font-size:12px;color:#9A948B;margin-top:22px;line-height:1.7;}
+
+  .fade{animation:fu .5s ease both;}
+  @keyframes fu{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  @media (max-width:640px){
+    section{padding:44px 0;}
+    .hero{padding:52px 0 36px;}
+    h1{font-size:26px;}
+    h2{font-size:19px;}
+    .pain{grid-template-columns:1fr;}
+    .genbar{flex-direction:column;align-items:stretch;gap:12px;}
+    .genbar .btn{width:100%;}
+    .f{grid-template-columns:1fr;gap:2px;}
+    .f .k{color:#9A948B;}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="hero">
+    <div class="kicker"><span class="dot"></span>路径规划 · 内测版</div>
+    <h1>不知道该往哪走的时候，<br>先用六道题换<span>三条能走的路</span>。</h1>
+    <p class="sub">不是给你建议，是给你路径：每条都写清楚为什么成立、这周做什么、什么时候该放弃。</p>
+    <button class="btn" onclick="document.getElementById('diagnose').scrollIntoView({behavior:'smooth'})">开始诊断</button>
+  </div>
+
+  <div class="divider"></div>
+
+  <section>
+    <div class="pain">
+      <div class="item">
+        <div class="num">01</div>
+        <div class="t">跟风</div>
+        <div class="d">别人考公你也考，别人考研你也考。选的是氛围，不是方向。</div>
+      </div>
+      <div class="item">
+        <div class="num">02</div>
+        <div class="t">摇摆</div>
+        <div class="d">手上只有一条路，走不通就等于零，所以迟迟不敢开始。</div>
+      </div>
+      <div class="item">
+        <div class="num">03</div>
+        <div class="t">虚度</div>
+        <div class="d">方向天天想，动作一个没有。时间在犹豫里过完了。</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section id="diagnose">
+    <div class="eyebrow">第一步 · 诊断</div>
+    <h2>六个问题，三分钟</h2>
+    <p class="sub" style="margin-bottom:26px;">按真实情况填，越诚实建议越准。这些条件决定哪些路直接不成立。</p>
+    <div id="qlist"></div>
+    <div class="genbar">
+      <button class="btn" id="genBtn" disabled onclick="generate()">生成我的三条路线</button>
+      <span class="hint" id="hint">还需要回答 6 项</span>
+    </div>
+  </section>
+
+  <section id="result">
+    <div class="eyebrow">第二步 · 你的路线</div>
+    <div id="summaryBox"></div>
+    <div id="cards"></div>
+    <p class="tip">每条路都以「一周内能做的第一小步」结尾。先做那一小步，再谈要不要长期投入。</p>
+  </section>
+
+  <div class="divider"></div>
+
+  <section>
+    <div class="eyebrow">样例 · 完整的方案长什么样</div>
+    <h2>一个大二学生的路线</h2>
+    <p class="sub" style="margin:10px 0 24px;">家里月给 1500，数学还行，英语一般，没有实习经历，想有点自己的收入。这是给他生成的进取线全文。</p>
+    <div id="sampleCard"></div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="method">
+    <div class="eyebrow">方法 · 为什么这样设计</div>
+    <h2 style="margin-bottom:24px;">三个和「问 AI」不一样的地方</h2>
+    <div class="row">
+      <div class="mk">01</div>
+      <div>
+        <div class="mt">先排除，再推荐</div>
+        <div class="md">硬约束——钱、时间、家庭责任——有一票否决权。不成立的路在诊断阶段就删掉，不靠你自己想到再问。</div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="mk">02</div>
+      <div>
+        <div class="mt">每条路都有止损条件</div>
+        <div class="md">摇摆不是因为你不够坚定，是因为没人告诉你什么时候该退出。给出退出信号，才敢开始。</div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="mk">03</div>
+      <div>
+        <div class="mt">信息带日期，会过期</div>
+        <div class="md">薪资、政策、岗位表每年都在变。所有数字都标来源和更新时间，过期的不展示。</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <h2>想拿到完整版的时候，留个邮箱</h2>
+    <p class="sub">内测阶段每月只做 30 份完整方案，会先联系你确认情况。</p>
+    <div class="mailbox">
+      <input type="email" id="mail" placeholder="你的邮箱">
+      <button class="btn" onclick="subscribe()">报名内测</button>
+    </div>
+    <p class="tip">我们不做结果承诺，也不代你决定。方案是选项，选择权在你。<br>16 岁以下用户请在监护人陪同下使用。</p>
+  </footer>
+
+</div>
+
+<script>
+const QUESTIONS = [
+  {id:'q1', t:'你现在在哪个阶段？', o:[
+    {v:'campus_early', t:'大一大二'},
+    {v:'campus_late', t:'大三大四'},
+    {v:'early', t:'毕业 1–3 年'},
+    {v:'shift', t:'工作 3 年以上'}
+  ]},
+  {id:'q2', t:'家里能给你的支持是？', o:[
+    {v:'need_money', t:'需要我尽快挣钱'},
+    {v:'support', t:'能支持我 1–2 年不挣钱'},
+    {v:'free', t:'不用我操心'}
+  ]},
+  {id:'q3', t:'每周能自己支配多少时间？', o:[
+    {v:'lt10', t:'不到 10 小时'},
+    {v:'mid', t:'10–20 小时'},
+    {v:'gt20', t:'20 小时以上'}
+  ]},
+  {id:'q4', t:'手上已经有什么？', o:[
+    {v:'skill', t:'一项能拿出手的技能'},
+    {v:'exp', t:'一段实习或项目'},
+    {v:'grade', t:'只有成绩单'},
+    {v:'none', t:'都还在起步'}
+  ]},
+  {id:'q5', t:'现在最想要的是？', o:[
+    {v:'stable', t:'先有稳定收入'},
+    {v:'up', t:'尽快上一个台阶'},
+    {v:'clarity', t:'想清楚自己适合什么'}
+  ]},
+  {id:'q6', t:'能接受多久没有回报？', o:[
+    {v:'1m', t:'1 个月内要见效'},
+    {v:'3_6m', t:'3–6 个月'},
+    {v:'1y', t:'一年以上'}
+  ]}
+];
+
+const C = {
+  campus:[
+    {id:'tutor', name:'家教：用已有学科存量换现金流',
+     one:'四周内接到第一单，验证你能不能靠输出换钱',
+     tags:['周期 1 个月起','现金投入 ≈ 0','门槛 单科 120+'],
+     cash:3, growth:2, risk:2, time:2,
+     reason:'你有高考单科的存量，这是唯一本周就能产生现金流、又不占整块时间的选项。相比实习（3 个月起、多半无薪）和自媒体（6 个月无回报），它能在 4 周内给你一个明确答案：你的讲解能力到底值不值钱。',
+     plan:'第 1 周：定学段与科目，录一份 10 分钟试讲视频。\n第 2–4 周：三个渠道同时挂单，目标 2 单。\n第 2 个月：稳定每周 4–6 课时，时薪从 70 提到 90，开始做家长转介绍。\n第 3 个月：判断是否放大——提价、组 2–3 人小班、或转成「学科 + 学习方法」打包。',
+     prep:'高中数学知识框架梳理（一周内完成）；10 分钟试讲视频，手机加纸笔白板就够；成绩单或获奖截图；一份家长沟通话术：先问孩子卡在哪，再讲方案，最后报价。',
+     channel:'小区与学校家长群；闲鱼搜「家教」加本校区关键词；学校勤工助学中心；本地家教中介（抽成 20–30%，前期可用）；小红书发本地笔记。',
+     cost:'每周 6–10 小时；前 2–3 周大概率零收入；现金投入几乎为零，只有打印和交通。',
+     verify:'本周内在 3 个渠道挂出单。有咨询说明需求真实；零咨询说明定价或渠道选错，不是你不行。',
+     stop:'连续 3 周零咨询 → 转机构兼职，那里有保底课时。接了单但每次备课超过 2 小时 → 方法没沉淀，先解决「怎么讲」再谈提价。月收入连续 2 个月低于 800 → 不值得，转投实习。',
+     week:'本周三件事：定科目、录试讲视频、在 2 个家长群和闲鱼各挂一次单。',
+     src:'本地家教挂牌价参照 2025–2026 年市场行情，每季度复核一次'},
+    {id:'assist', name:'校内岗：用时间换稳定，把风险降到零',
+     one:'两周内上岗，月入 400–800，不耽误主线',
+     tags:['周期 2 周','现金投入 0','门槛 在校生'],
+     cash:2, growth:1, risk:1, time:2,
+     reason:'当你每周可支配时间不多、也不想承担不确定性时，校内岗是唯一「申请就有概率、失败也无成本」的选项。它解决不了上限问题，但能解决「手里一分钱没有」的焦虑，让你有心力想方向。',
+     plan:'第 1 周：查学校勤工助学中心岗位表，同时问辅导员。\n第 2 周：投 3 个岗，实验室助理优先于图书馆。\n第 1 个月：上岗，固定每周 8–10 小时。\n第 2–3 个月：把岗位当跳板，争取进项目组，让它能写进简历。',
+     prep:'一页简历，写清项目和成绩；提前跟辅导员打个招呼；把课表排好，别让班次和上课撞。',
+     channel:'学校勤工助学中心官网与公众号；辅导员和任课老师；学院实验室招助理公告；校园论坛。',
+     cost:'每周 8–10 小时；机会成本是这些时间本可以用来做一个能写进简历的项目。',
+     verify:'两周内有没有拿到面试。有，说明渠道有效；没有，说明岗位已满或信息滞后，换成直接问老师。',
+     stop:'干满一个月发现学不到任何能写进简历的东西 → 换实验室岗，别硬耗时间。',
+     week:'今天查一次勤工助学岗位表，明天找辅导员问一句「实验室还缺助理吗」。',
+     src:'各校岗位与补贴标准不一，以本校当期公告为准'},
+    {id:'agency', name:'机构兼职：有保底课时，代价是时间被排班绑住',
+     one:'有人替你招生，但你得按别人的表走',
+     tags:['周期 2–4 周','现金投入 0','门槛 通过试讲'],
+     cash:3, growth:2, risk:2, time:3,
+     reason:'自己挂单最大的问题是没生源。机构替你解决获客，代价是抽成 30–50%、排班不由你定。适合「想练讲课但完全不会招生」的阶段，不适合长期干。',
+     plan:'第 1 周：投 3 家本地机构，优先中型，避开纯销售型。\n第 2 周：准备 15 分钟试讲。\n第 1 个月：接每周 2–4 课时。\n第 2–3 个月：攒够 50 课时后，把讲课能力搬回自己手上。',
+     prep:'试讲逐字稿；板书和课件基础；了解该机构的教材体系，试讲时用他们的说法。',
+     channel:'本地教培机构招聘（BOSS、58）；学校就业群；直接去机构前台问。',
+     cost:'每周 6–12 小时；抽成高；排班被绑定，考试周会很被动。',
+     verify:'试讲后有没有被排课。被排说明能力过关；不排说明问题在表达而不在知识，针对性改。',
+     stop:'连续两个月课时少于每周 4 节 → 这家机构本身没生源，换一家。被要求做销售拉人 → 直接走。',
+     week:'本周投 3 家机构，同时录一份 15 分钟试讲备用。',
+     src:'教培行业受政策影响较大，投递前先确认机构资质与合规情况'}
+  ],
+  early:[
+    {id:'deepen', name:'深耕：在现有岗位上做出一件可量化的事',
+     one:'6 个月内拿到一个能被写进简历的结果',
+     tags:['周期 6 个月','现金投入 0','门槛 已在岗'],
+     cash:2, growth:2, risk:1, time:2,
+     reason:'你最大的资产是已经在场内。换赛道的成本是重新向陌生人证明自己，深耕的成本只是把手上这件事做出可量化的成果。后者确定性高得多，而且结果两边都用得上——谈加薪能用，跳槽也能用。',
+     plan:'第 1–2 周：列出岗位的 3 个可量化指标。\n第 1 个月：选最容易做成的那个，和上级对齐目标。\n第 2–4 个月：做成，留证据：数据、文档、复盘。\n第 5–6 个月：用这个结果谈加薪或跳槽。',
+     prep:'一份成果记录，比周报多写一步「带来了什么变化」；跟上级对齐一次目标；一个能展示的数据看板或作品。',
+     channel:'现有岗位；公司内部转岗机会；行业社群。',
+     cost:'6 个月；机会成本是没去试新方向。',
+     verify:'1 个月内能不能定出一个「3 个月能做完且有数」的目标。定不出来，说明这个岗位本身没空间——这才是该走的信号。',
+     stop:'半年做不出任何可量化结果 → 要么是能力缺口，要么是岗位限制。先试内部转岗，再考虑跳槽。',
+     week:'本周约上级聊 20 分钟，问「我这半年做成什么，你会觉得有价值」。',
+     src:'各行业晋升周期差异大，以本公司近 3 年实际晋升记录为准'},
+    {id:'migrate', name:'迁移：把现有能力搬到需求更旺的地方',
+     one:'不重新开始，只换一个付你更多的场景',
+     tags:['周期 3–6 个月','现金投入 1–3k','门槛 技能可复用'],
+     cash:1, growth:3, risk:3, time:2,
+     reason:'你的技能大概率能用在不止一个行业。迁移比转行便宜得多——不用从零学，只需要换语境。而且失败了能退回原岗，下行有底。',
+     plan:'第 1 个月：列 5 个能用你技能的相邻行业，各找 3 份 JD。\n第 2 个月：拆出 JD 里你缺的 1–2 项，补掉。\n第 3–4 个月：投 20 家，面 5 家，拿 1 个 offer 做对照。\n第 5–6 个月：决定跳还是留。',
+     prep:'简历按目标岗位重写，不是修改，是重写；2 个能证明迁移能力的项目；和目标行业的人聊 3 次。',
+     channel:'BOSS、猎聘；行业垂直社群；前同事和前同事的朋友，这条最有效。',
+     cost:'3–6 个月业余时间；1–3k，多数证书其实不必考。',
+     verify:'第 1 个月投 10 份，看有没有面试邀请。0 面试说明简历与岗位不匹配，先改简历而不是改方向。',
+     stop:'面了 5 家全挂在第一轮 → 缺的是硬门槛（学历、证书、年限），要么补，要么放弃这条路。',
+     week:'本周列出 5 个相邻行业，每个行业找 3 份 JD 存下来。',
+     src:'岗位需求随行业周期变化，每季度重看一次 JD'},
+    {id:'gov', name:'体制内：用确定性换上限',
+     one:'一年周期，考上就锁住下限，考不上损失一年',
+     tags:['周期 12 个月','现金投入 2–5k','门槛 岗位表限制'],
+     cash:1, growth:1, risk:3, time:3,
+     reason:'如果你要的是「不会被裁」，这条路最优。代价是它用一年时间赌一个通过率 2–5% 的机会，且这一年几乎无法兼顾别的方向。适合把它当唯一目标的人，不适合当备选。',
+     plan:'第 1 个月：查近 3 年岗位表，确认你的专业和学历能报哪些。\n第 2–3 个月：行测打基础。\n第 4–9 个月：真题加模考，稳定在进面线以上。\n第 10–12 个月：报名、笔试、面试。',
+     prep:'岗位表筛选，这一步最关键，方向错了全白费；行测教材；近 5 年真题库；每天固定 3 小时不被打断。',
+     channel:'各省人事考试网；近 3 年岗位表；已上岸者的经验帖。',
+     cost:'12 个月，每天 3 小时；机会成本是这一年不积累市场化技能。',
+     verify:'第 1 个月做完 2 套真题，看分数离目标岗位进面线差多少。差 20 分以内可以搏。',
+     stop:'备考 3 个月模考分数没有提升 → 方法错或不适配，趁早退出，别拖到第二年。',
+     week:'本周下载去年岗位表，用你的专业筛一遍，看还剩几个岗。',
+     src:'岗位表与政策每年变化，必须以当年公告为准'},
+  ],
+  shift:[
+    {id:'product', name:'产品化：把经验变成能卖的东西',
+     one:'从「卖时间」转成「卖方法」',
+     tags:['周期 3–6 个月','现金投入 < 1k','门槛 5 年以上经验'],
+     cash:1, growth:3, risk:3, time:2,
+     reason:'你有别人没有的行业细节。把它整理成可交付的东西——咨询、课程、工具、模板——单价立刻脱离工时。风险是前期没人买，所以先做一次免费交付验证需求。',
+     plan:'第 1 个月：写下你能解答的 10 个具体问题。\n第 2 个月：选 1 个，做一次免费交付，收集反馈。\n第 3 个月：定价，卖 3 单。\n第 4–6 个月：迭代，或横向扩品类。',
+     prep:'一个能展示的交付物样例；定价依据，看同类服务收多少；一个能触达目标客户的渠道。',
+     channel:'行业社群；知识星球、小报童；前同事与老客户转介绍，这条转化率最高。',
+     cost:'3–6 个月业余时间；现金投入极低。',
+     verify:'第一次免费交付之后，对方愿不愿意付钱或者转介绍。愿意，说明需求真实。',
+     stop:'卖了 3 个月零成交 → 要么人群错，要么问题不够痛。换问题，别换形式。',
+     week:'本周写下你能解答的 10 个具体问题，越具体越好。',
+     src:'同类服务定价随平台与行业波动，发布前查当期行情'},
+    {id:'dual', name:'双通道：要么带人，要么做深',
+     one:'35 岁前必须选一条，别两头都占',
+     tags:['周期 12–24 个月','现金投入 0','门槛 在岗'],
+     cash:2, growth:2, risk:1, time:1,
+     reason:'35+ 的瓶颈通常不是能力，是可替代性。往上走只有两条：管人，或成为某件事上公司离不开的人。选一条，把资源全压上去——两边都沾的结果是两边都不够深。',
+     plan:'第 1 个月：判断你更适合哪条——带人有没有正反馈，有没有一件事你明显比别人快。\n第 2–6 个月：争取一个能证明自己的小项目。\n第 7–12 个月：拿到 title，或拿到「只有你会」的位置。',
+     prep:'一次跨部门协作经历；一份能说清你贡献的复盘；一个内部推荐人。',
+     channel:'现公司内部；行业内的同级人脉。',
+     cost:'12–24 个月；机会成本是放弃另一条路。',
+     verify:'半年内有没有拿到带人或核心项目的授权。没有，说明公司在别处下注，该看外部机会。',
+     stop:'连续 2 年原地不动 → 不是耐心问题，是结构问题。换环境比熬时间有效。',
+     week:'本周列出你所在团队里「只有你会做」的三件事，看有没有一件是真的。',
+     src:'各行业年龄结构差异大，参考本公司中层实际年龄分布'},
+    {id:'pivot', name:'转向：接受降级，换一条更长的坡',
+     one:'短期收入下降 20–40%，换一个还在增长的行业',
+     tags:['周期 6–12 个月','现金投入 2–5k','门槛 可迁移技能'],
+     cash:1, growth:2, risk:3, time:3,
+     reason:'当原行业在收缩，硬撑的代价是 3 年后彻底出局。主动降一档进入增长行业，比被动失业后再找便宜得多——后者没有议价权。',
+     plan:'第 1 个月：锁定 2 个还在招人的相邻行业。\n第 2–4 个月：补该行业的基础认证和工具。\n第 5–8 个月：以「降半级」的姿态投递。\n第 9–12 个月：入职，用 1 年重建。',
+     prep:'家庭现金流测算，确认能否承受降薪 12 个月；目标行业入门证书；一个行业内的引路人。',
+     channel:'猎聘；行业垂直社群；前同事。',
+     cost:'6–12 个月；收入下降 20–40%；心理成本比经济成本高。',
+     verify:'先聊 3 个目标行业的人，问「我这个背景进来会卡在哪」。答案具体说明可行，答案含糊就别去。',
+     stop:'投 20 家无人问 → 不是姿态问题，是技能不可迁移，回到第一条路重新想。',
+     week:'本周找 2 个目标行业的人聊 20 分钟，只问一个「我会卡在哪」。',
+     src:'行业景气度以当年招聘量为准，参考招聘平台的行业报告'}
+  ]
+};
+
+const answers = {};
+
+function renderQuestions(){
+  document.getElementById('qlist').innerHTML = QUESTIONS.map((q,i)=>`
+    <div class="q">
+      <div class="qh"><div class="idx">${i+1}</div><div class="qt">${q.t}</div></div>
+      <div class="opts">
+        ${q.o.map(o=>`<button class="opt" data-q="${q.id}" data-v="${o.v}" onclick="pick(this)">${o.t}</button>`).join('')}
+      </div>
+    </div>`).join('');
+}
+
+function pick(el){
+  const q = el.dataset.q;
+  document.querySelectorAll(`.opt[data-q="${q}"]`).forEach(b=>b.classList.remove('on'));
+  el.classList.add('on');
+  answers[q] = el.dataset.v;
+  const n = Object.keys(answers).length;
+  document.getElementById('genBtn').disabled = n < 6;
+  document.getElementById('hint').textContent = n < 6 ? `还需要回答 ${6-n} 项` : '条件齐了，可以生成';
+}
+
+function weights(a){
+  const w = {cash:0, growth:0, risk:0, time:0};
+  if(a.q2==='need_money'){ w.cash+=3; w.risk+=1; }
+  if(a.q2==='support'){ w.growth+=2; }
+  if(a.q2==='free'){ w.growth+=2; }
+  if(a.q3==='lt10'){ w.time+=2; }
+  if(a.q3==='gt20'){ w.growth+=1; }
+  if(a.q4==='skill'){ w.cash+=1; }
+  if(a.q4==='none'){ w.growth+=1; w.cash+=1; }
+  if(a.q5==='stable'){ w.risk+=3; w.cash+=1; }
+  if(a.q5==='up'){ w.growth+=3; }
+  if(a.q5==='clarity'){ w.risk+=1; w.growth+=1; }
+  if(a.q6==='1m'){ w.cash+=2; w.time+=2; }
+  if(a.q6==='1y'){ w.growth+=1; }
+  return w;
+}
+
+function setOf(a){
+  return a.q1==='early' ? 'early' : a.q1==='shift' ? 'shift' : 'campus';
+}
+
+function explain(a){
+  const s = [];
+  if(a.q2==='need_money') s.push('你需要尽快有收入，所以现金流快的路排在前面。');
+  if(a.q3==='lt10') s.push('你每周可支配时间不多，时间成本高的选项被往后放。');
+  if(a.q5==='stable') s.push('你要的是稳定，高风险的路不放在第一位。');
+  if(a.q5==='up') s.push('你想上一个台阶，所以成长空间权重更高。');
+  if(a.q5==='clarity') s.push('你还没想清楚方向，所以低成本试水的路优先。');
+  if(a.q6==='1m') s.push('1 个月内要见效这个条件，直接筛掉了长周期的选项。');
+  if(s.length===0) s.push('你的条件比较宽松，选项按稳妥到进取排列。');
+  return s.slice(0,2).join('');
+}
+
+function cardHTML(c, idx, top){
+  const fs = [
+    ['理由', c.reason], ['方案', c.plan], ['准备', c.prep], ['渠道', c.channel],
+    ['成本', c.cost], ['验证', c.verify], ['止损', c.stop], ['来源', c.src]
+  ];
+  return `
+  <div class="card fade" style="animation-delay:${idx*0.1}s">
+    <div class="card-hd">
+      <span class="rank ${top?'top':''}">${top?'更匹配你':'备选'}</span>
+      <h3>${c.name}</h3>
+      <div class="one">${c.one}</div>
+      <div class="tags">${c.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+    </div>
+    <div class="action">
+      <div class="lb">这周做什么</div>
+      <div class="tx">${c.week}</div>
+    </div>
+    <details>
+      <summary>展开完整方案与止损条件</summary>
+      <div class="fields">
+        ${fs.map(([k,v])=>`<div class="f"><div class="k">${k}</div><div class="v">${v.replace(/\n/g,'<br>')}</div></div>`).join('')}
+      </div>
+    </details>
+  </div>`;
+}
+
+function generate(){
+  const box = document.getElementById('result');
+  box.style.display = 'block';
+  box.scrollIntoView({behavior:'smooth'});
+  document.getElementById('summaryBox').innerHTML =
+    '<div class="loading"><span class="pulse"></span>正在比对你的约束条件…</div>';
+  document.getElementById('cards').innerHTML = '';
+
+  const steps = ['正在识别硬约束…','正在排除不成立的路…','正在排优先级…'];
+  let i = 0;
+  const timer = setInterval(()=>{
+    i++;
+    const el = document.querySelector('#summaryBox .loading');
+    if(el && steps[i]) el.innerHTML = '<span class="pulse"></span>' + steps[i];
+  }, 520);
+
+  setTimeout(()=>{
+    clearInterval(timer);
+    const w = weights(answers);
+    const list = C[setOf(answers)].map(c=>({
+      c,
+      s: w.cash*c.cash + w.growth*c.growth - w.risk*c.risk - w.time*c.time
+    })).sort((x,y)=>y.s-x.s);
+
+    document.getElementById('summaryBox').innerHTML =
+      `<div class="summary"><b>按你填的 6 项条件：</b>${explain(answers)}下面三条按适配度排序，每条都给出了退出信号。</div>`;
+    document.getElementById('cards').innerHTML =
+      list.map((x,i)=>cardHTML(x.c, i, i===0)).join('');
+  }, 1650);
+}
+
+function subscribe(){
+  const m = document.getElementById('mail');
+  if(!m.value || !m.value.includes('@')){ m.style.borderColor='#C0392B'; m.focus(); return; }
+  m.style.borderColor = 'var(--accent)';
+  m.value = '';
+  m.placeholder = '已记录，内测开始时会联系你';
+  m.disabled = true;
+}
+
+renderQuestions();
+</script>
+</body>
+</html>

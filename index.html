@@ -94,6 +94,29 @@
     border-radius:0 8px 8px 0;padding:12px 14px;}
   .action .lb{font-size:11px;color:var(--warn);letter-spacing:.06em;margin-bottom:3px;}
   .action .tx{font-size:13.5px;line-height:1.65;}
+
+  /* 专业 → 对口赛事 */
+  .mjr{margin:12px 20px 0;background:#F4FAFB;border:1px solid #D8EAEC;border-radius:10px;padding:14px 15px;}
+  .mjr .lb{font-size:11px;color:#0C6E7A;letter-spacing:.06em;margin-bottom:6px;}
+  .mrow{padding:10px 0;border-bottom:1px dashed #D8EAEC;}
+  .mrow:last-of-type{border-bottom:none;padding-bottom:0;}
+  .mrow .mn{font-size:13.5px;font-weight:600;line-height:1.5;}
+  .mrow .mw{font-size:12px;color:#0C6E7A;margin-top:2px;font-variant-numeric:tabular-nums;line-height:1.6;}
+  .mrow .me{font-size:12.5px;color:var(--muted);line-height:1.65;margin-top:3px;}
+  .mjr .mnote{font-size:11.5px;color:#7E7870;line-height:1.65;margin-top:10px;padding-top:9px;border-top:1px solid #D8EAEC;}
+
+  .evtable{margin-top:22px;}
+  .evtable details{margin:0 0 10px;border:1px solid var(--line);border-radius:var(--radius);
+    background:var(--card);padding:0 18px;}
+  .evtable details[open]{border-color:#D6D1C7;}
+  .evtable summary{display:flex;align-items:center;padding:16px 0;border-top:none;
+    font-size:14px;color:var(--ink);font-weight:600;gap:8px;}
+  .evtable summary::after{content:"展开 ↓";margin-left:auto;font-size:11px;font-weight:400;color:var(--muted);}
+  .evtable details[open] summary::after{content:"收起 ↑";}
+  .evtable details[open] summary{border-bottom:1px solid var(--line);}
+  .evtable summary .cnt{font-size:11px;font-weight:400;color:#9A948B;background:var(--bg);
+    border-radius:4px;padding:1px 7px;}
+  .evtable .mnote{font-size:11.5px;color:#7E7870;line-height:1.7;padding:12px 0 4px;}
   details{margin:16px 20px 20px;}
   summary{cursor:pointer;font-size:13px;color:var(--accent);list-style:none;padding:9px 0;
     border-top:1px solid var(--line);font-weight:500;user-select:none;}
@@ -214,6 +237,7 @@
     <div class="brand">识<em>途</em></div>
     <div class="links">
       <a href="#goal">短期目标</a>
+      <a href="#events">赛事速查</a>
       <a href="#assess">深度测评</a>
     </div>
   </div>
@@ -227,7 +251,7 @@
     <p class="sub">两个板块。<b style="font-weight:500;color:var(--ink);">短期目标</b>回答「这四周做什么」——六道题，三条能动的路。<b style="font-weight:500;color:var(--ink);">深度测评</b>回答「往哪个方向走」——用公版量表看清兴趣和性格，再谈长期。</p>
     <div class="entries">
       <button class="entry" onclick="document.getElementById('goal').scrollIntoView({behavior:'smooth'})">
-        <div class="et">短期目标 <span class="en">6 题 · 3 分钟</span></div>
+        <div class="et">短期目标 <span class="en">6–7 题 · 3 分钟</span></div>
         <div class="ed">先看清你是哪种迷茫，再给三条四周内能动起来的路，每条带止损条件。</div>
       </button>
       <button class="entry" onclick="document.getElementById('assess').scrollIntoView({behavior:'smooth'})">
@@ -268,8 +292,8 @@
 
   <section id="diagnose">
     <div class="eyebrow">第一步 · 诊断</div>
-    <h2>六个问题，三分钟</h2>
-    <p class="sub" style="margin-bottom:26px;">按真实情况填。第 5 题最关键——它决定给你哪一类的建议。</p>
+    <h2>先六个问题，三分钟</h2>
+    <p class="sub" style="margin-bottom:26px;">按真实情况填。第 5 题最关键——它决定给你哪一类的建议。在校生会多一道专业题，用来挑对口赛事。</p>
     <div id="qlist"></div>
     <div class="genbar">
       <button class="btn" id="genBtn" disabled onclick="generate()">生成我的三条路线</button>
@@ -282,6 +306,16 @@
     <div id="summaryBox"></div>
     <div id="cards"></div>
     <p class="tip">每条路都以「一周内能做的第一小步」结尾。先做那一小步，再谈要不要长期投入。</p>
+  </section>
+
+  <div class="divider"></div>
+
+  <section id="events">
+    <div class="eyebrow">附 · 对口赛事速查</div>
+    <h2>别在不对口的赛道上花一个学期</h2>
+    <p class="sub" style="margin-top:8px;">同一个学期，报错比赛等于白干。按专业找你的那几场，再按报名时间倒推准备节奏。</p>
+    <div class="evtable" id="eventList"></div>
+    <p class="tip">时间为历年常规节奏（参考 2025–2026 赛季），每年由主办方与本校教务处调整；两年一届的赛事年份以当年公告为准。<br>同一场比赛，A 校算国家级、B 校可能不认——报名前先查本校的竞赛认定目录，这决定了它对你保研有没有用。</p>
   </section>
 
   <div class="divider"></div>
@@ -429,6 +463,15 @@ const QUESTIONS = [
     {v:'1m', t:'1 个月内要见效'},
     {v:'3_6m', t:'3–6 个月'},
     {v:'1y', t:'一年以上'}
+  ]},
+  {id:'q7', only:'campus', qn:'只用来挑对口赛事，不影响其他路线', t:'你的专业大类是？', o:[
+    {v:'cs',  t:'计算机 / 软件'},
+    {v:'ee',  t:'电子 / 自动化 / 通信'},
+    {v:'me',  t:'机械 / 材料 / 土木'},
+    {v:'biz', t:'经管 / 金融 / 统计'},
+    {v:'med', t:'医学 / 生物 / 药学'},
+    {v:'lib', t:'文史 / 法学 / 外语'},
+    {v:'other', t:'还没定 / 其他'}
   ]}
 ];
 
@@ -699,6 +742,100 @@ const C = {
   ]
 };
 
+// 专业大类 → 对口赛事与时间轴
+// 时间参考 2025–2026 赛季的历年节奏；两年一届的赛事年份、以及各校是否认定，
+// 每年都会调整，报名前必须以教务处与学院当年通知为准。
+const MAJORS = {
+  cs:{label:'计算机 / 软件',
+    comps:[
+      {n:'蓝桥杯（软件赛）', w:'报名 10–12 月 · 省赛 3–4 月 · 国赛 5–6 月',
+       e:'个人赛，刷题就能上，是最容易拿到的第一个奖；含金量中等，别把它当终点'},
+      {n:'ICPC / CCPC 程序设计竞赛', w:'网络预选 8–9 月 · 区域赛 9–11 月 · 总决赛次年',
+       e:'三人一队、要半年以上训练，含金量最高；能被教练选进队，比你自己报名更关键'},
+      {n:'中国大学生计算机设计大赛', w:'报名 3–4 月 · 省赛 5 月 · 国赛 7 月',
+       e:'作品赛，有项目就能报，适合把课程作业直接改成参赛作品'},
+      {n:'中国高校计算机大赛（微信小程序 / 大数据等赛道）', w:'报名 3–5 月 · 决赛 7–8 月',
+       e:'作品赛，1–3 人即可，最适合练一次完整的产品交付'}
+    ],
+    tip:'这行的现实是：一个能跑、有人用的开源项目，比一张省奖更能打。竞赛的作用是逼你在一个学期内做出东西，不是收集证书。'},
+
+  ee:{label:'电子 / 自动化 / 通信',
+    comps:[
+      {n:'全国大学生电子设计竞赛（电赛）', w:'双数年省赛、单数年国赛 · 报名 5–6 月 · 赛期 8 月（四天三夜封闭）',
+       e:'硬件方向含金量最高的赛；考的是四天内从零到交付，赛前不模拟两次必崩'},
+      {n:'全国大学生智能汽车竞赛', w:'报名 3–4 月 · 分区赛 7 月 · 国赛 8 月',
+       e:'硬件/算法/机械分工明确，新人容易进队，是很好的第一支队伍'},
+      {n:'RoboMaster 机甲大师赛', w:'招新 9–11 月 · 分区赛 5–6 月 · 国赛 8 月',
+       e:'战队常年运转，本科生工程能力训练最扎实的地方；代价是投入一整年'},
+      {n:'全国大学生集成电路创新创业大赛', w:'报名 3–5 月 · 决赛 7–8 月',
+       e:'微电子、集成电路方向最对口，题目由企业出，获奖对进设计公司有直接帮助'}
+    ],
+    tip:'电赛是这行的硬通货，但它只考四天。平时做得再好，赛场上找不到元器件、焊错一根线，分数就没了——赛前把元器件清单和备用方案准备好。'},
+
+  me:{label:'机械 / 材料 / 土木',
+    comps:[
+      {n:'全国大学生机械创新设计大赛', w:'两年一届（多在双数年）· 校赛 3–4 月 · 省赛 5–6 月 · 国赛 8 月',
+       e:'要做实物，周期最长、最花钱，也是最能写进简历的一类'},
+      {n:'全国大学生工程训练综合能力竞赛（工训赛）', w:'两年一届 · 校赛 11–12 月 · 省赛 4–5 月',
+       e:'无碳小车、智能物流这类命题，考动手和工艺，大二就能参加'},
+      {n:'全国大学生先进成图技术与产品信息建模创新大赛', w:'报名 3–5 月 · 国赛 7–8 月',
+       e:'制图与建模基本功赛，投入小、见效快，适合当第一场热身'},
+      {n:'全国大学生结构设计竞赛（土木）', w:'校赛 4–5 月 · 省赛 6–7 月 · 国赛 10 月',
+       e:'模型加载到破坏，土木方向最对口，评分当场出，没有主观分'}
+    ],
+    tip:'机械类比赛的瓶颈通常不是设计，是加工。提前两周排队用机床、3D 打印，别在截止前三天等设备。'},
+
+  biz:{label:'经管 / 金融 / 统计',
+    comps:[
+      {n:'全国大学生市场调查与分析大赛（市调赛）', w:'报名 10–12 月 · 校赛 3 月 · 省赛 4 月 · 国赛 5 月',
+       e:'经管参与人数最多、最容易组队；产出是一份完整的调研报告，能直接当简历作品'},
+      {n:'全国大学生电子商务「三创赛」', w:'报名 11–12 月 · 校赛 3–4 月 · 省赛 5–6 月 · 国赛 7 月',
+       e:'商业计划书加答辩，适合想练路演和讲故事的人'},
+      {n:'全国大学生统计建模大赛', w:'报名 3–4 月 · 提交 5 月 · 答辩 6–7 月',
+       e:'需要一点 R 或 Python，是经管里少数真正看数据分析能力的赛'},
+      {n:'案例分析类（CIMA、毕马威企业文化案例分析等）', w:'报名 3–5 月 · 决赛 6 月',
+       e:'咨询风格，部分为全英文；对口咨询、四大，面试时可以直接讲'}
+    ],
+    tip:'经管类比赛的分数七成在「讲清楚」，三成在内容。找一个会做 PPT、敢上台讲的人组队，比多找一个写报告的更有用。'},
+
+  med:{label:'医学 / 生物 / 药学',
+    comps:[
+      {n:'全国大学生生命科学竞赛（科学探究类 / 创新创业类）', w:'报名 3–4 月 · 省赛 6–7 月 · 国赛 8 月',
+       e:'要有真实课题和数据，几乎必须依托导师和实验室，临时组队做不出来'},
+      {n:'全国大学生基础医学创新研究暨实验设计论坛', w:'报名 3–5 月 · 分区赛 6 月 · 国赛 8 月',
+       e:'实验设计加答辩，大二大三最合适，是保研材料里最实用的一项'},
+      {n:'大学生创新创业训练计划（大创）', w:'申报 3–4 月 · 中期 11 月 · 结题次年 5 月',
+       e:'门槛最低的科研入口：校级立项就能开始，还有经费；先立项，再谈竞赛'}
+    ],
+    tip:'医学生物这条路，竞赛是实验室的副产品，不是替代品。没进组就报名，多半交不出一份能看的作品——先按「进实验室」那条走。'},
+
+  lib:{label:'文史 / 法学 / 外语',
+    comps:[
+      {n:'「外研社·国才杯」英语演讲 / 写作 / 阅读大赛', w:'校赛 9–10 月 · 省赛 10–11 月 · 国赛 12 月',
+       e:'个人赛，英语好就能上，投入产出比最高，是文科生最容易拿的国家级奖'},
+      {n:'全国大学生英语竞赛（NECCS）', w:'报名 12–3 月 · 初赛 4 月 · 决赛 5 月',
+       e:'笔试为主，难度低于外研社杯，适合作保底'},
+      {n:'全国大学生广告艺术大赛（大广赛）', w:'投稿 3–6 月 · 省赛 6–7 月 · 国赛 9 月',
+       e:'文案、策划、设计都能报，跨专业组队最容易，作品可直接进作品集'},
+      {n:'全国高校模拟法庭竞赛（如「理律杯」）', w:'报名 9–10 月 · 比赛 11 月',
+       e:'法学最核心的赛事，需要长期集训；不进队就自己去看往年赛题和书状'}
+    ],
+    tip:'文科不缺比赛，缺的是作品。一篇发在正规刊物的论文、一份真跑过实地的一手调研，比三张奖状更有说服力。'},
+
+  other:{label:'还没定 / 其他专业',
+    comps:[
+      {n:'中国国际大学生创新大赛（原「互联网+」）', w:'报名 3–5 月 · 校赛 5–6 月 · 省赛 7–8 月 · 国赛 10 月',
+       e:'全专业都能报，看项目和团队，不看专业；校内选拔最激烈，先进校赛'},
+      {n:'「挑战杯」课外学术科技作品竞赛', w:'两年一届（多在单数年）· 校赛 10–12 月 · 省赛 4–5 月 · 国赛 10–11 月',
+       e:'学术论文、调研报告、科技发明都收，文科理科都能上，保研加分认可度最高'},
+      {n:'「挑战杯」中国大学生创业计划竞赛', w:'两年一届（多在双数年）· 校赛 12–3 月 · 省赛 5–6 月 · 国赛 10 月',
+       e:'要商业计划书，重在能不能落地，适合已经有项目的团队'},
+      {n:'大学生创新创业训练计划（大创）', w:'申报 3–4 月 · 中期 11 月 · 结题次年 5 月',
+       e:'门槛最低：校级立项就能开始，还给经费。这是大多数人的第一块跳板'}
+    ],
+    tip:'专业还没定时就走通用赛道。大创立项是成本最低的起点——它同时给你经费、一个项目署名和一位指导老师，这三样是后面所有比赛的入场券。'}
+};
+
 const TYPE_PREF = {
   no_options: {info:3, skill:1, academic:1, proof:1},
   too_many:   {cash:2, info:1, state:1, proof:1},
@@ -733,7 +870,7 @@ const answers = {};
 
 function renderQuestions(){
   document.getElementById('qlist').innerHTML = QUESTIONS.map((q,i)=>`
-    <div class="q">
+    <div class="q" data-id="${q.id}"${q.only === 'campus' ? ' style="display:none"' : ''}>
       <div class="qh">
         <div class="idx">${i+1}</div>
         <div>
@@ -747,14 +884,30 @@ function renderQuestions(){
     </div>`).join('');
 }
 
+// 在校生多一道专业题（第 7 题），已工作的人不需要
+function needCount(){
+  return (answers.q1 || '').indexOf('campus') === 0 ? 7 : 6;
+}
+
+function refresh(){
+  const n = Object.keys(answers).length, need = needCount();
+  document.getElementById('genBtn').disabled = n < need;
+  document.getElementById('hint').textContent = n < need ? `还需要回答 ${need-n} 项` : '条件齐了，可以生成';
+}
+
 function pick(el){
   const q = el.dataset.q;
   document.querySelectorAll(`.opt[data-q="${q}"]`).forEach(b=>b.classList.remove('on'));
   el.classList.add('on');
   answers[q] = el.dataset.v;
-  const n = Object.keys(answers).length;
-  document.getElementById('genBtn').disabled = n < 6;
-  document.getElementById('hint').textContent = n < 6 ? `还需要回答 ${6-n} 项` : '条件齐了，可以生成';
+
+  if(q === 'q1'){
+    const isCampus = answers.q1.indexOf('campus') === 0;
+    const row = document.querySelector('.q[data-id="q7"]');
+    if(row) row.style.display = isCampus ? '' : 'none';
+    if(!isCampus) delete answers.q7;
+  }
+  refresh();
 }
 
 function weights(a){
@@ -795,11 +948,26 @@ function extraNote(a){
   return '';
 }
 
+function majorBlock(m){
+  return `
+  <div class="mjr">
+    <div class="lb">${m.label} 对口这几场 · 按报名时间排</div>
+    ${m.comps.map(x=>`
+      <div class="mrow">
+        <div class="mn">${x.n}</div>
+        <div class="mw">${x.w}</div>
+        <div class="me">${x.e}</div>
+      </div>`).join('')}
+    <div class="mnote">${m.tip}</div>
+  </div>`;
+}
+
 function cardHTML(c, idx, top){
   const fs = [
     ['理由', c.reason], ['方案', c.plan], ['准备', c.prep], ['渠道', c.channel],
     ['成本', c.cost], ['验证', c.verify], ['止损', c.stop], ['来源', c.src]
   ];
+  const mj = (c.id === 'compete' && MAJORS[answers.q7]) ? majorBlock(MAJORS[answers.q7]) : '';
   return `
   <div class="card fade" style="animation-delay:${idx*0.1}s">
     <div class="card-hd">
@@ -815,6 +983,7 @@ function cardHTML(c, idx, top){
       <div class="lb">这周做什么</div>
       <div class="tx">${c.week}</div>
     </div>
+    ${mj}
     <details>
       <summary>展开完整方案与止损条件</summary>
       <div class="fields">
@@ -1168,6 +1337,19 @@ function showResult(){
 }
 
 renderQuestions();
+
+// 赛事速查：与诊断结果共用同一份 MAJORS 数据
+document.getElementById('eventList').innerHTML = Object.values(MAJORS).map(m=>`
+  <details>
+    <summary>${m.label}<span class="cnt">${m.comps.length} 场</span></summary>
+    ${m.comps.map(x=>`
+      <div class="mrow">
+        <div class="mn">${x.n}</div>
+        <div class="mw">${x.w}</div>
+        <div class="me">${x.e}</div>
+      </div>`).join('')}
+    <div class="mnote">${m.tip}</div>
+  </details>`).join('');
 
 document.getElementById('sampleCard').innerHTML =
   cardHTML(C.campus.find(c=>c.id==='tutor'), 0, false);

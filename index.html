@@ -64,7 +64,6 @@
   .genbar{display:flex;align-items:center;gap:16px;margin-top:24px;flex-wrap:wrap;}
   .genbar .hint{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;}
 
-  #result{display:none;}
   .diag{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);
     border-radius:0 var(--radius) var(--radius) 0;padding:20px 22px;margin-bottom:10px;}
   .diag .dtag{font-size:11px;letter-spacing:.08em;color:var(--accent);margin-bottom:6px;}
@@ -114,8 +113,10 @@
   .evtable details[open]{border-color:#D6D1C7;}
   .evtable summary{display:flex;align-items:center;padding:16px 0;border-top:none;
     font-size:14px;color:var(--ink);font-weight:600;gap:8px;}
-  .evtable summary::after{content:"展开 ↓";margin-left:auto;font-size:11px;font-weight:400;color:var(--muted);}
-  .evtable details[open] summary::after{content:"收起 ↑";}
+  .evtable summary::after{content:"";margin-left:auto;flex:none;width:7px;height:7px;
+    border-right:1.5px solid #A8A29A;border-bottom:1.5px solid #A8A29A;
+    transform:rotate(45deg) translateY(-2px);transition:transform .2s;}
+  .evtable details[open] summary::after{transform:rotate(-135deg) translateY(-2px);}
   .evtable details[open] summary{border-bottom:1px solid var(--line);}
   .evtable summary .cnt{font-size:11px;font-weight:400;color:#9A948B;background:var(--bg);
     border-radius:4px;padding:1px 7px;}
@@ -124,8 +125,10 @@
   summary{cursor:pointer;font-size:13px;color:var(--accent);list-style:none;padding:9px 0;
     border-top:1px solid var(--line);font-weight:500;user-select:none;}
   summary::-webkit-details-marker{display:none;}
-  summary::after{content:" ↓";font-size:11px;}
-  details[open] summary::after{content:" ↑";}
+  summary::after{content:"";display:inline-block;width:6px;height:6px;margin-left:7px;
+    border-right:1.5px solid var(--accent);border-bottom:1.5px solid var(--accent);
+    transform:rotate(45deg) translateY(-1px);opacity:.75;transition:transform .2s;}
+  details[open] summary::after{transform:rotate(-135deg) translateY(-1px);}
   .fields{margin-top:6px;}
   .f{display:grid;grid-template-columns:56px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid #F1EEE8;}
   .f:last-child{border-bottom:none;}
@@ -153,18 +156,37 @@
   .fade{animation:fu .5s ease both;}
   @keyframes fu{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
-  .nav{position:sticky;top:0;z-index:50;background:#F7F6F3;border-bottom:1px solid var(--line);}
-  .nav .in{max-width:700px;margin:0 auto;padding:11px 20px;display:flex;align-items:center;justify-content:space-between;}
-  .brand{font-size:16px;font-weight:600;letter-spacing:.06em;}
-  .brand em{font-style:normal;color:var(--accent);}
-  .stepname{font-size:12px;color:var(--muted);letter-spacing:.04em;}
-  .navprog{height:2px;background:#EFECE5;}
-  .navprog i{display:block;height:100%;width:0;background:var(--accent);transition:width .45s ease;}
+  /* ---------- 布局：左栏分类导航 + 右侧内容 ---------- */
+  .app{display:flex;align-items:flex-start;min-height:100vh;}
+  .side{flex:none;width:238px;position:sticky;top:0;height:100vh;
+    display:flex;flex-direction:column;padding:26px 18px 20px;
+    border-right:1px solid var(--line);background:#FAF9F6;}
+  .side-brand{font-size:18px;font-weight:600;letter-spacing:.1em;padding:0 10px;}
+  .side-brand em{font-style:normal;color:var(--accent);}
+  .side-sub{font-size:11px;color:#9A948B;letter-spacing:.06em;padding:4px 10px 26px;}
+  .snav-list{display:flex;flex-direction:column;gap:3px;}
+  .snav{display:block;width:100%;text-align:left;background:transparent;border:0;border-radius:10px;
+    padding:10px 12px;cursor:pointer;font-family:inherit;transition:background .15s;position:relative;}
+  .snav .n{font-size:14px;font-weight:500;color:var(--ink);line-height:1.5;}
+  .snav .d{font-size:11.5px;color:#9A948B;margin-top:1px;line-height:1.45;}
+  .snav:hover{background:#F1EEE7;}
+  .snav.on:hover{background:var(--accent-soft);}
+  .snav.on{background:var(--accent-soft);}
+  .snav.on .n{color:var(--accent);font-weight:600;}
+  .snav.on .d{color:#7E8C86;}
+  .snav.on::before{content:"";position:absolute;left:-18px;top:11px;bottom:11px;
+    width:2px;border-radius:2px;background:var(--accent);}
+  .side-foot{margin-top:auto;font-size:11px;color:#9A948B;line-height:1.75;
+    padding:16px 10px 0;border-top:1px solid var(--line);}
 
-  /* 分步流程：一次只展开一部分 */
-  .stage{max-width:700px;margin:0 auto;padding:0 20px;}
-  .step{display:none;padding:46px 0 68px;}
-  .step.on{display:block;animation:fu .4s ease both;}
+  .main{flex:1;min-width:0;}
+  .inner{max-width:720px;margin:0 auto;padding:44px 30px 80px;}
+  .panel{display:none;padding:0;}
+  .panel.on{display:block;animation:fu .35s ease both;}
+  .pstep{display:none;}
+  .pstep.on{display:block;animation:fu .35s ease both;}
+  .panel .hero{padding:14px 0 0;}
+  .panel-head{margin-bottom:26px;}
   .stepnav{display:flex;align-items:center;gap:10px;margin-top:34px;padding-top:22px;
     border-top:1px solid var(--line);}
   .stepnav .spacer{flex:1;}
@@ -202,7 +224,7 @@
 
   .item{padding:15px 0;border-bottom:1px solid #F1EEE8;}
   .item .iq{font-size:14px;margin-bottom:10px;line-height:1.6;}
-  .scale{display:flex;gap:6px;}
+  .scale{display:flex;gap:6px;max-width:470px;}
   .scale button{flex:1;border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 0;
     font-size:10.5px;color:var(--muted);cursor:pointer;font-family:inherit;line-height:1.35;transition:all .12s;}
   .scale button:hover{border-color:#C9C3B8;}
@@ -233,9 +255,27 @@
   .why p{font-size:13px;color:var(--muted);line-height:1.75;}
   .why p + p{margin-top:8px;}
 
+  /* 窄屏：左栏收成顶部标签条 */
+  @media (max-width:880px){
+    .app{display:block;}
+    .side{position:sticky;top:0;z-index:60;width:auto;height:auto;flex-direction:row;
+      align-items:center;gap:5px;padding:10px 14px;overflow-x:auto;
+      border-right:0;border-bottom:1px solid var(--line);
+      background:rgba(250,249,246,.96);backdrop-filter:blur(8px);}
+    .side-brand{font-size:15px;letter-spacing:.08em;padding:0 10px 0 2px;flex:none;}
+    .side-sub,.side-foot{display:none;}
+    .snav-list{flex-direction:row;gap:5px;}
+    .snav{width:auto;white-space:nowrap;padding:6px 13px;border-radius:999px;
+      border:1px solid transparent;}
+    .snav .d{display:none;}
+    .snav .n{font-size:13px;}
+    .snav.on{border-color:#CBE7DC;}
+    .snav.on::before{display:none;}
+    .inner{padding:30px 20px 64px;}
+  }
+
   @media (max-width:640px){
     section{padding:44px 0;}
-    .step{padding:32px 0 56px;}
     .stepnav{flex-direction:column;align-items:stretch;}
     .stepnav .spacer{display:none;}
     .stepnav .btn,.stepnav .ghost{width:100%;text-align:center;}
@@ -257,218 +297,244 @@
 </head>
 <body>
 
-<nav class="nav">
-  <div class="in">
-    <div class="brand">识<em>途</em></div>
-    <div class="stepname" id="stepName">开始</div>
-  </div>
-  <div class="navprog"><i id="navProg"></i></div>
-</nav>
+<div class="app">
 
-<div class="stage">
+  <aside class="side">
+    <div class="side-brand">识<em>途</em></div>
+    <div class="side-sub">路径规划 · 内测版</div>
+    <nav class="snav-list">
+      <button class="snav on" data-view="goal" onclick="showPanel('goal')">
+        <div class="n">短期目标</div>
+        <div class="d">这四周做什么</div>
+      </button>
+      <button class="snav" data-view="events" onclick="showPanel('events')">
+        <div class="n">赛事速查</div>
+        <div class="d">你的专业对口哪几场</div>
+      </button>
+      <button class="snav" data-view="assess" onclick="showPanel('assess')">
+        <div class="n">深度测评</div>
+        <div class="d">往哪个方向走</div>
+      </button>
+      <button class="snav" data-view="about" onclick="showPanel('about')">
+        <div class="n">方法与说明</div>
+        <div class="d">为什么这样设计</div>
+      </button>
+    </nav>
+    <div class="side-foot">纯前端页面<br>答案不离开浏览器</div>
+  </aside>
 
-  <!-- 00 · 封面 -->
-  <section class="step on" data-step="0">
-    <div class="hero">
-      <div class="kicker"><span class="dot"></span>识途 · 内测版</div>
-      <h1>先认得路，<br>再谈走<span>多远</span>。</h1>
-      <p class="sub">不是所有迷茫都缺方案。有人缺信息，有人缺状态，有人缺的只是排除。先分清你是哪一种，再谈这四周做什么。</p>
-      <button class="btn" style="margin-top:28px;" onclick="showStep(1)">开始诊断</button>
-      <div class="cover-hint">6–7 题 · 3 分钟 · 不用注册 · 答案不离开浏览器</div>
-    </div>
+  <main class="main">
 
-    <div class="pain" style="margin-top:46px;">
-      <div class="item">
-        <div class="num">01</div>
-        <div class="t">给错药</div>
-        <div class="d">明明缺的是信息，却被告知「先动起来」。动错方向比不动更贵。</div>
-      </div>
-      <div class="item">
-        <div class="num">02</div>
-        <div class="t">选不出</div>
-        <div class="d">每条都想试，每条都没试深。缺的不是选项，是排除。</div>
-      </div>
-      <div class="item">
-        <div class="num">03</div>
-        <div class="t">做不动</div>
-        <div class="d">知道该干什么，就是干不动。这时候规划再多也落不了地。</div>
-      </div>
-    </div>
-  </section>
+    <!-- ═══ 板块一 · 短期目标 ═══ -->
+    <section class="panel on" data-view="goal">
+      <div class="inner">
 
-  <!-- 01 · 诊断（一次一题） -->
-  <section class="step" data-step="1">
-    <div class="eyebrow">第一步 · 诊断</div>
-    <h2>先看清你卡在哪一层</h2>
-    <p class="sub" style="margin-top:8px;">按真实情况填，没有标准答案。第 5 题最关键——它决定给你哪一类的建议。</p>
+        <!-- 封面 -->
+        <div class="pstep on" data-pstep="0">
+          <div class="hero">
+            <div class="kicker"><span class="dot"></span>短期目标</div>
+            <h1>先认得路，<br>再谈走<span>多远</span>。</h1>
+            <p class="sub">不是所有迷茫都缺方案。有人缺信息，有人缺状态，有人缺的只是排除。先分清你是哪一种，再谈这四周做什么。</p>
+            <button class="btn" style="margin-top:28px;" onclick="goalStep(1)">开始诊断</button>
+            <div class="cover-hint">6–7 题 · 3 分钟 · 不用注册 · 答案不离开浏览器</div>
+          </div>
 
-    <div class="qbar">
-      <div class="qtext" id="qprog">第 1 题</div>
-      <div class="qtrack"><i id="qfill"></i></div>
-    </div>
-
-    <div id="qlist"></div>
-
-    <div class="genbar" id="genbar" style="display:none;">
-      <button class="btn" onclick="generate()">生成我的三条路线</button>
-      <span class="hint">都答完了</span>
-    </div>
-
-    <div class="stepnav">
-      <button class="ghost" onclick="showStep(0)">返回</button>
-      <div class="spacer"></div>
-      <button class="ghost" id="qback" style="display:none;" onclick="prevQ()">上一题</button>
-    </div>
-  </section>
-
-  <!-- 02 · 结果 -->
-  <section class="step" data-step="2">
-    <div class="eyebrow">第二步 · 你的三条路线</div>
-    <div id="summaryBox"></div>
-    <div id="cards"></div>
-    <p class="tip">每条路都以「一周内能做的第一小步」结尾。先做那一小步，再谈要不要长期投入。</p>
-    <div class="stepnav">
-      <button class="ghost" onclick="qIndex=0;renderQ();showStep(1)">改答案</button>
-      <div class="spacer"></div>
-      <button class="btn" onclick="showStep(3)">看对口赛事</button>
-    </div>
-  </section>
-
-  <!-- 03 · 赛事速查 -->
-  <section class="step" data-step="3">
-    <div class="eyebrow">第三步 · 对口赛事</div>
-    <h2>别在不对口的赛道上花一个学期</h2>
-    <p class="sub" style="margin-top:8px;">同一个学期，报错比赛等于白干。按专业找你的那几场，再按报名时间倒推准备节奏。</p>
-    <div class="evtable" id="eventList"></div>
-    <p class="tip">时间为历年常规节奏（参考 2025–2026 赛季），每年由主办方与本校教务处调整；两年一届的赛事年份以当年公告为准。<br>同一场比赛，A 校算国家级、B 校可能不认——报名前先查本校的竞赛认定目录，这决定了它对你保研有没有用。</p>
-    <div class="stepnav">
-      <button class="ghost" onclick="showStep(2)">上一步</button>
-      <div class="spacer"></div>
-      <button class="btn" onclick="showStep(4)">去做深度测评</button>
-    </div>
-  </section>
-
-  <!-- 04 · 深度测评 -->
-  <section class="step" data-step="4">
-    <div id="testPick">
-      <div class="sect-head">
-        <div class="st">第四步 · 深度测评</div>
-        <h2>你适合往哪个方向走</h2>
-        <p class="sub" style="margin-top:8px;">前一步解决「这四周做什么」，这里解决「往哪个方向走」。两份量表都来自公共领域，可以免费使用，也敢把依据写给你看。</p>
-      </div>
-
-      <div class="tests">
-        <div class="test">
-          <div class="tt">职业兴趣 · RIASEC</div>
-          <div class="td">24 道偏好题，测你在六类活动上的兴趣强度：实务、研究、艺术、社会、企业、常规。要谈具体职业方向，用这个最直接。</div>
-          <div class="tm">24 题 · 约 5 分钟</div>
-          <button class="btn" onclick="startTest('riasec')">开始测评</button>
-          <div class="src">依据美国劳工部 O*NET Interest Profiler 的兴趣分类</div>
+          <div class="pain" style="margin-top:46px;">
+            <div class="item">
+              <div class="num">01</div>
+              <div class="t">给错药</div>
+              <div class="d">明明缺的是信息，却被告知「先动起来」。动错方向比不动更贵。</div>
+            </div>
+            <div class="item">
+              <div class="num">02</div>
+              <div class="t">选不出</div>
+              <div class="d">每条都想试，每条都没试深。缺的不是选项，是排除。</div>
+            </div>
+            <div class="item">
+              <div class="num">03</div>
+              <div class="t">做不动</div>
+              <div class="d">知道该干什么，就是干不动。这时候规划再多也落不了地。</div>
+            </div>
+          </div>
         </div>
-        <div class="test">
-          <div class="tt">性格五维 · 大五</div>
-          <div class="td">20 道自评题，测开放性、尽责性、外向性、宜人性、情绪敏感度。它比 MBTI 更能预测工作表现，而且没有版权问题。</div>
-          <div class="tm">20 题 · 约 4 分钟</div>
-          <button class="btn" onclick="startTest('bigfive')">开始测评</button>
-          <div class="src">依据 IPIP 国际人格项目库（公共领域，可自由使用）</div>
+
+        <!-- 诊断（一次一题） -->
+        <div class="pstep" data-pstep="1">
+          <div class="eyebrow">诊断</div>
+          <h2>先看清你卡在哪一层</h2>
+          <p class="sub" style="margin-top:8px;">按真实情况填，没有标准答案。第 5 题最关键——它决定给你哪一类的建议。</p>
+
+          <div class="qbar">
+            <div class="qtext" id="qprog">第 1 题</div>
+            <div class="qtrack"><i id="qfill"></i></div>
+          </div>
+
+          <div id="qlist"></div>
+
+          <div class="genbar" id="genbar" style="display:none;">
+            <button class="btn" onclick="generate()">生成我的三条路线</button>
+            <span class="hint">都答完了</span>
+          </div>
+
+          <div class="stepnav">
+            <button class="ghost" onclick="goalStep(0)">返回</button>
+            <div class="spacer"></div>
+            <button class="ghost" id="qback" style="display:none;" onclick="prevQ()">上一题</button>
+          </div>
         </div>
+
+        <!-- 结果 -->
+        <div class="pstep" data-pstep="2">
+          <div class="eyebrow">你的三条路线</div>
+          <div id="summaryBox"></div>
+          <div id="cards"></div>
+          <p class="tip">每条路都以「一周内能做的第一小步」结尾。先做那一小步，再谈要不要长期投入。</p>
+          <div class="stepnav">
+            <button class="ghost" onclick="qIndex=0;renderQ();goalStep(1)">改答案</button>
+            <div class="spacer"></div>
+            <button class="btn" onclick="showPanel('events')">看对口赛事</button>
+          </div>
+        </div>
+
       </div>
+    </section>
 
-      <div class="why">
-        <div class="wt">为什么这里没有 MBTI</div>
-        <p>MBTI 是注册商标，任何产品未经授权都不能提供正式测评；更实际的问题是它的重测信度偏低——同一个人隔几周再测，类型经常变。拿它做职业决策，风险不小。</p>
-        <p>大五人格是目前学术界共识度最高的性格框架，也是心理学研究和企业人才测评里实际在用的那个。我们选它，是因为它对你有用，不是因为它流行。</p>
-      </div>
-
-      <div class="box" style="margin-top:16px;">
-        <h3>关于保密</h3>
-        <ul>
-          <li>所有题目与计分都在你的浏览器里完成，答案不会发送到任何服务器</li>
-          <li>不需要姓名、手机号、身份证号，不注册也能用完</li>
-          <li>结果默认不保存，关掉页面就没了；要留就自己存一份</li>
-          <li>没有广告推送，不做用户画像，不向任何第三方提供数据</li>
-        </ul>
-        <div class="note">当前版本是纯前端页面，没有后端和数据库，所以上面这些是可以当场验证的事实，不是口号。<br>如果将来接入账号体系，会先说明哪些数据被保存、保存多久、怎么删除，再让你决定。</div>
-      </div>
-    </div>
-
-    <div id="testRun" style="display:none;">
-      <div id="testBody"></div>
-    </div>
-
-    <div class="stepnav">
-      <button class="ghost" onclick="showStep(3)">上一步</button>
-      <div class="spacer"></div>
-      <button class="btn" onclick="showStep(5)">看方法说明</button>
-    </div>
-  </section>
-
-  <!-- 05 · 方法 + 样例 + 订阅 -->
-  <section class="step" data-step="5">
-    <div class="method">
-      <div class="eyebrow">方法 · 为什么这样设计</div>
-      <h2>五个和「问 AI」不一样的地方</h2>
-      <div class="row">
-        <div class="mk">01</div>
-        <div>
-          <div class="mt">先分清是哪种迷茫</div>
-          <div class="md">缺信息的人需要采集，缺状态的人需要修复，选项太多的人需要排除。四种迷茫对应四套完全不同的建议，不先分类就直接给方案，等于给错药。</div>
+    <!-- ═══ 板块二 · 赛事速查 ═══ -->
+    <section class="panel" data-view="events">
+      <div class="inner">
+        <div class="eyebrow">赛事速查</div>
+        <h2>别在不对口的赛道上花一个学期</h2>
+        <p class="sub" style="margin-top:8px;">同一个学期，报错比赛等于白干。按专业找你的那几场，再按报名时间倒推准备节奏。</p>
+        <div class="evtable" id="eventList"></div>
+        <p class="tip">时间为历年常规节奏（参考 2025–2026 赛季），每年由主办方与本校教务处调整；两年一届的赛事年份以当年公告为准。<br>同一场比赛，A 校算国家级、B 校可能不认——报名前先查本校的竞赛认定目录，这决定了它对你保研有没有用。</p>
+        <div class="stepnav">
+          <button class="ghost" onclick="showPanel('goal')">去做短期诊断</button>
+          <div class="spacer"></div>
+          <button class="btn" onclick="showPanel('assess')">去做深度测评</button>
         </div>
       </div>
-      <div class="row">
-        <div class="mk">02</div>
-        <div>
-          <div class="mt">建议分七类，不止是赚钱</div>
-          <div class="md">变现、能力、信息、学业、状态、稳定、科创。一个每天睡到中午的人，最该拿到的不是家教方案。</div>
+    </section>
+
+    <!-- ═══ 板块三 · 深度测评 ═══ -->
+    <section class="panel" data-view="assess">
+      <div class="inner">
+        <div id="testPick">
+          <div class="sect-head">
+            <div class="st">深度测评</div>
+            <h2>你适合往哪个方向走</h2>
+            <p class="sub" style="margin-top:8px;">短期目标解决「这四周做什么」，这里解决「往哪个方向走」。两份量表都来自公共领域，可以免费使用，也敢把依据写给你看。</p>
+          </div>
+
+          <div class="tests">
+            <div class="test">
+              <div class="tt">职业兴趣 · RIASEC</div>
+              <div class="td">24 道偏好题，测你在六类活动上的兴趣强度：实务、研究、艺术、社会、企业、常规。要谈具体职业方向，用这个最直接。</div>
+              <div class="tm">24 题 · 约 5 分钟</div>
+              <button class="btn" onclick="startTest('riasec')">开始测评</button>
+              <div class="src">依据美国劳工部 O*NET Interest Profiler 的兴趣分类</div>
+            </div>
+            <div class="test">
+              <div class="tt">性格五维 · 大五</div>
+              <div class="td">20 道自评题，测开放性、尽责性、外向性、宜人性、情绪敏感度。它比 MBTI 更能预测工作表现，而且没有版权问题。</div>
+              <div class="tm">20 题 · 约 4 分钟</div>
+              <button class="btn" onclick="startTest('bigfive')">开始测评</button>
+              <div class="src">依据 IPIP 国际人格项目库（公共领域，可自由使用）</div>
+            </div>
+          </div>
+
+          <div class="why">
+            <div class="wt">为什么这里没有 MBTI</div>
+            <p>MBTI 是注册商标，任何产品未经授权都不能提供正式测评；更实际的问题是它的重测信度偏低——同一个人隔几周再测，类型经常变。拿它做职业决策，风险不小。</p>
+            <p>大五人格是目前学术界共识度最高的性格框架，也是心理学研究和企业人才测评里实际在用的那个。我们选它，是因为它对你有用，不是因为它流行。</p>
+          </div>
+
+          <div class="box" style="margin-top:16px;">
+            <h3>关于保密</h3>
+            <ul>
+              <li>所有题目与计分都在你的浏览器里完成，答案不会发送到任何服务器</li>
+              <li>不需要姓名、手机号、身份证号，不注册也能用完</li>
+              <li>结果默认不保存，关掉页面就没了；要留就自己存一份</li>
+              <li>没有广告推送，不做用户画像，不向任何第三方提供数据</li>
+            </ul>
+            <div class="note">当前版本是纯前端页面，没有后端和数据库，所以上面这些是可以当场验证的事实，不是口号。<br>如果将来接入账号体系，会先说明哪些数据被保存、保存多久、怎么删除，再让你决定。</div>
+          </div>
+        </div>
+
+        <div id="testRun" style="display:none;">
+          <div id="testBody"></div>
         </div>
       </div>
-      <div class="row">
-        <div class="mk">03</div>
-        <div>
-          <div class="mt">每条路都有止损条件</div>
-          <div class="md">摇摆不是因为你不够坚定，是因为没人告诉你什么时候该退出。给出退出信号，才敢开始。</div>
+    </section>
+
+    <!-- ═══ 板块四 · 方法与说明 ═══ -->
+    <section class="panel" data-view="about">
+      <div class="inner">
+        <div class="method">
+          <div class="eyebrow">方法 · 为什么这样设计</div>
+          <h2>五个和「问 AI」不一样的地方</h2>
+          <div class="row">
+            <div class="mk">01</div>
+            <div>
+              <div class="mt">先分清是哪种迷茫</div>
+              <div class="md">缺信息的人需要采集，缺状态的人需要修复，选项太多的人需要排除。四种迷茫对应四套完全不同的建议，不先分类就直接给方案，等于给错药。</div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="mk">02</div>
+            <div>
+              <div class="mt">建议分七类，不止是赚钱</div>
+              <div class="md">变现、能力、信息、学业、状态、稳定、科创。一个每天睡到中午的人，最该拿到的不是家教方案。</div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="mk">03</div>
+            <div>
+              <div class="mt">每条路都有止损条件</div>
+              <div class="md">摇摆不是因为你不够坚定，是因为没人告诉你什么时候该退出。给出退出信号，才敢开始。</div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="mk">04</div>
+            <div>
+              <div class="mt">信息带日期，会过期</div>
+              <div class="md">薪资、政策、岗位表每年都在变。所有数字都标来源和更新时间，过期的不展示。</div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="mk">05</div>
+            <div>
+              <div class="mt">量表用公版，说得出依据</div>
+              <div class="md">RIASEC 来自美国劳工部的 O*NET，大五来自 IPIP 国际人格项目库，都是公共领域、可自由使用。没有版权风险，也不怕被问「你凭什么」。MBTI 是注册商标，我们没有用它。</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:38px;">
+          <div class="eyebrow">样例 · 完整的方案长什么样</div>
+          <h2>一个大二学生的路线</h2>
+          <p class="sub" style="margin:10px 0 22px;">家里月给 1500，数学还行，英语一般，没有实习经历，想有点自己的收入。这是给他生成的变现线全文。</p>
+          <div id="sampleCard"></div>
+        </div>
+
+        <div style="margin-top:44px;">
+          <h2>想拿到完整版的时候，留个邮箱</h2>
+          <p class="sub" style="margin:10px 0 18px;">内测阶段每月只做 30 份完整方案，会先联系你确认情况。</p>
+          <div class="mailbox">
+            <input type="email" id="mail" placeholder="你的邮箱">
+            <button class="btn" onclick="subscribe()">报名内测</button>
+          </div>
+          <p class="tip">我们不做结果承诺，也不代你决定。方案是选项，选择权在你。<br>测评结果仅供自我探索参考，不构成心理诊断或医疗建议。<br>16 岁以下用户请在监护人陪同下使用。</p>
+        </div>
+
+        <div class="stepnav">
+          <button class="ghost" onclick="showPanel('goal')">回到短期目标</button>
+          <div class="spacer"></div>
+          <button class="ghost" onclick="qIndex=0;renderQ();goalStep(1);showPanel('goal')">重新诊断</button>
         </div>
       </div>
-      <div class="row">
-        <div class="mk">04</div>
-        <div>
-          <div class="mt">信息带日期，会过期</div>
-          <div class="md">薪资、政策、岗位表每年都在变。所有数字都标来源和更新时间，过期的不展示。</div>
-        </div>
-      </div>
-      <div class="row">
-        <div class="mk">05</div>
-        <div>
-          <div class="mt">量表用公版，说得出依据</div>
-          <div class="md">RIASEC 来自美国劳工部的 O*NET，大五来自 IPIP 国际人格项目库，都是公共领域、可自由使用。没有版权风险，也不怕被问「你凭什么」。MBTI 是注册商标，我们没有用它。</div>
-        </div>
-      </div>
-    </div>
+    </section>
 
-    <div style="margin-top:38px;">
-      <div class="eyebrow">样例 · 完整的方案长什么样</div>
-      <h2>一个大二学生的路线</h2>
-      <p class="sub" style="margin:10px 0 22px;">家里月给 1500，数学还行，英语一般，没有实习经历，想有点自己的收入。这是给他生成的变现线全文。</p>
-      <div id="sampleCard"></div>
-    </div>
-
-    <div style="margin-top:44px;">
-      <h2>想拿到完整版的时候，留个邮箱</h2>
-      <p class="sub" style="margin:10px 0 18px;">内测阶段每月只做 30 份完整方案，会先联系你确认情况。</p>
-      <div class="mailbox">
-        <input type="email" id="mail" placeholder="你的邮箱">
-        <button class="btn" onclick="subscribe()">报名内测</button>
-      </div>
-      <p class="tip">我们不做结果承诺，也不代你决定。方案是选项，选择权在你。<br>测评结果仅供自我探索参考，不构成心理诊断或医疗建议。<br>16 岁以下用户请在监护人陪同下使用。</p>
-    </div>
-
-    <div class="stepnav">
-      <button class="ghost" onclick="showStep(0)">回到开头</button>
-      <div class="spacer"></div>
-      <button class="ghost" onclick="qIndex=0;renderQ();showStep(1)">重新诊断</button>
-    </div>
-  </section>
-
+  </main>
 </div>
 
 <script>
@@ -910,17 +976,30 @@ const DIAG = {
 
 const answers = {};
 
-/* ---------- 分步流程 ---------- */
-const STEPS = ['开始','诊断','路线','赛事','测评','说明'];
-let curStep = 0;
+/* ---------- 左栏切换板块，短期目标内部再分步 ---------- */
+let curPanel = 'goal';
+let curGoalStep = 0;
 
-function showStep(n){
-  curStep = n;
-  document.querySelectorAll('.step').forEach(s=>{
-    s.classList.toggle('on', Number(s.dataset.step) === n);
+function showPanel(name){
+  const changed = curPanel !== name;
+  curPanel = name;
+  document.querySelectorAll('.panel').forEach(p=>{
+    p.classList.toggle('on', p.dataset.view === name);
   });
-  document.getElementById('stepName').textContent = STEPS[n];
-  document.getElementById('navProg').style.width = (n / (STEPS.length - 1) * 100) + '%';
+  document.querySelectorAll('.snav').forEach(b=>{
+    b.classList.toggle('on', b.dataset.view === name);
+  });
+  // 从别的板块切进测评时回到「选量表」；答题途中误点同一项不会清空进度
+  if(name === 'assess' && changed) exitTest();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function goalStep(n){
+  curGoalStep = n;
+  if(curPanel !== 'goal') showPanel('goal');
+  document.querySelectorAll('.pstep').forEach(p=>{
+    p.classList.toggle('on', Number(p.dataset.pstep) === n);
+  });
   window.scrollTo({top:0, behavior:'smooth'});
 }
 
@@ -1058,7 +1137,7 @@ function cardHTML(c, idx, top){
 }
 
 function generate(){
-  showStep(2);
+  goalStep(2);
   document.getElementById('summaryBox').innerHTML =
     '<div class="loading"><span class="pulse"></span>正在识别你的迷茫类型…</div>';
   document.getElementById('cards').innerHTML = '';
@@ -1370,7 +1449,7 @@ function showResult(){
         <div class="note">兴趣决定方向，技能决定能不能进去。这上面每一行，都可以在短期目标板块里找到对应的启动动作。</div>
       </div>
       <div class="genbar">
-        <button class="btn" onclick="showStep(1)">带着这个结果去做短期诊断</button>
+        <button class="btn" onclick="goalStep(1)">带着这个结果去做短期诊断</button>
         <button class="btn" style="background:transparent;color:var(--muted);border:1px solid var(--line);" onclick="startTest('riasec')">重测</button>
         <button class="btn" style="background:transparent;color:var(--muted);border:1px solid var(--line);" onclick="exitTest()">换一份量表</button>
       </div>`;
@@ -1399,7 +1478,7 @@ function showResult(){
         <div class="note">性格不是天花板，是默认选项。知道默认值，才能在有需要的时候主动换一种做法。</div>
       </div>
       <div class="genbar">
-        <button class="btn" onclick="showStep(1)">带着这个结果去做短期诊断</button>
+        <button class="btn" onclick="goalStep(1)">带着这个结果去做短期诊断</button>
         <button class="btn" style="background:transparent;color:var(--muted);border:1px solid var(--line);" onclick="startTest('bigfive')">重测</button>
         <button class="btn" style="background:transparent;color:var(--muted);border:1px solid var(--line);" onclick="exitTest()">换一份量表</button>
       </div>`;
@@ -1412,7 +1491,7 @@ function showResult(){
 }
 
 renderQ();
-showStep(0);
+showPanel('goal');
 
 // 赛事速查：与诊断结果共用同一份 MAJORS 数据
 document.getElementById('eventList').innerHTML = Object.values(MAJORS).map(m=>`

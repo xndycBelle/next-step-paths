@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>下一步 · 六道题，换三条能走的路</title>
+<title>识途 · 先认得路，再谈走多远</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box;}
   :root{
@@ -126,12 +126,79 @@
   .fade{animation:fu .5s ease both;}
   @keyframes fu{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
+  .nav{position:sticky;top:0;z-index:50;background:#F7F6F3;border-bottom:1px solid var(--line);}
+  .nav .in{max-width:700px;margin:0 auto;padding:11px 20px;display:flex;align-items:center;justify-content:space-between;}
+  .brand{font-size:16px;font-weight:600;letter-spacing:.06em;}
+  .brand em{font-style:normal;color:var(--accent);}
+  .nav .links{display:flex;gap:18px;}
+  .nav .links a{font-size:13px;color:var(--muted);text-decoration:none;}
+  .nav .links a:hover{color:var(--ink);}
+
+  .entries{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:34px;}
+  .entry{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;
+    cursor:pointer;text-align:left;font-family:inherit;transition:border-color .15s;}
+  .entry:hover{border-color:#C9C3B8;}
+  .entry .et{font-size:14px;font-weight:600;margin-bottom:5px;display:flex;align-items:center;gap:7px;}
+  .entry .ed{font-size:12.5px;color:var(--muted);line-height:1.65;}
+  .entry .en{font-size:10.5px;color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:1px 6px;font-weight:400;}
+
+  .sect-head{margin-bottom:26px;}
+  .sect-head .st{font-size:11px;letter-spacing:.1em;color:var(--accent);margin-bottom:8px;}
+
+  .tests{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px;}
+  .test{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;}
+  .test .tt{font-size:15px;font-weight:600;margin-bottom:6px;}
+  .test .td{font-size:13px;color:var(--muted);line-height:1.65;flex:1;}
+  .test .tm{font-size:11.5px;color:#9A948B;margin:12px 0 14px;}
+  .test .btn{width:100%;text-align:center;padding:11px 16px;font-size:14px;}
+  .test .src{font-size:11px;color:#9A948B;margin-top:11px;line-height:1.55;}
+
+  .prog{height:3px;background:var(--line);border-radius:2px;overflow:hidden;margin:22px 0 8px;}
+  .prog i{display:block;height:100%;background:var(--accent);transition:width .3s;}
+  .pmeta{font-size:12px;color:var(--muted);margin-bottom:22px;font-variant-numeric:tabular-nums;}
+
+  .item{padding:15px 0;border-bottom:1px solid #F1EEE8;}
+  .item .iq{font-size:14px;margin-bottom:10px;line-height:1.6;}
+  .scale{display:flex;gap:6px;}
+  .scale button{flex:1;border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 0;
+    font-size:10.5px;color:var(--muted);cursor:pointer;font-family:inherit;line-height:1.35;transition:all .12s;}
+  .scale button:hover{border-color:#C9C3B8;}
+  .scale button.on{background:var(--accent);border-color:var(--accent);color:#fff;}
+
+  .bbar{margin-bottom:16px;}
+  .bbar .bt{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;margin-bottom:6px;}
+  .bbar .bt b{font-weight:500;}
+  .bbar .bt span{color:var(--muted);font-size:11.5px;font-variant-numeric:tabular-nums;}
+  .btrack{height:7px;background:#EFECE5;border-radius:4px;overflow:hidden;}
+  .bfill{height:100%;background:var(--accent);border-radius:4px;width:0;transition:width .7s ease;}
+  .bdesc{font-size:12.5px;color:var(--muted);line-height:1.7;margin-top:6px;}
+
+  .codes{display:flex;gap:8px;margin:16px 0 4px;flex-wrap:wrap;}
+  .code{background:var(--accent-soft);color:var(--accent);border-radius:8px;padding:9px 15px;font-size:14px;font-weight:600;}
+  .code small{display:block;font-weight:400;font-size:10.5px;opacity:.85;margin-top:1px;}
+
+  .box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-bottom:14px;}
+  .box h3{font-size:15px;font-weight:600;margin-bottom:10px;}
+  .box ul{list-style:none;}
+  .box li{font-size:13px;color:var(--muted);line-height:1.8;padding-left:15px;position:relative;}
+  .box li::before{content:"·";position:absolute;left:4px;color:var(--accent);font-weight:700;}
+  .box .note{font-size:11.5px;color:#9A948B;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);line-height:1.6;}
+  .box p{font-size:13px;color:var(--muted);line-height:1.75;}
+
+  .why{background:#FBF9F4;border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-top:16px;}
+  .why .wt{font-size:14px;font-weight:600;margin-bottom:8px;}
+  .why p{font-size:13px;color:var(--muted);line-height:1.75;}
+  .why p + p{margin-top:8px;}
+
   @media (max-width:640px){
     section{padding:44px 0;}
     .hero{padding:52px 0 36px;}
     h1{font-size:26px;}
     h2{font-size:19px;}
     .pain{grid-template-columns:1fr;}
+    .entries{grid-template-columns:1fr;}
+    .tests{grid-template-columns:1fr;}
+    .scale button{font-size:10px;padding:8px 0;}
     .genbar{flex-direction:column;align-items:stretch;gap:12px;}
     .genbar .btn{width:100%;}
     .f{grid-template-columns:1fr;gap:2px;}
@@ -141,18 +208,42 @@
 </head>
 <body>
 
+<nav class="nav">
+  <div class="in">
+    <div class="brand">识<em>途</em></div>
+    <div class="links">
+      <a href="#goal">短期目标</a>
+      <a href="#assess">深度测评</a>
+    </div>
+  </div>
+</nav>
+
 <div class="wrap">
 
   <div class="hero">
-    <div class="kicker"><span class="dot"></span>路径规划 · 内测版</div>
-    <h1>不是所有迷茫都缺方案。<br>先分清你是<span>哪一种</span>。</h1>
-    <p class="sub">有人缺信息，有人缺状态，有人缺的只是排除。同一张建议卡，给错人会变成废话。六个问题，先定位你卡在哪一层。</p>
-    <button class="btn" onclick="document.getElementById('diagnose').scrollIntoView({behavior:'smooth'})">开始诊断</button>
+    <div class="kicker"><span class="dot"></span>识途 · 内测版</div>
+    <h1>先认得路，<br>再谈走<span>多远</span>。</h1>
+    <p class="sub">两个板块。<b style="font-weight:500;color:var(--ink);">短期目标</b>回答「这四周做什么」——六道题，三条能动的路。<b style="font-weight:500;color:var(--ink);">深度测评</b>回答「往哪个方向走」——用公版量表看清兴趣和性格，再谈长期。</p>
+    <div class="entries">
+      <button class="entry" onclick="document.getElementById('goal').scrollIntoView({behavior:'smooth'})">
+        <div class="et">短期目标 <span class="en">6 题 · 3 分钟</span></div>
+        <div class="ed">先看清你是哪种迷茫，再给三条四周内能动起来的路，每条带止损条件。</div>
+      </button>
+      <button class="entry" onclick="document.getElementById('assess').scrollIntoView({behavior:'smooth'})">
+        <div class="et">深度测评 <span class="en">24 / 20 题</span></div>
+        <div class="ed">职业兴趣与性格五维，全部本地计算，答案不离开你的浏览器。</div>
+      </button>
+    </div>
   </div>
 
   <div class="divider"></div>
 
-  <section>
+  <section id="goal">
+    <div class="sect-head">
+      <div class="st">板块一 · 短期目标</div>
+      <h2>这四周做什么</h2>
+      <p class="sub" style="margin-top:8px;">先看清你卡在哪一层。四种迷茫对应四套完全不同的建议。</p>
+    </div>
     <div class="pain">
       <div class="item">
         <div class="num">01</div>
@@ -194,6 +285,54 @@
 
   <div class="divider"></div>
 
+  <section id="assess">
+    <div class="sect-head">
+      <div class="st">板块二 · 深度测评</div>
+      <h2>你适合往哪个方向走</h2>
+      <p class="sub" style="margin-top:8px;">短期目标解决「这四周做什么」，这里解决「往哪个方向走」。两份量表都来自公共领域，可以免费使用，也敢把依据写给你看。</p>
+    </div>
+
+    <div class="tests">
+      <div class="test">
+        <div class="tt">职业兴趣 · RIASEC</div>
+        <div class="td">24 道偏好题，测你在六类活动上的兴趣强度：实务、研究、艺术、社会、企业、常规。要谈具体职业方向，用这个最直接。</div>
+        <div class="tm">24 题 · 约 5 分钟</div>
+        <button class="btn" onclick="startTest('riasec')">开始测评</button>
+        <div class="src">依据美国劳工部 O*NET Interest Profiler 的兴趣分类</div>
+      </div>
+      <div class="test">
+        <div class="tt">性格五维 · 大五</div>
+        <div class="td">20 道自评题，测开放性、尽责性、外向性、宜人性、情绪敏感度。它比 MBTI 更能预测工作表现，而且没有版权问题。</div>
+        <div class="tm">20 题 · 约 4 分钟</div>
+        <button class="btn" onclick="startTest('bigfive')">开始测评</button>
+        <div class="src">依据 IPIP 国际人格项目库（公共领域，可自由使用）</div>
+      </div>
+    </div>
+
+    <div class="why">
+      <div class="wt">为什么这里没有 MBTI</div>
+      <p>MBTI 是注册商标，任何产品未经授权都不能提供正式测评；更实际的问题是它的重测信度偏低——同一个人隔几周再测，类型经常变。拿它做职业决策，风险不小。</p>
+      <p>大五人格是目前学术界共识度最高的性格框架，也是心理学研究和企业人才测评里实际在用的那个。我们选它，是因为它对你有用，不是因为它流行。</p>
+    </div>
+
+    <div class="box" style="margin-top:16px;">
+      <h3>关于保密</h3>
+      <ul>
+        <li>所有题目与计分都在你的浏览器里完成，答案不会发送到任何服务器</li>
+        <li>不需要姓名、手机号、身份证号，不注册也能用完</li>
+        <li>结果默认不保存，关掉页面就没了；要留就自己存一份</li>
+        <li>没有广告推送，不做用户画像，不向任何第三方提供数据</li>
+      </ul>
+      <div class="note">当前版本是纯前端页面，没有后端和数据库，所以上面这些是可以当场验证的事实，不是口号。<br>如果将来接入账号体系，会先说明哪些数据被保存、保存多久、怎么删除，再让你决定。</div>
+    </div>
+  </section>
+
+  <section id="testRun" style="display:none;padding-top:0;">
+    <div id="testBody"></div>
+  </section>
+
+  <div class="divider"></div>
+
   <section>
     <div class="eyebrow">样例 · 完整的方案长什么样</div>
     <h2>一个大二学生的路线</h2>
@@ -205,7 +344,7 @@
 
   <section class="method">
     <div class="eyebrow">方法 · 为什么这样设计</div>
-    <h2 style="margin-bottom:24px;">四个和「问 AI」不一样的地方</h2>
+    <h2>五个和「问 AI」不一样的地方</h2>
     <div class="row">
       <div class="mk">01</div>
       <div>
@@ -234,6 +373,13 @@
         <div class="md">薪资、政策、岗位表每年都在变。所有数字都标来源和更新时间，过期的不展示。</div>
       </div>
     </div>
+    <div class="row">
+      <div class="mk">05</div>
+      <div>
+        <div class="mt">量表用公版，说得出依据</div>
+        <div class="md">RIASEC 来自美国劳工部的 O*NET，大五来自 IPIP 国际人格项目库，都是公共领域、可自由使用。没有版权风险，也不怕被问「你凭什么」。MBTI 是注册商标，我们没有用它。</div>
+      </div>
+    </div>
   </section>
 
   <footer>
@@ -243,7 +389,7 @@
       <input type="email" id="mail" placeholder="你的邮箱">
       <button class="btn" onclick="subscribe()">报名内测</button>
     </div>
-    <p class="tip">我们不做结果承诺，也不代你决定。方案是选项，选择权在你。<br>16 岁以下用户请在监护人陪同下使用。</p>
+    <p class="tip">我们不做结果承诺，也不代你决定。方案是选项，选择权在你。<br>测评结果仅供自我探索参考，不构成心理诊断或医疗建议。<br>16 岁以下用户请在监护人陪同下使用。</p>
   </footer>
 
 </div>
@@ -698,6 +844,282 @@ function subscribe(){
   m.value = '';
   m.placeholder = '已记录，内测开始时会联系你';
   m.disabled = true;
+}
+
+const TESTS = {
+  riasec: {
+    name:'职业兴趣',
+    scale:['很不想','不想','一般','想','很想'],
+    dims:[
+      {k:'R', n:'实务型', d:'动手、工具、看得见结果',
+       job:'工程、制造、设备运维、户外技术、现场施工',
+       skill:'一门能上手的硬技术、图纸与规范阅读、把一个项目从头做完的经验'},
+      {k:'I', n:'研究型', d:'分析、探究、把问题弄明白',
+       job:'研究、数据分析、算法、技术研发、咨询分析',
+       skill:'数据分析（Excel/SQL 起步）、信息检索与文献阅读、完整跑完一次假设验证'},
+      {k:'A', n:'艺术型', d:'创意、表达、审美',
+       job:'设计、内容创作、品牌、影视、产品体验',
+       skill:'一项创作工具（剪辑/设计/写作）、一份能拿出手的作品集、把想法落成成品'},
+      {k:'S', n:'社会型', d:'帮助、教育、与人打交道',
+       job:'教育、医疗护理、人力、社工、客户成功',
+       skill:'结构化表达、倾听与提问、把复杂内容讲给外行听懂'},
+      {k:'E', n:'企业型', d:'说服、带队、竞争',
+       job:'销售、市场、管理、创业、商务拓展',
+       skill:'提案与说服、资源协调、从 0 到 1 做成一件小事'},
+      {k:'C', n:'常规型', d:'秩序、细致、按规范来',
+       job:'财务、审计、法务、行政、供应链、质量管理',
+       skill:'表格与流程工具、差错校验习惯、把混乱变成标准'}
+    ],
+    items:[
+      {t:'修理坏掉的电器或家具', d:'R'},
+      {t:'在户外或车间里动手做事，而不是坐办公室', d:'R'},
+      {t:'操作机器、工具或设备', d:'R'},
+      {t:'照着图纸把一件东西做出来', d:'R'},
+      {t:'查资料弄明白一个复杂的问题', d:'I'},
+      {t:'做数据分析，从里面找规律', d:'I'},
+      {t:'读一篇讲原理的长文，并想通它', d:'I'},
+      {t:'设计一个实验去验证自己的想法', d:'I'},
+      {t:'写一段文字或做一个视频，表达自己的观点', d:'A'},
+      {t:'设计海报、界面或插画', d:'A'},
+      {t:'用音乐、摄影或影像记录某种感受', d:'A'},
+      {t:'想出一个别人没做过的点子', d:'A'},
+      {t:'给别人讲清楚一件他不懂的事', d:'S'},
+      {t:'听朋友讲烦恼，帮他理清思路', d:'S'},
+      {t:'组织一次集体活动，让大家愿意参与', d:'S'},
+      {t:'照顾或辅导比自己年纪小的人', d:'S'},
+      {t:'说服别人接受你的方案', d:'E'},
+      {t:'带队完成一个有明确目标的任务', d:'E'},
+      {t:'谈成一笔生意，或争取到一个资源', d:'E'},
+      {t:'在竞争里争第一', d:'E'},
+      {t:'把杂乱的数据整理成清晰的表格', d:'C'},
+      {t:'按流程把一件事做到零差错', d:'C'},
+      {t:'管理账目、预算或排期', d:'C'},
+      {t:'制定规则，让流程稳定运转', d:'C'}
+    ]
+  },
+  bigfive: {
+    name:'性格五维',
+    scale:['很不同意','不同意','一般','同意','很同意'],
+    dims:[
+      {k:'O', n:'开放性',
+       hi:'喜欢新异与抽象，容易被陌生领域吸引。有变化空间的工作让你有劲，长期重复会让你钝掉。',
+       lo:'偏好熟悉与具体，喜欢把一件事做透。专精型岗位适合你，但注意别被「没做过」挡在门外。',
+       hiTip:'把广泛的兴趣收敛成一个作品——广度只有落成具体东西才算数。',
+       loTip:'每季度主动做一件没做过的小事，别让舒适区越缩越小。'},
+      {k:'C', n:'尽责性',
+       hi:'有计划、守承诺、能收尾。这是预测工作表现最稳的一个维度，你适合需要长期交付的岗位。',
+       lo:'灵活但容易拖。别靠意志力，靠外部结构——清单、截止日、有人盯着。',
+       hiTip:'给自己留 20% 余量，过度计划会让你在变化面前格外痛苦。',
+       loTip:'把「要不要做」变成「什么时候做」：写进日历，找人监督。'},
+      {k:'E', n:'外向性',
+       hi:'从人群里获得能量，适合协作密集、需要对外沟通的岗位。',
+       lo:'独处恢复，深度工作是你的优势。不必勉强自己变成社交型。',
+       hiTip:'每周留半天完全不社交，避免用忙碌掩盖思考。',
+       loTip:'练结构化表达——不需要变外向，只需要把想法讲清楚。'},
+      {k:'A', n:'宜人性',
+       hi:'合作、体谅、少冲突，适合需要长期信任的岗位。',
+       lo:'直接、坚持己见，适合需要拍板和博弈的位置。',
+       hiTip:'练一次不退让的谈判，你的让步常常比对方预期的更快。',
+       loTip:'先说「我理解你的意思是……」，再说自己的观点，阻力会小一半。'},
+      {k:'N', n:'情绪敏感度',
+       hi:'对压力和风险敏感，容易提前焦虑。选反馈明确的岗位，避开评价模糊的环境。',
+       lo:'情绪稳定、抗压，适合高压岗位。',
+       hiTip:'建立一个固定的减压程序（运动、写下来、固定的倾诉对象），别等崩了才处理。',
+       loTip:'定期做风险预演，情绪稳定的人容易低估该有的警觉。'}
+    ],
+    items:[
+      {t:'我喜欢接触没见过的事物和观点', d:'O'},
+      {t:'我常想一些抽象的、假设性的问题', d:'O'},
+      {t:'我对艺术、音乐或文学有兴趣', d:'O'},
+      {t:'我喜欢尝试没做过的事', d:'O'},
+      {t:'我做事会提前计划，并按计划完成', d:'C'},
+      {t:'我答应的事一定会做到', d:'C'},
+      {t:'我的东西和文件通常整理得有条理', d:'C'},
+      {t:'我容易拖到最后一刻才动手', d:'C', r:true},
+      {t:'和一群人在一起，我会更有精神', d:'E'},
+      {t:'我习惯主动和陌生人搭话', d:'E'},
+      {t:'在人群里我比较活跃', d:'E'},
+      {t:'独处太久我会觉得闷', d:'E'},
+      {t:'我很少和人起冲突', d:'A'},
+      {t:'我愿意先让步，避免争吵', d:'A'},
+      {t:'我会主动关心别人的感受', d:'A'},
+      {t:'我容易对别人产生信任', d:'A'},
+      {t:'我经常担心还没发生的事', d:'N'},
+      {t:'我的情绪起伏比较大', d:'N'},
+      {t:'遇到压力我容易紧张', d:'N'},
+      {t:'小事也容易让我烦', d:'N'}
+    ]
+  }
+};
+
+const PER_PAGE = 8;
+let curTest = null, curPage = 0, testAns = [];
+
+function startTest(key){
+  curTest = key; curPage = 0; testAns = [];
+  const run = document.getElementById('testRun');
+  run.style.display = 'block';
+  renderPage();
+  run.scrollIntoView({behavior:'smooth'});
+}
+
+function renderPage(){
+  const T = TESTS[curTest];
+  const total = T.items.length;
+  const pages = Math.ceil(total / PER_PAGE);
+  const start = curPage * PER_PAGE;
+  const slice = T.items.slice(start, start + PER_PAGE);
+  const done = testAns.filter(v => v !== undefined && v !== null).length;
+
+  const items = slice.map((it, j) => {
+    const gi = start + j;
+    return `<div class="item">
+      <div class="iq">${it.t}</div>
+      <div class="scale">
+        ${T.scale.map((s, v) => `<button class="${testAns[gi]===v?'on':''}" onclick="pickAns(${gi},${v},this)">${s}</button>`).join('')}
+      </div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('testBody').innerHTML = `
+    <div class="prog"><i style="width:${Math.round((curPage+1)/pages*100)}%"></i></div>
+    <div class="pmeta">${T.name} · 第 ${curPage+1} / ${pages} 页 · 已答 ${done} / ${total}</div>
+    ${items}
+    <div class="genbar">
+      <button class="btn" id="nextBtn" onclick="nextPage()">${curPage === pages-1 ? '看结果' : '下一页'}</button>
+      ${curPage > 0 ? '<button class="btn" style="background:transparent;color:var(--muted);border:1px solid var(--line);" onclick="prevPage()">上一页</button>' : ''}
+    </div>`;
+
+  updateNext();
+}
+
+function pickAns(gi, v, btn){
+  testAns[gi] = v;
+  btn.parentNode.querySelectorAll('button').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  updateNext();
+}
+
+function updateNext(){
+  const T = TESTS[curTest];
+  const start = curPage * PER_PAGE;
+  const end = Math.min(start + PER_PAGE, T.items.length);
+  let ok = true;
+  for(let i = start; i < end; i++) if(testAns[i] === undefined) ok = false;
+  const b = document.getElementById('nextBtn');
+  if(b) b.disabled = !ok;
+  const meta = document.querySelector('.pmeta');
+  if(meta) meta.textContent = `${T.name} · 第 ${curPage+1} / ${Math.ceil(T.items.length/PER_PAGE)} 页 · 已答 ${testAns.filter(v=>v!==undefined).length} / ${T.items.length}`;
+}
+
+function nextPage(){
+  const pages = Math.ceil(TESTS[curTest].items.length / PER_PAGE);
+  if(curPage === pages - 1){ showResult(); return; }
+  curPage++; renderPage();
+  document.getElementById('testRun').scrollIntoView({behavior:'smooth'});
+}
+
+function prevPage(){
+  if(curPage === 0) return;
+  curPage--; renderPage();
+  document.getElementById('testRun').scrollIntoView({behavior:'smooth'});
+}
+
+function scoreTest(key, ans){
+  const T = TESTS[key];
+  const sum = {};
+  T.dims.forEach(d => sum[d.k] = 0);
+  T.items.forEach((it, i) => {
+    let v = ans[i];
+    if(v === undefined) v = 2;
+    sum[it.d] += it.r ? (4 - v) : v;
+  });
+  return T.dims.map(d => {
+    const pct = Math.round(sum[d.k] / 16 * 100);
+    return {...d, pct};
+  });
+}
+
+function barRow(label, pct, desc){
+  return `<div class="bbar">
+    <div class="bt"><b>${label}</b><span>${pct}</span></div>
+    <div class="btrack"><div class="bfill" data-w="${pct}"></div></div>
+    ${desc ? `<div class="bdesc">${desc}</div>` : ''}
+  </div>`;
+}
+
+function showResult(){
+  const res = scoreTest(curTest, testAns);
+  const box = document.getElementById('testBody');
+
+  if(curTest === 'riasec'){
+    const sorted = [...res].sort((a,b) => b.pct - a.pct);
+    const top = sorted.slice(0,3);
+    const [a,b] = top;
+    box.innerHTML = `
+      <div class="sect-head">
+        <div class="st">测评结果 · 职业兴趣</div>
+        <h2>你的前三码是 ${top.map(x=>x.k).join('')}</h2>
+        <p class="sub" style="margin-top:8px;">兴趣说明你愿意在哪类事情上耗时间。它不等于能力，但没兴趣的能力撑不久。</p>
+      </div>
+      <div class="box">
+        <h3>前三码</h3>
+        <div class="codes">
+          ${top.map(x=>`<div class="code">${x.k} <small>${x.n}</small></div>`).join('')}
+        </div>
+        <p style="margin-top:14px;">优先看 <b style="color:var(--ink);font-weight:500;">${a.n}</b> 和 <b style="color:var(--ink);font-weight:500;">${b.n}</b> 的重叠区——那里你既愿意做，也做得久。两条都很高说明方向相容，差得远也不用二选一，各试一次再定。</p>
+      </div>
+      <div class="box">
+        <h3>六个维度</h3>
+        ${res.map(x => barRow(`${x.k} ${x.n}`, x.pct, x.d)).join('')}
+      </div>
+      <div class="box">
+        <h3>对应的职业方向</h3>
+        ${top.map(x=>`<p style="margin-bottom:8px;"><b style="color:var(--ink);font-weight:500;">${x.n}</b>：${x.job}</p>`).join('')}
+      </div>
+      <div class="box">
+        <h3>该练什么</h3>
+        <ul>${top.map(x=>`<li>${x.skill}</li>`).join('')}</ul>
+        <div class="note">兴趣决定方向，技能决定能不能进去。这上面每一行，都可以在短期目标板块里找到对应的启动动作。</div>
+      </div>
+      <div class="genbar">
+        <button class="btn" onclick="document.getElementById('goal').scrollIntoView({behavior:'smooth'})">带着这个结果去做短期诊断</button>
+        <button class="btn" style="background:transparent;color:var(--muted);border:1px solid var(--line);" onclick="startTest('riasec')">重测</button>
+      </div>`;
+  } else {
+    const sorted = [...res].sort((a,b) => b.pct - a.pct);
+    const top = sorted[0], low = sorted[sorted.length-1];
+    box.innerHTML = `
+      <div class="sect-head">
+        <div class="st">测评结果 · 性格五维</div>
+        <h2>最突出的是 ${top.n}，最靠后的是 ${low.n}</h2>
+        <p class="sub" style="margin-top:8px;">五维没有好坏，只说明你适合什么样的工作方式。分数看的是相对位置，不是及格线。</p>
+      </div>
+      <div class="box">
+        <h3>你的五维</h3>
+        ${res.map(x => barRow(
+            x.n, x.pct,
+            x.pct >= 55 ? x.hi : x.pct <= 45 ? x.lo : '处于中间位置，两种状态你都能适应，具体看环境和当下压力。'
+          )).join('')}
+      </div>
+      <div class="box">
+        <h3>这会影响什么</h3>
+        <ul>
+          <li>${top.pct >= 50 ? top.hiTip : top.loTip}</li>
+          <li>${low.pct >= 50 ? low.hiTip : low.loTip}</li>
+        </ul>
+        <div class="note">性格不是天花板，是默认选项。知道默认值，才能在有需要的时候主动换一种做法。</div>
+      </div>
+      <div class="genbar">
+        <button class="btn" onclick="document.getElementById('goal').scrollIntoView({behavior:'smooth'})">带着这个结果去做短期诊断</button>
+        <button class="btn" style="background:transparent;color:var(--muted);border:1px solid var(--line);" onclick="startTest('bigfive')">重测</button>
+      </div>`;
+  }
+
+  requestAnimationFrame(() => {
+    box.querySelectorAll('.bfill').forEach(el => { el.style.width = el.dataset.w + '%'; });
+  });
+  box.scrollIntoView({behavior:'smooth'});
 }
 
 renderQuestions();

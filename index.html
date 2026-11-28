@@ -255,6 +255,49 @@
   .why p{font-size:13px;color:var(--muted);line-height:1.75;}
   .why p + p{margin-top:8px;}
 
+  /* ---------- 情绪层：先把处境说清，再给方案 ---------- */
+  .empathy{background:#FBF9F4;border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px 22px;margin-bottom:12px;}
+  .empathy .et{font-size:11px;letter-spacing:.09em;color:var(--accent);margin-bottom:10px;}
+  .empathy p{font-size:13.5px;line-height:1.85;color:#3F3A35;}
+  .empathy p + p{margin-top:9px;}
+  .empathy .last{font-size:12.5px;color:var(--muted);line-height:1.75;margin-top:14px;
+    padding-top:12px;border-top:1px dashed var(--line);}
+
+  .hold{border:1px solid var(--line);background:var(--card);border-radius:var(--radius);
+    padding:0 18px;margin-top:16px;}
+  .hold summary{border-top:none;padding:15px 0;color:var(--ink);font-size:13.5px;
+    font-weight:500;display:flex;align-items:center;}
+  .hold summary::after{margin-left:auto;border-color:#A8A29A;}
+  .holdin{padding:2px 0 16px;border-top:1px solid var(--line);}
+  .holdin p{font-size:13px;color:var(--muted);line-height:1.85;margin-top:12px;}
+  .holdin p b{color:var(--ink);font-weight:500;}
+  .holdin ul{list-style:none;margin-top:8px;}
+  .holdin li{font-size:13px;color:var(--muted);line-height:1.8;padding-left:14px;position:relative;}
+  .holdin li::before{content:"·";position:absolute;left:3px;color:var(--accent);font-weight:700;}
+
+  .letter{margin-top:16px;border:1px solid var(--line);background:var(--card);
+    border-radius:var(--radius);padding:18px 20px;}
+  .letter .lt-lb{font-size:11px;letter-spacing:.09em;color:var(--muted);margin-bottom:8px;}
+  .letter .lt-desc{font-size:12.5px;color:var(--muted);line-height:1.7;margin-bottom:12px;}
+  .letter textarea{width:100%;min-height:74px;resize:vertical;border:1px solid var(--line);
+    border-radius:10px;padding:11px 13px;font-family:inherit;font-size:13.5px;line-height:1.7;
+    background:#FDFCFA;color:var(--ink);}
+  .letter textarea:focus{outline:none;border-color:var(--accent);}
+  .letter .lt-act{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:11px;}
+  .letter .lt-act .btn{padding:10px 18px;font-size:13.5px;}
+  .letter .lt-note{font-size:11.5px;color:#9A948B;}
+  .letter .lt-tx{font-size:15px;line-height:1.8;color:var(--ink);padding:12px 14px;
+    background:#FBF9F4;border-radius:10px;border-left:2px solid var(--accent);}
+  .letter .lt-meta{font-size:11.5px;color:#9A948B;margin-top:9px;}
+  .letter .ghost{padding:8px 14px;font-size:12.5px;border-radius:9px;}
+
+  .coverletter{background:#FBF9F4;border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px 18px;margin-top:30px;}
+  .coverletter .cl-lb{font-size:11px;letter-spacing:.08em;color:var(--muted);margin-bottom:7px;}
+  .coverletter .cl-tx{font-size:13.5px;line-height:1.75;color:#3F3A35;}
+  .coverletter .cl-meta{font-size:11px;color:#9A948B;margin-top:8px;}
+
   /* 窄屏：左栏收成顶部标签条 */
   @media (max-width:880px){
     .app{display:block;}
@@ -339,6 +382,8 @@
             <div class="cover-hint">6–7 题 · 3 分钟 · 不用注册 · 答案不离开浏览器</div>
           </div>
 
+          <div class="coverletter" id="coverLetter" style="display:none;"></div>
+
           <div class="pain" style="margin-top:46px;">
             <div class="item">
               <div class="num">01</div>
@@ -389,6 +434,25 @@
           <div id="summaryBox"></div>
           <div id="cards"></div>
           <p class="tip">每条路都以「一周内能做的第一小步」结尾。先做那一小步，再谈要不要长期投入。</p>
+
+          <div class="hold">
+            <details>
+              <summary>如果这周连第一步都做不了</summary>
+              <div class="holdin">
+                <p>那就不做。<b>这不是失败，是你现在的余量只够维持日常。</b>硬撑着排一张漂亮的时间表，通常三天就废，然后你会多一层「我果然不行」的印象——那才是真的亏。</p>
+                <p>如果还想留一点动作，把规模降到五分钟能完成的量级：</p>
+                <ul>
+                  <li>不是「接两单家教」，是「在小区群里发一条招生消息」</li>
+                  <li>不是「搭好作品集」，是「把做过的三件事写成条目，存进一个文档」</li>
+                  <li>不是「约人聊职业」，是「给一个人发一句：想请教你二十分钟，可以吗」</li>
+                </ul>
+                <p>做完就停。下周再打开，从停下的地方接着走——这个页面不会催你。</p>
+              </div>
+            </details>
+          </div>
+
+          <div class="letter" id="letterBox"></div>
+
           <div class="stepnav">
             <button class="ghost" onclick="qIndex=0;renderQ();goalStep(1)">改答案</button>
             <div class="spacer"></div>
@@ -454,6 +518,7 @@
               <li>所有题目与计分都在你的浏览器里完成，答案不会发送到任何服务器</li>
               <li>不需要姓名、手机号、身份证号，不注册也能用完</li>
               <li>结果默认不保存，关掉页面就没了；要留就自己存一份</li>
+              <li>唯一会留在设备上的，是你自愿写下的那一句话，存在本机浏览器里，点「删掉」即刻消失</li>
               <li>没有广告推送，不做用户画像，不向任何第三方提供数据</li>
             </ul>
             <div class="note">当前版本是纯前端页面，没有后端和数据库，所以上面这些是可以当场验证的事实，不是口号。<br>如果将来接入账号体系，会先说明哪些数据被保存、保存多久、怎么删除，再让你决定。</div>
@@ -969,7 +1034,7 @@ const DIAG = {
   },
   no_energy: {
     name:'状态透支型',
-    desc:'提不起劲往往不是懒，是精力已经被耗掉了。给一个透支的人做五年规划没有意义，他连明天早上都起不来。先修最基础的一层，上面才有落点。',
+    desc:'提不起劲往往不是懒，是精力已经被耗掉了。这时候给你做五年规划没有意义，你连明天早上都起不来。先修最基础的一层，上面才有落点。',
     extra:'所以最前面那条可能是修状态，而不是找工作或学技能。'
   }
 };
@@ -1105,6 +1170,137 @@ function majorBlock(m){
   </div>`;
 }
 
+/* ---------- 情绪层 ---------- */
+// 结果出来先说人话：把他填的条件复述一遍，并明确「这是条件的问题，不是你这个人」
+function empathyHTML(a){
+  const ls = [];
+
+  if(a.q2==='need_money')
+    ls.push('你写的是「需要我尽快挣钱」。这一条会砍掉一大半看起来更漂亮的路——不是你看不到，是你眼下不能选。');
+  else if(a.q2==='support')
+    ls.push('家里能给你一到两年的缓冲。这是很多人没有的条件，但缓冲期是有期限的，它值钱的地方在于让你敢选慢一点的路。');
+  else if(a.q2==='free')
+    ls.push('家里不需要你操心。你可以选一条慢一点、上限更高的路——这种余地不多，别全用在原地打转上。');
+
+  if(a.q3==='lt10')
+    ls.push('每周能支配的时间不到十小时。这个量只够认真做一件事，同时开三件，三件都会烂尾。');
+  else if(a.q3==='gt20')
+    ls.push('每周有二十小时以上。这个量足够在四个月里做出一件能拿出手的东西，浪费它才是可惜的。');
+
+  if(a.q5==='no_energy')
+    ls.push('你说现在做什么都提不起劲。这句话比「没方向」重要得多——你缺的是力气，不是答案。力气没回来之前，任何计划都只是纸上的东西。');
+  else if(a.q5==='cant_do')
+    ls.push('你知道自己想去哪，卡在做不出来。这种处境最难受的地方在于：外面看不出问题，只有你知道自己卡在哪一步。');
+  else if(a.q5==='no_options')
+    ls.push('你看不清场上有哪些位置。这不是眼界问题，是没人带你看过——大部分人的第一份有效信息，都来自某个具体的人，而不是某篇文章。');
+  else if(a.q5==='too_many')
+    ls.push('你能看到很多条路，每条都想试。反复比较本身就在消耗动手的力气，所以下面才会先让你砍掉两条。');
+
+  if(!ls.length) return '';
+  return `
+    <div class="empathy fade">
+      <div class="et">先说你现在的处境</div>
+      ${ls.map(t=>`<p>${t}</p>`).join('')}
+      <div class="last">这份判断是照着你填的条件推的，不是照着你这个人。哪句不对，就回去改答案——以你为准。</div>
+    </div>`;
+}
+
+function escapeHTML(s){
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+/* ---------- 给三个月后的自己留一句（localStorage，仅本机） ---------- */
+const LETTER_KEY = 'shitu.letter.v1';
+let editingLetter = false;
+
+function readLetter(){
+  try{
+    const raw = localStorage.getItem(LETTER_KEY);
+    return raw ? JSON.parse(raw) : null;
+  }catch(e){ return null; }
+}
+
+function daysSince(iso){
+  const d = new Date(iso);
+  if(isNaN(d.getTime())) return null;
+  return Math.max(0, Math.floor((Date.now() - d.getTime()) / 86400000));
+}
+
+function renderLetter(){
+  const box = document.getElementById('letterBox');
+  if(!box) return;
+  const saved = readLetter();
+
+  if(saved && saved.text && !editingLetter){
+    const n = daysSince(saved.at);
+    const when = n === null ? '' : (n === 0 ? '今天写的' : '写了 ' + n + ' 天');
+    box.innerHTML = `
+      <div class="lt-lb">你给自己留过一句</div>
+      <div class="lt-tx">${escapeHTML(saved.text)}</div>
+      <div class="lt-meta">${when} · 只存在这台设备的浏览器里，没有上传</div>
+      <div class="lt-act">
+        <button class="ghost" onclick="editLetter()">重写</button>
+        <button class="ghost" onclick="deleteLetter()">删掉</button>
+      </div>`;
+  } else {
+    box.innerHTML = `
+      <div class="lt-lb">给三个月后的自己留一句</div>
+      <p class="lt-desc">不用写给谁看，也不用写得漂亮。换台设备就看不到了，但三个月后你回到这个页面，它还在。</p>
+      <textarea id="letterInput" maxlength="60" placeholder="比如：不管有没有做成，先别骂自己。"></textarea>
+      <div class="lt-act">
+        <button class="btn" onclick="saveLetter()">存下来</button>
+        <span class="lt-note">只存在你自己的浏览器里，不上传，随时可删</span>
+      </div>`;
+  }
+}
+
+function saveLetter(){
+  const el = document.getElementById('letterInput');
+  const text = (el && el.value || '').trim();
+  if(!text){
+    if(el){ el.style.borderColor = '#C0392B'; el.focus(); }
+    return;
+  }
+  try{
+    localStorage.setItem(LETTER_KEY, JSON.stringify({text: text.slice(0, 60), at: new Date().toISOString()}));
+  }catch(e){}
+  editingLetter = false;
+  renderLetter();
+  renderCoverLetter();
+}
+
+function editLetter(){
+  editingLetter = true;
+  renderLetter();
+  const el = document.getElementById('letterInput');
+  const saved = readLetter();
+  if(el){
+    if(saved) el.value = saved.text;
+    el.focus();
+  }
+}
+
+function deleteLetter(){
+  try{ localStorage.removeItem(LETTER_KEY); }catch(e){}
+  editingLetter = false;
+  renderLetter();
+  renderCoverLetter();
+}
+
+function renderCoverLetter(){
+  const box = document.getElementById('coverLetter');
+  if(!box) return;
+  const s = readLetter();
+  if(!s || !s.text){ box.style.display = 'none'; box.innerHTML = ''; return; }
+  const n = daysSince(s.at);
+  const when = n === null ? '' : (n === 0 ? '今天写的' : '写了 ' + n + ' 天');
+  box.style.display = '';
+  box.innerHTML = `
+    <div class="cl-lb">上次你给自己留了一句</div>
+    <div class="cl-tx">「${escapeHTML(s.text)}」</div>
+    <div class="cl-meta">${when}</div>`;
+}
+
 function cardHTML(c, idx, top){
   const fs = [
     ['理由', c.reason], ['方案', c.plan], ['准备', c.prep], ['渠道', c.channel],
@@ -1142,7 +1338,7 @@ function generate(){
     '<div class="loading"><span class="pulse"></span>正在识别你的迷茫类型…</div>';
   document.getElementById('cards').innerHTML = '';
 
-  const steps = ['正在识别你的迷茫类型…','正在排除不成立的路…','正在按你的约束排序…'];
+  const steps = ['正在读你填的这些条件…','正在把走不通的路划掉…','正在排一个你能动起来的顺序…'];
   let i = 0;
   const timer = setInterval(()=>{
     i++;
@@ -1179,6 +1375,7 @@ function generate(){
 
     const note = extraNote(answers);
     document.getElementById('summaryBox').innerHTML = `
+      ${empathyHTML(answers)}
       <div class="diag fade">
         <div class="dtag">你的迷茫属于</div>
         <div class="dname">${d.name}</div>
@@ -1189,6 +1386,7 @@ function generate(){
 
     document.getElementById('cards').innerHTML =
       list.map((x,i)=>cardHTML(x.c, i, i===0)).join('');
+    renderLetter();
   }, 1650);
 }
 
@@ -1492,6 +1690,8 @@ function showResult(){
 
 renderQ();
 showPanel('goal');
+renderLetter();
+renderCoverLetter();
 
 // 赛事速查：与诊断结果共用同一份 MAJORS 数据
 document.getElementById('eventList').innerHTML = Object.values(MAJORS).map(m=>`

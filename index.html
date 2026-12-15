@@ -94,6 +94,40 @@
     background:var(--card);color:var(--muted);cursor:pointer;transition:.18s;}
   .stab:hover{border-color:var(--accent);color:var(--ink);}
   .stab.on{background:var(--accent);color:#fff;border-color:var(--accent);}
+
+  /* 岗位速查 · 按城市 */
+  .job-tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--card);
+    border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin-bottom:14px;}
+  .job-tools label{font-size:13px;color:var(--muted);}
+  .job-tools select{font-family:inherit;font-size:15px;color:var(--ink);background:var(--bg);
+    border:1px solid var(--line);border-radius:9px;padding:9px 12px;cursor:pointer;}
+  .jstamp{font-size:11.5px;color:#9A948B;margin-left:auto;font-variant-numeric:tabular-nums;}
+  .bench{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px;}
+  .bench .b{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 16px 14px;}
+  .bench .b .bl{font-size:11.5px;color:var(--muted);margin-bottom:6px;}
+  .bench .b .bv{font-size:21px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.3;}
+  .bench .b .bv small{font-size:12px;font-weight:400;color:var(--muted);}
+  .bench .b .bs{font-size:10.5px;color:#9A948B;margin-top:5px;line-height:1.5;}
+  .jlink{background:var(--accent-soft);border:1px solid #C7E9DC;border-radius:12px;
+    padding:13px 16px;margin-bottom:20px;font-size:13px;line-height:1.7;color:#0B5744;}
+  .jlink b{font-weight:600;}
+  .jgroup{margin-top:24px;}
+  .jgroup h3{font-size:14px;font-weight:600;margin-bottom:11px;display:flex;align-items:center;gap:8px;}
+  .jgroup h3 span{font-size:11px;color:var(--muted);font-weight:400;}
+  .job{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);
+    border-radius:12px;padding:15px 16px;margin-bottom:9px;}
+  .job.hot{border-left:3px solid var(--accent);}
+  .job .jmain{flex:1;min-width:0;}
+  .job .jn{font-size:15px;font-weight:600;line-height:1.5;}
+  .job .jmeta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;}
+  .job .jmeta span{font-size:11px;color:var(--muted);border:1px solid var(--line);
+    border-radius:5px;padding:2px 7px;}
+  .job .jwhy{font-size:12.5px;color:#0B5744;line-height:1.65;margin-top:8px;}
+  .job .jpay{flex:none;text-align:right;min-width:104px;}
+  .job .jpay .pv{font-size:15px;font-weight:600;color:var(--accent);
+    font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .job .jpay .pu{font-size:10.5px;color:#9A948B;margin-top:3px;line-height:1.5;}
+  .job .jm{font-size:10.5px;color:#9A948B;margin-top:6px;line-height:1.5;}
   .card h3{font-size:17.5px;font-weight:600;line-height:1.45;}
   .card .one{font-size:13.5px;color:var(--muted);margin-top:6px;}
   .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px;}
@@ -341,6 +375,10 @@
     .f .k{color:#9A948B;}
     .q .opt{padding:10px 15px;font-size:13.5px;}
     .mjr{margin:12px 16px 0;}
+    .bench{grid-template-columns:1fr;}
+    .job{flex-direction:column;gap:8px;}
+    .job .jpay{text-align:left;min-width:0;}
+    .jstamp{margin-left:0;width:100%;}
   }
 </style>
 </head>
@@ -355,6 +393,10 @@
       <button class="snav on" data-view="goal" onclick="showPanel('goal')">
         <div class="n">短期目标</div>
         <div class="d">这四周做什么</div>
+      </button>
+      <button class="snav" data-view="jobs" onclick="showPanel('jobs')">
+        <div class="n">岗位速查</div>
+        <div class="d">这座城市在招什么</div>
       </button>
       <button class="snav" data-view="assess" onclick="showPanel('assess')">
         <div class="n">深度测评</div>
@@ -458,7 +500,8 @@
           <div class="stepnav">
             <button class="ghost" onclick="qIndex=0;renderQ();goalStep(1)">改答案</button>
             <div class="spacer"></div>
-            <button class="btn" id="eventEntry" onclick="showPanel('events')" style="display:none;">看对口赛事</button>
+            <button class="btn" id="jobEntry" onclick="showPanel('jobs')">看这座城市的岗位</button>
+            <button class="ghost" id="eventEntry" onclick="showPanel('events')" style="display:none;">看对口赛事</button>
           </div>
         </div>
 
@@ -481,7 +524,35 @@
       </div>
     </section>
 
-    <!-- ═══ 板块三 · 深度测评 ═══ -->
+    <!-- ═══ 板块三 · 岗位速查 ═══ -->
+    <section class="panel" data-view="jobs">
+      <div class="inner">
+        <div class="panel-head">
+          <div class="eyebrow">岗位速查 · 按城市</div>
+          <h2>你在的城市，正在招什么</h2>
+          <p class="sub" style="margin-top:8px;">先选城市或地区，看这座城市的招聘价位与常见岗位。做过短期诊断的话，会按你的处境和阶段把更该先看的排到前面。数据是公开报告快照，标了来源和日期。</p>
+        </div>
+
+        <div class="job-tools">
+          <label for="citySel">城市 / 地区</label>
+          <select id="citySel" onchange="renderJobs()"></select>
+          <span class="jstamp" id="jStamp"></span>
+        </div>
+
+        <div class="bench" id="jobBench"></div>
+        <div class="jlink" id="jobLink"></div>
+        <div id="jobList"></div>
+
+        <p class="tip" id="jobTip"></p>
+        <div class="stepnav">
+          <button class="ghost" onclick="showPanel('goal')">回到短期目标</button>
+          <div class="spacer"></div>
+          <button class="btn" onclick="qIndex=0;renderQ();goalStep(1);showPanel('goal')">做诊断，让推荐更准</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ 板块四 · 深度测评 ═══ -->
     <section class="panel" data-view="assess">
       <div class="inner">
         <div id="testPick">
@@ -1370,6 +1441,8 @@ function showPanel(name){
   });
   // 从别的板块切进测评时回到「选量表」；答题途中误点同一项不会清空进度
   if(name === 'assess' && changed) exitTest();
+  // 岗位速查：每次进入都按当前诊断/城市重排，让诊断结果和岗位联动
+  if(name === 'jobs') renderJobs();
   window.scrollTo({top:0, behavior:'smooth'});
 }
 
@@ -2055,6 +2128,154 @@ document.getElementById('eventList').innerHTML = Object.values(MAJORS).map(m=>`
       </div>`).join('')}
     <div class="mnote">${m.tip}</div>
   </details>`).join('');
+
+/* ---------- 岗位速查：公开招聘数据快照（城市 × 岗位） ----------
+   来源：智联招聘 2026Q1 招聘薪酬报告 / 2026 届应届生就业蓝皮书、
+   58 同城 2026 二季度人才流动数据 + 在招岗位（抓取 2026-12-09）、
+   人社部 2026Q3 市场招聘薪酬大数据。招聘开价 ≠ 到手工资。 */
+const DATA_DATE = '2026-12-16';
+const CITY = {
+  bj:   {n:'北京',       k:1.000, avg:12518, fresh:7576, med:6909, as:'智联2026Q1 · 应届蓝皮书 · 统计局中位数'},
+  sh:   {n:'上海',       k:1.012, avg:13492, fresh:7681, med:6378, as:'智联2026Q1 · 应届蓝皮书 · 统计局中位数'},
+  sz:   {n:'深圳',       k:0.988, avg:10860, fresh:7568, med:5199, as:'智联2026Q1 · 应届蓝皮书 · 统计局中位数'},
+  gz:   {n:'广州',       k:0.947, avg:10420, fresh:6845, med:4800, as:'智联2026Q1 · 应届蓝皮书 · 中位数不足5000'},
+  hz:   {n:'杭州',       k:0.928, avg:10165, fresh:8247, med:5500, as:'智联2026Q1 · 应届蓝皮书 · 统计局中位数'},
+  nj:   {n:'南京',       k:0.906, avg:9624,  fresh:7234, med:null, as:'智联2026Q1 · 应届蓝皮书'},
+  cd:   {n:'成都',       k:0.851, avg:9180,  fresh:7812, med:null, as:'智联2026Q1 · 应届蓝皮书'},
+  wh:   {n:'武汉',       k:0.842, avg:8950,  fresh:7456, med:null, as:'智联2026Q1 · 应届蓝皮书'},
+  xa:   {n:'西安',       k:0.812, avg:8800,  fresh:6987, med:4800, as:'智联2026Q1 · 应届蓝皮书 · 报道中位数'},
+  cq:   {n:'重庆',       k:0.847, avg:null,  fresh:7238, med:null, as:'智联薪酬系数 · 应届蓝皮书新一线'},
+  cs:   {n:'长沙',       k:0.819, avg:null,  fresh:6428, med:null, as:'智联薪酬系数 · 应届蓝皮书二线'},
+  other:{n:'其他 / 三四线城市', k:0.65, avg:null, fresh:5281, med:null, as:'应届蓝皮书三四线口径'}
+};
+const JOB_KIND = {cash:'变现快', stable:'稳定', skill:'技能', tech:'技术', entry:'入门', care:'照护'};
+const JOBS = [
+  // 低门槛 · 上手快（58同城在招岗位 2026-12-09）
+  {n:'保安 / 门岗', pay:[4000,6000], kind:'stable', entry:'学历不限', fit:['shift','midlife','senior'], state:['working','unemployed','caregive'], fast:1, src:'58同城在招岗位（北京/杭州）', date:'2026-12-09'},
+  {n:'保洁 / 家庭清洁', pay:[3500,6000], kind:'stable', entry:'学历不限', fit:['midlife','senior'], state:['unemployed','caregive','freelance'], fast:1, src:'58同城在招岗位（杭州/北京）', date:'2026-12-09'},
+  {n:'外卖骑手 / 送餐', pay:[7000,14000], kind:'cash', entry:'学历不限', fit:['early','shift','midlife'], state:['unemployed','freelance'], fast:1, minAge:1, src:'58同城在招岗位（北京/杭州）', date:'2026-12-09'},
+  {n:'网约车 / 专车司机', pay:[8000,15000], kind:'cash', entry:'需驾照', fit:['shift','midlife','senior'], state:['unemployed','freelance'], fast:1, minAge:1, src:'58同城在招岗位（北京/杭州）', date:'2026-12-09'},
+  {n:'快递 / 配送', pay:[7000,11000], kind:'cash', entry:'学历不限', fit:['early','shift','midlife'], state:['unemployed','freelance'], fast:1, minAge:1, src:'58同城在招岗位（余杭/北京）', date:'2026-12-09'},
+  {n:'服务员 / 收银', pay:[4000,8000], kind:'cash', entry:'学历不限', fit:['teen','campus','early','senior'], state:['unemployed','working'], fast:1, src:'58同城在招岗位（北京/杭州）', date:'2026-12-09'},
+  {n:'仓库分拣 / 打包', pay:[5000,8000], kind:'cash', entry:'学历不限', fit:['early','shift','midlife','senior'], state:['unemployed'], fast:1, src:'58同城在招岗位（北京/杭州）', date:'2026-12-09'},
+  // 技能 · 需手艺或证书
+  {n:'育婴师 / 月嫂 / 早教', pay:[8000,18000], kind:'care', entry:'需培训/证书', fit:['midlife','senior'], state:['caregive','unemployed','freelance'], fast:1, src:'58同城在招岗位（北京）', date:'2026-12-09'},
+  {n:'电工 / 设备维修', pay:[6000,10000], kind:'skill', entry:'需技能/证书', fit:['shift','midlife','senior'], state:['working','unemployed'], src:'人社部Q3典型岗位 · 电气/设备维护', date:'2026-11-06'},
+  {n:'焊工 / 机修', pay:[6000,11000], kind:'skill', entry:'需技能', fit:['shift','midlife'], state:['working','unemployed'], src:'人社部Q3典型岗位 · 机械维修/保养', date:'2026-11-06'},
+  {n:'美容 / 美发', pay:[4000,10000], kind:'skill', entry:'学徒可', fit:['campus','early','midlife'], state:['freelance','unemployed'], src:'58同城在招岗位（北京/杭州）', date:'2026-12-09'},
+  {n:'厨师 / 后厨', pay:[5000,9000], kind:'skill', entry:'经验不限', fit:['early','shift','midlife','senior'], state:['working','unemployed'], src:'58同城在招岗位（北京/杭州）', date:'2026-12-09'},
+  {n:'房产经纪', pay:[7000,14000], kind:'cash', entry:'学历不限', fit:['shift','midlife'], state:['freelance','unemployed'], src:'58同城在招岗位（杭州/北京）', date:'2026-12-09'},
+  // 白领 · 应届可入
+  {n:'销售专员', pay:[5000,11000], kind:'cash', entry:'学历不限', fit:['campus','early','shift','midlife'], state:['working','unemployed'], src:'58同城在招岗位（北京）', date:'2026-12-09'},
+  {n:'行政 / 人事助理', pay:[5000,8000], kind:'stable', entry:'大专起', fit:['campus','early'], state:['working'], src:'招聘平台常见岗位区间', date:'2026-12'},
+  {n:'客服 / 运营助理', pay:[5000,8000], kind:'entry', entry:'学历不限', fit:['teen','campus','early'], state:['working','unemployed'], src:'招聘平台常见岗位区间', date:'2026-12'},
+  {n:'会计 / 财务', pay:[6000,9000], kind:'stable', entry:'需证书', fit:['campus','early','shift'], state:['working'], src:'招聘平台常见岗位区间', date:'2026-12'},
+  // 技术 · 区域薪酬（人社部 2026Q3，京津冀/长三角/珠三角）
+  {n:'Java 开发工程师', pay:[12000,20000], kind:'tech', entry:'本科起', fit:['campus','early','shift'], state:['working','between'], tech:1, src:'人社部Q3数字热门岗位', date:'2026-11-06'},
+  {n:'前端开发工程师', pay:[9000,16000], kind:'tech', entry:'本科起', fit:['campus','early','shift'], state:['working','between'], tech:1, src:'人社部Q3数字热门岗位', date:'2026-11-06'},
+  {n:'算法工程师', pay:[15000,23000], kind:'tech', entry:'硕博为主', fit:['campus','early'], state:['working','between'], tech:1, src:'人社部Q3数字热门岗位', date:'2026-11-06'},
+  {n:'产品经理', pay:[12000,17000], kind:'tech', entry:'本科起', fit:['campus','early','shift'], state:['working','between'], tech:1, src:'人社部Q3数字热门岗位', date:'2026-11-06'},
+  {n:'嵌入式软件工程师', pay:[12000,17000], kind:'tech', entry:'本科起', fit:['campus','early','shift'], state:['working','between'], tech:1, src:'人社部Q3数字热门岗位', date:'2026-11-06'},
+  {n:'新媒体 / 短视频运营', pay:[7000,10000], kind:'entry', entry:'学历不限', fit:['campus','early','shift'], state:['working','unemployed','freelance'], tech:1, src:'人社部Q3数字热门岗位', date:'2026-11-06'},
+  {n:'电商运营', pay:[7000,10000], kind:'entry', entry:'学历不限', fit:['campus','early','shift'], state:['working','unemployed','freelance'], tech:1, src:'人社部Q3数字热门岗位', date:'2026-11-06'},
+  {n:'运维 / 测试工程师', pay:[7000,11000], kind:'tech', entry:'大专起', fit:['campus','early','shift'], state:['working','between'], tech:1, src:'人社部Q3数字热门岗位', date:'2026-11-06'}
+];
+
+const STAGE_LABEL = {teen:'中学生',campus_early:'大一大二',campus_late:'大三大四',early:'毕业1–3年',shift:'工作3年以上',midlife:'35–50岁',senior:'50岁以上'};
+const STATE_LABEL = {working:'在职',unemployed:'失业/待业',between:'想换没动',freelance:'自由职业',caregive:'照顾家庭'};
+const MONEY_LABEL = {need_money:'下月要见钱',support:'有1–2年缓冲',free:'暂无经济压力'};
+function fmt(n){ return (Math.round(n/100)*100).toLocaleString('zh-CN'); }
+
+function jobScore(j, a){
+  let s = 0, why = '';
+  // 问卷的 campus_early/campus_late 统一归到岗位库里的 'campus' 标签
+  const stageKey = (a.q1==='campus_early' || a.q1==='campus_late') ? 'campus' : a.q1;
+  const stageOK = a.q1 && (j.fit.includes(stageKey) || j.fit.includes(a.q1));
+  const stateOK = a.q8 && j.state && j.state.includes(a.q8);
+  if(stageOK){ s += 5; why = '和你的阶段「' + (STAGE_LABEL[a.q1]||'') + '」对得上'; }
+  if(stateOK){ s += 4; if(!why) why = '适合你「' + (STATE_LABEL[a.q8]||'') + '」的状态'; }
+  if(j.fast && (a.q2==='need_money' || a.q8==='unemployed')){
+    s += 5; why = '你说下月要见钱，这类上手最快';
+  }
+  if(a.q4==='none' && (j.entry==='学历不限' || j.entry==='学徒可')){
+    s += 3; if(!why) why = '你说还在起步，这类不挑经验';
+  }
+  if(a.q4==='skill' && (j.kind==='skill' || j.kind==='tech')){
+    s += 3; if(!why) why = '你手上有技能，这类用得上';
+  }
+  if(a.q3==='lt10' && j.fast){ s += 2; }
+  if(j.tech && (a.q5==='cant_do' || a.q4==='grade')){ s += 1; }
+  return {s, why};
+}
+
+function renderJobs(){
+  const sel = document.getElementById('citySel');
+  if(!sel.options.length){
+    sel.innerHTML = Object.keys(CITY).map(k=>`<option value="${k}">${CITY[k].n}</option>`).join('');
+    sel.value = 'bj';
+  }
+  const key = sel.value, c = CITY[key];
+  document.getElementById('jStamp').textContent = '快照 ' + DATA_DATE + ' · 各条日期见卡片';
+
+  const cell = (label, val, unit, sub) => `
+    <div class="b">
+      <div class="bl">${label}</div>
+      <div class="bv">${val==null ? '—' : '¥'+val.toLocaleString('zh-CN')}${val==null?'':' <small>'+unit+'</small>'}</div>
+      <div class="bs">${sub}</div>
+    </div>`;
+  document.getElementById('jobBench').innerHTML =
+    cell('平均招聘月薪', c.avg, '/月', c.as) +
+    cell('应届生起薪', c.fresh, '/月', '2026届蓝皮书 · 本科/一线口径因城而异') +
+    cell('在职薪资中位数', c.med, '/月', c.med==null ? '该城未公布可靠中位数' : '统计局口径 · 多数人真实到手');
+
+  const a = answers;
+  const hasDiag = !!a.q1;
+  let link = '';
+  if(hasDiag){
+    link = `按你在短期目标里填的 <b>「${STAGE_LABEL[a.q1]||''}」·「${STATE_LABEL[a.q8]||'在职'}」·「${MONEY_LABEL[a.q2]||''}」</b>，已把更该先看的排到前面，理由写在卡片里。`;
+    if(a.q1==='teen') link += '<br>中学生以学业为主，下面已滤掉需要成年或驾照的岗位，剩下的只适合寒暑假短期体验。';
+  }else{
+    link = '还没做过短期诊断。先做 3 分钟诊断，我会按你的阶段、状态和手上的东西重排这份名单；现在先看这座城市的整体行情。';
+  }
+  document.getElementById('jobLink').innerHTML = link;
+
+  const ranked = JOBS
+    .filter(j => !(a.q1==='teen' && j.minAge))
+    .map(j => {
+      const {s, why} = jobScore(j, a);
+      const sal = [Math.round(j.pay[0]*c.k/100)*100, Math.round(j.pay[1]*c.k/100)*100];
+      return {j, s, why, sal};
+    })
+    .sort((x,y)=> (y.s-x.s) || ((y.j.fast||0)-(x.j.fast||0)) || (y.sal[0]-x.sal[0]));
+
+  const card = (x, hot) => `
+    <div class="job ${hot?'hot':''}">
+      <div class="jmain">
+        <div class="jn">${x.j.n}</div>
+        <div class="jmeta">
+          <span class="tbadge t-${x.j.kind}">${JOB_KIND[x.j.kind]}</span>
+          <span>${x.j.entry}</span>
+          ${x.j.fast?'<span>上手快</span>':''}
+        </div>
+        ${x.why?`<div class="jwhy">↳ ${x.why}</div>`:''}
+        <div class="jm">来源：${x.j.src} · ${x.j.date}</div>
+      </div>
+      <div class="jpay">
+        <div class="pv">¥${fmt(x.sal[0])}–${fmt(x.sal[1])}</div>
+        <div class="pu">招聘开价 / 月<br>非到手工资</div>
+      </div>
+    </div>`;
+
+  const top = ranked.slice(0,5), rest = ranked.slice(5,13);
+  document.getElementById('jobList').innerHTML =
+    `<div class="jgroup"><h3>${hasDiag?'先看这些':'这座城市常见的岗位'} <span>${hasDiag?'按你的处境排的':'按招聘价从高到低'}</span></h3>${top.map(x=>card(x,true)).join('')}</div>` +
+    (rest.length?`<div class="jgroup"><h3>其他在招方向 <span>换换思路也别漏</span></h3>${rest.map(x=>card(x,false)).join('')}</div>`:'');
+
+  document.getElementById('jobTip').innerHTML =
+    `数据为公开招聘报告与在招岗位的快照，不是承诺：薪资多为招聘方开价（税前，常含绩效/提成），实发通常更低；岗位是否仍有效、是否包吃住、要不要证书，以平台实时页面为准。<br>` +
+    `来源：智联招聘《2026年一季度中国企业招聘薪酬报告》《2026届应届生就业蓝皮书》、58同城 2026 二季度人才流动数据与在招岗位（抓取 2026-12-09）、人社部《2026年第三季度市场招聘薪酬大数据》。<br>` +
+    `本页不收简历、不导流到任何机构；岗位只是选项，选择权在你。`;
+}
 
 const SAMPLES = {
   campus:  {pool:'campus',  id:'tutor'},

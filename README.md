@@ -15,6 +15,23 @@
 
 窄屏（≤880px）时左栏自动收成顶部横向标签条，逻辑不变。
 
+## 网址直达（深链）
+
+每个页面状态都能写进网址，复制给客户，对方打开就停在同一个位置——不用一步步点。网址用 hash，本地文件和线上都能用。
+
+| 网址 | 打开后 |
+|---|---|
+| `…/#jobs` | 岗位速查首页 |
+| `…/#jobs/city=sh` | 岗位速查 · 上海 |
+| `…/#jobs/city=sh/stage=midlife/status=unemployed/money=need_money` | 上海 + 35–50 岁 + 失业 + 下月见钱的岗位排序 |
+| `…/#goal/stage=campus_early/status=working/money=free/time=gt20/asset=grade/lost=cant_do/horizon=1y` | 直接生成这份诊断的路线结果 |
+| `…/#assess` / `…/#about` | 深度测评 / 方法与说明 |
+
+- 页面里的「复制此页链接」（岗位板块工具条）和「复制结果链接」（诊断结果页）一键复制当前完整网址。
+- 切换板块、选城市、答题、生成结果时，网址自动同步；浏览器前进/后退也能还原状态。
+- 参数别名：`stage`=阶段(q1)、`status`=状态(q8)、`money`=经济(q2)、`time`=时间(q3)、`asset`=手上有什么(q4)、`lost`=迷茫类型(q5)、`horizon`=回报周期(q6)、`major`=专业(q7)。非法值会被忽略、回落到默认，不会出错。
+- 实现：`parseHash()` / `buildHash()` / `syncHash()` / `applyHash()` 四个函数，复制按钮走 `copyLink()`（clipboard API，失败回退 execCommand）。
+
 在线试用：https://xndycBelle.github.io/next-step-paths/
 
 ---
@@ -164,6 +181,7 @@ python -m http.server 8000
 | `CITY` | 岗位速查的城市表：薪资系数 `k` + 平均招聘月薪 / 应届起薪 / 在职中位数 + 来源 |
 | `JOBS` | 岗位池 25 条：`fit`（适配阶段）、`state`（适配状态）、`fast`、`kind`、`entry`、薪资区间、来源日期 |
 | `jobScore(a)` / `renderJobs()` | 诊断 → 岗位联动打分与渲染；`campus_early/campus_late` 归入 `campus` 标签 |
+| `HASH_KEYS` / `parseHash` / `buildHash` / `syncHash` / `applyHash` | URL 深链：参数别名、解析、生成、同步、恢复；`copyLink` 负责复制 |
 | `showPanel(name)` | 切板块。显示对应 `.panel`、高亮左栏 `.snav`；`events` 无独立导航，高亮回落到 `goal`；进入 `jobs` 时重排岗位 |
 | `goalStep(n)` | 短期目标板块内的三个分步：0 封面、1 诊断、2 结果 |
 | `weights()` | 硬约束 → 各维度权重，含科创类的加分与压制规则 |

@@ -102,6 +102,7 @@
   .job-tools select{font-family:inherit;font-size:15px;color:var(--ink);background:var(--bg);
     border:1px solid var(--line);border-radius:9px;padding:9px 12px;cursor:pointer;}
   .jstamp{font-size:11.5px;color:#9A948B;margin-left:auto;font-variant-numeric:tabular-nums;}
+  .job-tools .copybtn{font-size:12.5px;padding:8px 13px;white-space:nowrap;}
   .bench{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px;}
   .bench .b{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 16px 14px;}
   .bench .b .bl{font-size:11.5px;color:var(--muted);margin-bottom:6px;}
@@ -499,6 +500,7 @@
 
           <div class="stepnav">
             <button class="ghost" onclick="qIndex=0;renderQ();goalStep(1)">改答案</button>
+            <button class="ghost" onclick="copyLink(this)">复制结果链接</button>
             <div class="spacer"></div>
             <button class="btn" id="jobEntry" onclick="showPanel('jobs')">看这座城市的岗位</button>
             <button class="ghost" id="eventEntry" onclick="showPanel('events')" style="display:none;">看对口赛事</button>
@@ -537,6 +539,7 @@
           <label for="citySel">城市 / 地区</label>
           <select id="citySel" onchange="renderJobs()"></select>
           <span class="jstamp" id="jStamp"></span>
+          <button class="ghost copybtn" onclick="copyLink(this)">复制此页链接</button>
         </div>
 
         <div class="bench" id="jobBench"></div>
@@ -1424,6 +1427,104 @@ const DIAG = {
 
 const answers = {};
 
+/* ---------- URL 深链：网址直接定位板块 / 城市 / 诊断处境 ----------
+   格式 #jobs/city=sh/stage=midlife/status=unfiltered/money=need_money
+   复制给客户，对方打开就停在同一个板块、同一座城市、同一套处境。 */
+const HASH_KEYS = {
+  stage:'q1', status:'q8', money:'q2', time:'q3',
+  asset:'q4', lost:'q5', horizon:'q6', major:'q7'
+};
+const VALID_PANELS = ['goal','jobs','assess','about','events'];
+
+function keyValues(qid){
+  const q = QUESTIONS.find(x=>x.id===qid);
+  return q ? q.o.map(o=>o.v) : [];
+}
+
+function parseHash(){
+  let raw = '';
+  try { raw = decodeURIComponent(location.hash.replace(/^#\/?/, '')); }
+  catch(e){ raw = location.hash.replace(/^#\/?/, ''); }
+  const parts = raw.split('/').filter(Boolean);
+  const view = parts.shift() || 'goal';
+  const params = {};
+  parts.forEach(p=>{
+    const i = p.indexOf('=');
+    if(i > 0) params[p.slice(0,i)] = p.slice(i+1);
+  });
+  return {view, params};
+}
+
+function buildHash(){
+  const parts = [VALID_PANELS.includes(curPanel) ? curPanel : 'goal'];
+  if(curPanel === 'jobs'){
+    const sel = document.getElementById('citySel');
+    if(sel && sel.value && CITY[sel.value]) parts.push('city='+sel.value);
+  }
+  Object.keys(HASH_KEYS).forEach(k=>{
+    const qid = HASH_KEYS[k];
+    const v = answers[qid];
+    if(v && keyValues(qid).includes(v)) parts.push(k+'='+v);
+  });
+  return '#' + parts.join('/');
+}
+
+function syncHash(){
+  const h = buildHash();
+  if(location.hash !== h) history.replaceState(null,'',location.pathname+location.search+h);
+}
+
+function applyHash(){
+  const {view, params} = parseHash();
+  // 恢复诊断答案（只接受合法值，忽略乱填的）
+  Object.keys(params).forEach(k=>{
+    const qid = HASH_KEYS[k];
+    if(!qid) return;
+    const v = params[k];
+    if(keyValues(qid).includes(v)) answers[qid] = v;
+  });
+  const panel = VALID_PANELS.includes(view) ? view : 'goal';
+  showPanel(panel);
+  if(panel === 'jobs'){
+    const sel = document.getElementById('citySel');
+    if(sel){
+      if(params.city && CITY[params.city]) sel.value = params.city;
+      renderJobs();
+    }
+  }else if(panel === 'goal' && answers.q1 && answers.q5){
+    // 链接里带了完整诊断 → 停在结果页，客户点开就看到为他排好的路线
+    generate();
+  }
+}
+
+function copyLink(btn){
+  syncHash();
+  const url = location.href;
+  const done = ok=>{
+    const old = btn.textContent;
+    btn.textContent = ok ? '已复制 ✓' : '复制失败，请手动复制地址栏';
+    setTimeout(()=>{ btn.textContent = old; }, 2000);
+  };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(url).then(()=>done(true)).catch(()=>fallbackCopy(url, done));
+  }else{
+    fallbackCopy(url, done);
+  }
+}
+
+function fallbackCopy(text, done){
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try{ ok = document.execCommand('copy'); }catch(e){}
+  document.body.removeChild(ta);
+  done(ok);
+}
+
 /* ---------- 左栏切换板块，短期目标内部再分步 ---------- */
 let curPanel = 'goal';
 let curGoalStep = 0;
@@ -1443,6 +1544,7 @@ function showPanel(name){
   if(name === 'assess' && changed) exitTest();
   // 岗位速查：每次进入都按当前诊断/城市重排，让诊断结果和岗位联动
   if(name === 'jobs') renderJobs();
+  syncHash();
   window.scrollTo({top:0, behavior:'smooth'});
 }
 
@@ -1492,6 +1594,7 @@ function pick(el){
   answers[q] = v;
   // 改成非在校生，第 7 题作废
   if(q === 'q1' && v.indexOf('campus') !== 0) delete answers.q7;
+  syncHash();
 
   el.parentNode.querySelectorAll('.opt').forEach(b=>b.classList.remove('on'));
   el.classList.add('on');
@@ -1810,6 +1913,7 @@ function generate(){
     const ee = document.getElementById('eventEntry');
     if(ee) ee.style.display = (setOf(answers)==='campus' && answers.q7) ? '' : 'none';
     renderLetter();
+    syncHash(); // 把答案写进网址，客户复制结果链接即可复现这份路线
   }, 1650);
 }
 
@@ -2111,11 +2215,6 @@ function showResult(){
   box.scrollIntoView({behavior:'smooth'});
 }
 
-renderQ();
-showPanel('goal');
-renderLetter();
-renderCoverLetter();
-
 // 赛事速查：与诊断结果共用同一份 MAJORS 数据
 document.getElementById('eventList').innerHTML = Object.values(MAJORS).map(m=>`
   <details>
@@ -2215,6 +2314,7 @@ function renderJobs(){
     sel.value = 'bj';
   }
   const key = sel.value, c = CITY[key];
+  syncHash();
   document.getElementById('jStamp').textContent = '快照 ' + DATA_DATE + ' · 各条日期见卡片';
 
   const cell = (label, val, unit, sub) => `
@@ -2292,6 +2392,14 @@ function showSample(key){
   document.querySelectorAll('.stab').forEach(b=>b.classList.toggle('on', b.dataset.s===key));
 }
 showSample('campus');
+
+/* ---------- 初始化：先渲染，再按网址深链定位 ---------- */
+renderQ();
+renderLetter();
+renderCoverLetter();
+// 深链：按网址里的 hash 决定打开哪个板块、哪座城市、哪套处境
+applyHash();
+window.addEventListener('hashchange', ()=>{ applyHash(); });
 </script>
 </body>
 </html>

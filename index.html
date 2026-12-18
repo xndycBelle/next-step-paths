@@ -112,12 +112,23 @@
   .jlink{background:var(--accent-soft);border:1px solid #C7E9DC;border-radius:12px;
     padding:13px 16px;margin-bottom:20px;font-size:13px;line-height:1.7;color:#0B5744;}
   .jlink b{font-weight:600;}
-  .teen-notice{background:var(--card);border:1px solid var(--line);border-radius:14px;
-    padding:26px 28px;margin-top:8px;}
-  .teen-notice .tn-t{font-size:18px;font-weight:600;color:var(--ink);margin-bottom:10px;}
-  .teen-notice p{font-size:13.5px;line-height:1.85;color:var(--muted);margin:0 0 13px;}
-  .teen-notice p b{color:var(--ink);font-weight:600;}
-  .teen-notice .btn{margin-top:6px;}
+  .study-view{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:24px 26px;margin-bottom:22px;}
+  .study-view h2{font-size:20px;margin:2px 0 8px;}
+  .study-view .sv-lead{font-size:13.5px;line-height:1.8;color:var(--muted);margin:0 0 18px;}
+  .study-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;}
+  .study-dir{border:1px solid var(--line);border-radius:11px;padding:14px 15px;background:var(--bg);}
+  .study-dir .sd-h{display:flex;align-items:center;gap:9px;}
+  .study-dir .sd-k{flex:none;width:26px;height:26px;border-radius:8px;background:var(--accent-soft);
+    color:#0B5744;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;}
+  .study-dir .sd-n{font-size:14.5px;font-weight:600;}
+  .study-dir .sd-d{font-size:12px;color:var(--muted);margin-top:2px;}
+  .study-dir .sd-line{font-size:12.5px;line-height:1.7;color:var(--ink);margin-top:10px;
+    padding-top:9px;border-top:1px solid var(--line);}
+  .study-dir .sd-line b{color:var(--accent);font-weight:600;}
+  .study-cta{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+  .study-cta span{font-size:13px;color:var(--muted);flex:1;min-width:200px;line-height:1.6;}
   .jgroup{margin-top:24px;}
   .jgroup h3{font-size:14px;font-weight:600;margin-bottom:11px;display:flex;align-items:center;gap:8px;}
   .jgroup h3 span{font-size:11px;color:var(--muted);font-weight:400;}
@@ -383,6 +394,8 @@
     .q .opt{padding:10px 15px;font-size:13.5px;}
     .mjr{margin:12px 16px 0;}
     .bench{grid-template-columns:1fr;}
+    .study-grid{grid-template-columns:1fr;}
+    .study-view{padding:20px 18px;}
     .job{flex-direction:column;gap:8px;}
     .job .jpay{text-align:left;min-width:0;}
     .jstamp{margin-left:0;width:100%;}
@@ -548,16 +561,20 @@
           <button class="ghost copybtn" onclick="copyLink(this)">复制此页链接</button>
         </div>
 
+        <div class="study-view" id="studyView" style="display:none;">
+          <div class="eyebrow">学生看这里 · 先养兴趣，再谈去处</div>
+          <h2>不急着看薪资，先看你能往哪长</h2>
+          <p class="sv-lead" id="studyLead"></p>
+          <div class="study-grid" id="studyGrid"></div>
+          <div class="study-cta">
+            <span id="studyCtaText"></span>
+            <button class="btn" onclick="showPanel('assess')">去做兴趣测评 →</button>
+          </div>
+        </div>
+
         <div class="bench" id="jobBench"></div>
         <div class="jlink" id="jobLink"></div>
         <div id="jobList"></div>
-
-        <div class="teen-notice" id="jobTeen" style="display:none;">
-          <div class="tn-t">这一块暂时不用看你。</div>
-          <p>岗位速查是给 <b>要找工作、或准备换工作的人</b> 用的：按城市看招聘价位、哪些岗位在招。你现在是中学生，离这一步还隔着中考/高考和几年时间，现在看「这座城市在招什么」对你没有意义，只会徒增焦虑。</p>
-          <p>你真正该看的在 <b>「短期目标」</b> 里——先把升学路径看清、补上最拖后腿那一科、用一场竞赛摸清自己的位置。那些是当下能动手、也真正有用的事。</p>
-          <button class="btn" onclick="showPanel('goal')">回到短期目标 →</button>
-        </div>
 
         <p class="tip" id="jobTip"></p>
         <div class="stepnav" id="jobStepnav">
@@ -2263,6 +2280,46 @@ const CITY = {
   cs:   {n:'长沙',       k:0.819, avg:null,  fresh:6428, med:null, as:'智联薪酬系数 · 应届蓝皮书二线'},
   other:{n:'其他 / 三四线城市', k:0.65, avg:null, fresh:5281, med:null, as:'应届蓝皮书三四线口径'}
 };
+// 学生成长视角：六类兴趣方向，给学生看「往哪长 / 学什么 / 现在练什么」，不谈薪资
+// 框架沿用 RIASEC 六型，与深度测评同源；内容换成中学阶段用得上的说法
+const STUDY_DIRS = [
+  {k:'R', n:'动手实务', d:'喜欢摆弄工具、做看得见的东西',
+   study:'物理、通用技术、信息科技是主战场；多进机器人 / 航模 / 电子社团',
+   now:'这学期亲手做出一件能用的东西（修好一件家电、搭一个模型都算）'},
+  {k:'I', n:'探究分析', d:'爱问为什么，喜欢把问题想明白',
+   study:'数学、物理、生物是底盘；信息学奥赛、科创、实验课值得投入',
+   now:'挑一个生活现象，查资料写一份 500 字的「为什么会这样」'},
+  {k:'A', n:'创意表达', d:'爱写爱画爱拍，想表达自己的东西',
+   study:'语文、英语、美术是入口；写作、剪辑、设计工具先上手一样',
+   now:'做一份能拿得出手的作品：一篇文章 / 一条视频 / 一张海报'},
+  {k:'S', n:'助人沟通', d:'愿意听人说话，帮别人理清问题',
+   study:'语文、英语、心理类内容有用；辩论、志愿服务、班干部都是练习场',
+   now:'给同学讲一道他不会的题，讲到他真听懂为止'},
+  {k:'E', n:'组织带队', d:'想说服人、带队伍、争第一',
+   study:'语文、政治、历史打底；学生会、社团负责人、辩论赛最练人',
+   now:'牵头做成一件小事：一次活动、一次义卖、一次班级倡议'},
+  {k:'C', n:'秩序细致', d:'喜欢有条理，按规矩把事做稳',
+   study:'数学、英语、信息技术是抓手；表格工具、错题归类很实用',
+   now:'把一学期的错题按类型整理成一张表，找出重复错的点'}
+];
+function renderStudy(studentStage){
+  const lead = document.getElementById('studyLead');
+  const grid = document.getElementById('studyGrid');
+  const cta = document.getElementById('studyCtaText');
+  const teen = studentStage === 'teen';
+  lead.innerHTML = '这个板块本来是给要找工作的人查城市行情的，<b>你现在不需要它</b>。' +
+    (teen ? '但它反过来能帮你一件事：从这些真实岗位倒推出，现在该往哪个方向养兴趣、学习该往哪侧重。' :
+           '不过临近就业，你既能看下面的岗位，也可以先用这六类方向确认自己适合往哪走。') +
+    '下面六类方向来自职业兴趣研究，<b>不是让你现在选职业</b>，是帮你找到值得先投入的兴趣。';
+  grid.innerHTML = STUDY_DIRS.map(d=>`
+    <div class="study-dir">
+      <div class="sd-h"><span class="sd-k">${d.k}</span><span class="sd-n">${d.n}</span></div>
+      <div class="sd-d">${d.d}</div>
+      <div class="sd-line"><b>学习侧重</b>：${d.study}</div>
+      <div class="sd-line"><b>现在能练</b>：${d.now}</div>
+    </div>`).join('');
+  cta.innerHTML = '想知道自己偏哪一类？做一次 24 题的职业兴趣测评，会按你的答案排出前三类方向，并给具体的技能建议。';
+}
 const JOB_KIND = {cash:'变现快', stable:'稳定', skill:'技能', tech:'技术', entry:'入门', care:'照护'};
 const JOBS = [
   // 低门槛 · 上手快（58同城在招岗位 2026-12-09）
@@ -2332,16 +2389,22 @@ function renderJobs(){
   const key = sel.value, c = CITY[key];
   syncHash();
 
-  // 中学生没有就业需求：不摆城市薪资和岗位，只给一段说明。避免把半个求职者摆到他们面前。
-  const isTeen = answers.q1 === 'teen';
+  // 学生：给「成长视角」——养兴趣、定学习侧重、现在能练什么，不摆招聘开价。
+  // 中学生离就业远，隐藏整个岗位区；大学生临近就业，成长视角 + 岗位区都给。
+  const q1 = answers.q1;
+  const isTeen = q1 === 'teen';
+  const isCampus = q1 === 'campus_early' || q1 === 'campus_late';
+  const isStudent = isTeen || isCampus;
   const $ = id => document.getElementById(id);
+  $('studyView').style.display = isStudent ? '' : 'none';
+  if(isStudent) renderStudy(q1);
+  // 中学生不摆城市/薪资/岗位；大学生和在职者照常
   $('jobHead').style.display = isTeen ? 'none' : '';
   $('jobTools').style.display = isTeen ? 'none' : '';
   $('jobBench').style.display = isTeen ? 'none' : '';
   $('jobLink').style.display = isTeen ? 'none' : '';
   $('jobList').style.display = isTeen ? 'none' : '';
   $('jobTip').style.display = isTeen ? 'none' : '';
-  $('jobTeen').style.display = isTeen ? '' : 'none';
   $('jobRediag').style.display = isTeen ? 'none' : '';
   if(isTeen) return;
 

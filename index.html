@@ -112,6 +112,12 @@
   .jlink{background:var(--accent-soft);border:1px solid #C7E9DC;border-radius:12px;
     padding:13px 16px;margin-bottom:20px;font-size:13px;line-height:1.7;color:#0B5744;}
   .jlink b{font-weight:600;}
+  .teen-notice{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:26px 28px;margin-top:8px;}
+  .teen-notice .tn-t{font-size:18px;font-weight:600;color:var(--ink);margin-bottom:10px;}
+  .teen-notice p{font-size:13.5px;line-height:1.85;color:var(--muted);margin:0 0 13px;}
+  .teen-notice p b{color:var(--ink);font-weight:600;}
+  .teen-notice .btn{margin-top:6px;}
   .jgroup{margin-top:24px;}
   .jgroup h3{font-size:14px;font-weight:600;margin-bottom:11px;display:flex;align-items:center;gap:8px;}
   .jgroup h3 span{font-size:11px;color:var(--muted);font-weight:400;}
@@ -529,13 +535,13 @@
     <!-- ═══ 板块三 · 岗位速查 ═══ -->
     <section class="panel" data-view="jobs">
       <div class="inner">
-        <div class="panel-head">
-          <div class="eyebrow">岗位速查 · 按城市</div>
-          <h2>你在的城市，正在招什么</h2>
-          <p class="sub" style="margin-top:8px;">先选城市或地区，看这座城市的招聘价位与常见岗位。做过短期诊断的话，会按你的处境和阶段把更该先看的排到前面。数据是公开报告快照，标了来源和日期。</p>
+        <div class="panel-head" id="jobHead">
+          <div class="eyebrow" id="jobEyebrow">岗位速查 · 按城市</div>
+          <h2 id="jobTitle">你在的城市，正在招什么</h2>
+          <p class="sub" style="margin-top:8px;" id="jobSub">先选城市或地区，看这座城市的招聘价位与常见岗位。做过短期诊断的话，会按你的处境和阶段把更该先看的排到前面。数据是公开报告快照，标了来源和日期。</p>
         </div>
 
-        <div class="job-tools">
+        <div class="job-tools" id="jobTools">
           <label for="citySel">城市 / 地区</label>
           <select id="citySel" onchange="renderJobs()"></select>
           <span class="jstamp" id="jStamp"></span>
@@ -546,11 +552,18 @@
         <div class="jlink" id="jobLink"></div>
         <div id="jobList"></div>
 
+        <div class="teen-notice" id="jobTeen" style="display:none;">
+          <div class="tn-t">这一块暂时不用看你。</div>
+          <p>岗位速查是给 <b>要找工作、或准备换工作的人</b> 用的：按城市看招聘价位、哪些岗位在招。你现在是中学生，离这一步还隔着中考/高考和几年时间，现在看「这座城市在招什么」对你没有意义，只会徒增焦虑。</p>
+          <p>你真正该看的在 <b>「短期目标」</b> 里——先把升学路径看清、补上最拖后腿那一科、用一场竞赛摸清自己的位置。那些是当下能动手、也真正有用的事。</p>
+          <button class="btn" onclick="showPanel('goal')">回到短期目标 →</button>
+        </div>
+
         <p class="tip" id="jobTip"></p>
-        <div class="stepnav">
+        <div class="stepnav" id="jobStepnav">
           <button class="ghost" onclick="showPanel('goal')">回到短期目标</button>
           <div class="spacer"></div>
-          <button class="btn" onclick="qIndex=0;renderQ();goalStep(1);showPanel('goal')">做诊断，让推荐更准</button>
+          <button class="btn" id="jobRediag" onclick="qIndex=0;renderQ();goalStep(1);showPanel('goal')">做诊断，让推荐更准</button>
         </div>
       </div>
     </section>
@@ -1909,6 +1922,9 @@ function generate(){
 
     document.getElementById('cards').innerHTML =
       list.map((x,i)=>cardHTML(x.c, i, i===0)).join('');
+    // 岗位入口：中学生没有就业需求，不给他们看「去查岗位」
+    const je = document.getElementById('jobEntry');
+    if(je) je.style.display = (answers.q1 === 'teen') ? 'none' : '';
     // 赛事速查只在填了专业的在校生结果里露出入口，其他阶段不出现
     const ee = document.getElementById('eventEntry');
     if(ee) ee.style.display = (setOf(answers)==='campus' && answers.q7) ? '' : 'none';
@@ -2255,7 +2271,7 @@ const JOBS = [
   {n:'外卖骑手 / 送餐', pay:[7000,14000], kind:'cash', entry:'学历不限', fit:['early','shift','midlife'], state:['unemployed','freelance'], fast:1, minAge:1, src:'58同城在招岗位（北京/杭州）', date:'2026-12-09'},
   {n:'网约车 / 专车司机', pay:[8000,15000], kind:'cash', entry:'需驾照', fit:['shift','midlife','senior'], state:['unemployed','freelance'], fast:1, minAge:1, src:'58同城在招岗位（北京/杭州）', date:'2026-12-09'},
   {n:'快递 / 配送', pay:[7000,11000], kind:'cash', entry:'学历不限', fit:['early','shift','midlife'], state:['unemployed','freelance'], fast:1, minAge:1, src:'58同城在招岗位（余杭/北京）', date:'2026-12-09'},
-  {n:'服务员 / 收银', pay:[4000,8000], kind:'cash', entry:'学历不限', fit:['teen','campus','early','senior'], state:['unemployed','working'], fast:1, src:'58同城在招岗位（北京/杭州）', date:'2026-12-09'},
+  {n:'服务员 / 收银', pay:[4000,8000], kind:'cash', entry:'学历不限', fit:['campus','early','senior'], state:['unemployed','working'], fast:1, src:'58同城在招岗位（北京/杭州）', date:'2026-12-09'},
   {n:'仓库分拣 / 打包', pay:[5000,8000], kind:'cash', entry:'学历不限', fit:['early','shift','midlife','senior'], state:['unemployed'], fast:1, src:'58同城在招岗位（北京/杭州）', date:'2026-12-09'},
   // 技能 · 需手艺或证书
   {n:'育婴师 / 月嫂 / 早教', pay:[8000,18000], kind:'care', entry:'需培训/证书', fit:['midlife','senior'], state:['caregive','unemployed','freelance'], fast:1, src:'58同城在招岗位（北京）', date:'2026-12-09'},
@@ -2267,7 +2283,7 @@ const JOBS = [
   // 白领 · 应届可入
   {n:'销售专员', pay:[5000,11000], kind:'cash', entry:'学历不限', fit:['campus','early','shift','midlife'], state:['working','unemployed'], src:'58同城在招岗位（北京）', date:'2026-12-09'},
   {n:'行政 / 人事助理', pay:[5000,8000], kind:'stable', entry:'大专起', fit:['campus','early'], state:['working'], src:'招聘平台常见岗位区间', date:'2026-12'},
-  {n:'客服 / 运营助理', pay:[5000,8000], kind:'entry', entry:'学历不限', fit:['teen','campus','early'], state:['working','unemployed'], src:'招聘平台常见岗位区间', date:'2026-12'},
+  {n:'客服 / 运营助理', pay:[5000,8000], kind:'entry', entry:'学历不限', fit:['campus','early'], state:['working','unemployed'], src:'招聘平台常见岗位区间', date:'2026-12'},
   {n:'会计 / 财务', pay:[6000,9000], kind:'stable', entry:'需证书', fit:['campus','early','shift'], state:['working'], src:'招聘平台常见岗位区间', date:'2026-12'},
   // 技术 · 区域薪酬（人社部 2026Q3，京津冀/长三角/珠三角）
   {n:'Java 开发工程师', pay:[12000,20000], kind:'tech', entry:'本科起', fit:['campus','early','shift'], state:['working','between'], tech:1, src:'人社部Q3数字热门岗位', date:'2026-11-06'},
@@ -2315,6 +2331,20 @@ function renderJobs(){
   }
   const key = sel.value, c = CITY[key];
   syncHash();
+
+  // 中学生没有就业需求：不摆城市薪资和岗位，只给一段说明。避免把半个求职者摆到他们面前。
+  const isTeen = answers.q1 === 'teen';
+  const $ = id => document.getElementById(id);
+  $('jobHead').style.display = isTeen ? 'none' : '';
+  $('jobTools').style.display = isTeen ? 'none' : '';
+  $('jobBench').style.display = isTeen ? 'none' : '';
+  $('jobLink').style.display = isTeen ? 'none' : '';
+  $('jobList').style.display = isTeen ? 'none' : '';
+  $('jobTip').style.display = isTeen ? 'none' : '';
+  $('jobTeen').style.display = isTeen ? '' : 'none';
+  $('jobRediag').style.display = isTeen ? 'none' : '';
+  if(isTeen) return;
+
   document.getElementById('jStamp').textContent = '快照 ' + DATA_DATE + ' · 各条日期见卡片';
 
   const cell = (label, val, unit, sub) => `
@@ -2333,7 +2363,6 @@ function renderJobs(){
   let link = '';
   if(hasDiag){
     link = `按你在短期目标里填的 <b>「${STAGE_LABEL[a.q1]||''}」·「${STATE_LABEL[a.q8]||'在职'}」·「${MONEY_LABEL[a.q2]||''}」</b>，已把更该先看的排到前面，理由写在卡片里。`;
-    if(a.q1==='teen') link += '<br>中学生以学业为主，下面已滤掉需要成年或驾照的岗位，剩下的只适合寒暑假短期体验。';
   }else{
     link = '还没做过短期诊断。先做 3 分钟诊断，我会按你的阶段、状态和手上的东西重排这份名单；现在先看这座城市的整体行情。';
   }

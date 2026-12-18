@@ -471,7 +471,7 @@
         <div class="pstep" data-pstep="1">
           <div class="eyebrow">诊断</div>
           <h2>先看清你卡在哪一层</h2>
-          <p class="sub" style="margin-top:8px;">按真实情况填，没有标准答案。第 5 题最关键——它决定给你哪一类的建议。</p>
+          <p class="sub" style="margin-top:8px;">按真实情况填，没有标准答案。问法会按你选的阶段自动调整——其中「现在最卡的是哪一步」那题最关键，它决定给你哪一类的建议。</p>
 
           <div class="qbar">
             <div class="qtext" id="qprog">第 1 题</div>
@@ -774,6 +774,101 @@ const QUESTIONS = [
     {v:'other', t:'还没定 / 其他'}
   ]}
 ];
+
+// 同一道题，不同年龄段换一种问法。答案的 value 一律不变，所以路线/权重/深链逻辑不动。
+// 分组：中学生 / 大学生 / 职场（毕业1-3年+工作3年以上）/ 35-50 / 50+
+const STAGE_GROUP = {
+  teen:'teen', campus_early:'campus', campus_late:'campus',
+  early:'work', shift:'work', midlife:'midlife', senior:'senior'
+};
+// t=题干, qn=小注(可选), o=按答案值替换选项措辞
+const COPY = {
+  teen:{
+    q8:{t:'你现在主要在忙什么？', qn:'学生不用管「在职 / 失业」，按你眼下的状态选', o:{
+      working:'在上学', unemployed:'暂时休学 / 没在上学', between:'在上学，但在想以后的事',
+      freelance:'一边上学一边做点自己的事', caregive:'家里有事，学业受影响'}},
+    q2:{t:'家里在钱这件事上，是什么情况？', o:{
+      need_money:'家里最近紧，我不能乱花钱', support:'家里能供我 1–2 年不愁钱',
+      free:'钱上不用我操心'}},
+    q3:{t:'除了上课和作业，每周能自己安排多少时间？', o:{
+      lt10:'不到 10 小时，作业就占满了', mid:'10–20 小时', gt20:'20 小时以上'}},
+    q4:{t:'你手上现在有什么？', o:{
+      skill:'一项拿得出手的技能（乐器 / 编程 / 运动都算）',
+      exp:'一次比赛、项目或社团经历', grade:'主要是成绩单', none:'好像都还没有'}},
+    q5:{t:'现在最让你卡住的是哪一件？', o:{
+      no_options:'根本不知道以后能干什么', too_many:'想做的不少，不知道先抓哪个',
+      cant_do:'想做，但成绩 / 条件够不着', no_energy:'提不起劲，什么都不想动'}},
+    q6:{t:'一件事你愿意做多久，才看它有没有用？', o:{
+      '1m':'一两个月就要看到变化', '3_6m':'一个学期左右', '1y':'一年以上，慢慢来'}}
+  },
+  campus:{
+    q2:{t:'家里能支持你到什么程度？', o:{
+      need_money:'我得尽快自己挣钱，家里撑不住了', support:'家里能供我 1–2 年，之后靠自己',
+      free:'家里暂时不需要我操心钱'}},
+    q3:{t:'一周里能自己支配多少时间？', o:{
+      lt10:'不到 10 小时，课和作业排满了', mid:'10–20 小时', gt20:'20 小时以上'}},
+    q4:{t:'到目前为止，你手里有什么？', o:{
+      skill:'一项能拿出手的技能', exp:'一段实习 / 项目 / 竞赛经历',
+      grade:'主要就是成绩单', none:'都还在起步'}},
+    q5:{o:{
+      no_options:'不知道毕业后有哪些路能走', too_many:'考研、就业、考公，挑花眼了',
+      cant_do:'知道想干什么，但够不着', no_energy:'想动，但一直动不起来'}},
+    q6:{t:'能接受多久没有回报？', o:{
+      '1m':'1 个月内要见效', '3_6m':'3–6 个月', '1y':'愿意押一年以上'}}
+  },
+  work:{
+    q2:{t:'经济上，你能撑多久？', o:{
+      need_money:'下个月就要见到钱', support:'还能扛 1–2 年不挣钱', free:'暂无经济压力'}},
+    q3:{t:'每周能自己支配多少时间？', o:{
+      lt10:'不到 10 小时，下班就累了', mid:'10–20 小时', gt20:'20 小时以上'}},
+    q4:{t:'到现在为止，你积累了什么？', o:{
+      skill:'一项能直接用的职业技能', exp:'几段正经的工作 / 项目经历',
+      grade:'主要是一纸学历', none:'还在起步，没什么积累'}},
+    q5:{t:'现在最卡的是哪一步？', o:{
+      no_options:'不知道自己还能往哪走', too_many:'机会不少，但挑花眼',
+      cant_do:'知道该怎么做，就是做不到', no_energy:'太累了，什么都不想动'}},
+    q6:{t:'换条路，能接受多久没有回报？', o:{
+      '1m':'1 个月内要见效', '3_6m':'3–6 个月', '1y':'愿意押一年以上'}}
+  },
+  midlife:{
+    q2:{t:'家里的固定开销，能覆盖多久？', o:{
+      need_money:'房贷 / 孩子 / 父母都等着，这个月就得有进账',
+      support:'积蓄够撑 1–2 年，但不能一直坐吃山空',
+      free:'日常开销能覆盖，不急着马上变现'}},
+    q3:{t:'除掉上班和家里的事，每周还剩多少自己的时间？', o:{
+      lt10:'不到 10 小时，基本被填满', mid:'10–20 小时，得挤', gt20:'20 小时以上'}},
+    q4:{t:'这些年攒下来的，哪样最拿得出手？', o:{
+      skill:'一门能直接接活的手艺', exp:'多年行业经验和人脉',
+      grade:'一份稳定的履历', none:'一切得从头再来'}},
+    q5:{t:'现在最让你为难的是？', o:{
+      no_options:'到了这个年纪，不知道还能往哪走', too_many:'想换的很多，但不敢赌',
+      cant_do:'知道该变，可就是动不了', no_energy:'撑太久了，实在没力气'}},
+    q6:{t:'换条路，你能扛多久不见回头钱？', o:{
+      '1m':'一个月内必须见钱', '3_6m':'半年内能接受', '1y':'有一两年缓冲才敢动'}}
+  },
+  senior:{
+    q2:{t:'这份收入对你意味着什么？', o:{
+      need_money:'还得再挣几年，补贴家用 / 养老', support:'生活有保障，不着急挣钱',
+      free:'钱不是第一位的，图个充实'}},
+    q3:{t:'每周愿意拿出多少时间做点新的事？', o:{
+      lt10:'不到 10 小时，别太累', mid:'10–20 小时', gt20:'20 小时以上，时间有的是'}},
+    q4:{t:'你手上最拿得出手的是什么？', o:{
+      skill:'一门做了很多年的手艺', exp:'一辈子的经验和熟人',
+      grade:'一份完整的履历', none:'好像没什么拿得出手的'}},
+    q5:{t:'现在最让你犹豫的是什么？', o:{
+      no_options:'不知道这个年纪还能做点什么', too_many:'想做的不少，怕做不动',
+      cant_do:'心里有想法，身体或条件跟不上', no_energy:'就想稳着，不想再折腾'}},
+    q6:{t:'做一件新事，你愿意花多久看结果？', o:{
+      '1m':'一两个月就够了', '3_6m':'半年慢慢试', '1y':'一年以上也没关系'}}
+  }
+};
+// 失业 / 待业叠加层：无论哪个年龄段，钱和时间都按「先活下来」的语境问
+const UNEMP_COPY = {
+  q2:{t:'手上的钱大概还能撑多久？', qn:'这一题决定先帮你解决现金，还是先解决方向', o:{
+    need_money:'撑不到下个月了', support:'还能扛 1–2 年', free:'经济上不慌，主要卡在别的'}},
+  q3:{t:'这段时间，每周能腾出多少精力找方向？', o:{
+    lt10:'不到 10 小时，光应付日常就够累', mid:'10–20 小时', gt20:'20 小时以上'}}
+};
 
 const TYPE_LABEL = {
   cash:'变现', skill:'能力', info:'信息',
@@ -1596,11 +1691,25 @@ function visibleQs(){
   return QUESTIONS.filter(q => q.only !== 'campus' || campus);
 }
 
+// 按当前阶段（+失业状态）取这道题的问法；返回的 value 与原表一一对应
+function qCopy(q){
+  const base = COPY[STAGE_GROUP[answers.q1] || 'work'] || {};
+  const grp = (answers.q8 === 'unemployed' && UNEMP_COPY[q.id]) ? UNEMP_COPY : base;
+  const c = grp[q.id];
+  if(!c) return q;
+  return {
+    id:q.id,
+    t: c.t || q.t,
+    qn: c.qn !== undefined ? c.qn : q.qn,
+    o: q.o.map(o => ({v:o.v, t:(c.o && c.o[o.v]) || o.t}))
+  };
+}
+
 function renderQ(){
   const qs = visibleQs();
   if(qIndex > qs.length - 1) qIndex = qs.length - 1;
   if(qIndex < 0) qIndex = 0;
-  const q = qs[qIndex];
+  const q = qCopy(qs[qIndex]);
 
   document.getElementById('qlist').innerHTML = `
     <div class="q on fade" data-id="${q.id}">

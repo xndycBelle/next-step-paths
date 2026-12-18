@@ -781,6 +781,8 @@ const STAGE_GROUP = {
   teen:'teen', campus_early:'campus', campus_late:'campus',
   early:'work', shift:'work', midlife:'midlife', senior:'senior'
 };
+// 学生（中学生 / 大学生）没有「在职 / 失业」这回事，状态题与失业逻辑都要绕开
+function isStudentStage(q1){ return q1 === 'teen' || q1 === 'campus_early' || q1 === 'campus_late'; }
 // t=题干, qn=小注(可选), o=按答案值替换选项措辞
 const COPY = {
   teen:{
@@ -802,6 +804,10 @@ const COPY = {
       '1m':'一两个月就要看到变化', '3_6m':'一个学期左右', '1y':'一年以上，慢慢来'}}
   },
   campus:{
+    q8:{t:'你现在主要在忙什么？', qn:'学生按眼下的状态选，不涉及职场身份', o:{
+      working:'安心在上学，还没想那么远', unemployed:'暂时休学 / 学业中断过',
+      between:'在上学，但已经在想毕业后去哪', freelance:'一边上学一边实习 / 接单',
+      caregive:'家里有事，学业受影响'}},
     q2:{t:'家里能支持你到什么程度？', o:{
       need_money:'我得尽快自己挣钱，家里撑不住了', support:'家里能供我 1–2 年，之后靠自己',
       free:'家里暂时不需要我操心钱'}},
@@ -1694,7 +1700,8 @@ function visibleQs(){
 // 按当前阶段（+失业状态）取这道题的问法；返回的 value 与原表一一对应
 function qCopy(q){
   const base = COPY[STAGE_GROUP[answers.q1] || 'work'] || {};
-  const grp = (answers.q8 === 'unemployed' && UNEMP_COPY[q.id]) ? UNEMP_COPY : base;
+  // 学生选「暂时休学」不等于失业，不用失业语境改写问法
+  const grp = (!isStudentStage(answers.q1) && answers.q8 === 'unemployed' && UNEMP_COPY[q.id]) ? UNEMP_COPY : base;
   const c = grp[q.id];
   if(!c) return q;
   return {
@@ -1762,10 +1769,10 @@ function weights(a){
   if(a.q6==='1m'){ w.cash+=2; w.time+=2; }
   if(a.q6==='1y'){ w.growth+=1; }
 
-  // 失业 / 待业：优先现金与稳定，压掉长期投入
-  if(a.q8 === 'unemployed'){ w.cash+=3; w.stability+=3; w.growth-=1; }
-  // 照顾家庭准备回归：稳定优先，时间成本高
-  if(a.q8 === 'caregive'){ w.stability+=2; w.time+=1; }
+  // 失业 / 待业：优先现金与稳定，压掉长期投入（学生选「休学」不算失业）
+  if(!isStudentStage(a.q1) && a.q8 === 'unemployed'){ w.cash+=3; w.stability+=3; w.growth-=1; }
+  // 照顾家庭准备回归：稳定优先，时间成本高（学生是「家里有事影响学业」，语义不同）
+  if(!isStudentStage(a.q1) && a.q8 === 'caregive'){ w.stability+=2; w.time+=1; }
   // 中年 / 临近退休：风险厌恶，稳定权重更高
   if(a.q1 === 'midlife'){ w.stability+=2; w.risk+=1; }
   if(a.q1 === 'senior'){ w.stability+=3; w.cash+=1; w.growth-=1; }
@@ -1784,8 +1791,8 @@ function weights(a){
 }
 
 function setOf(a){
-  // 失业 / 待业优先：无论哪个年龄，先给能活下来的那一组
-  if(a.q8 === 'unemployed') return 'jobless';
+  // 失业 / 待业优先：只适用于真的离开职场的人；学生休学走学生路线
+  if(!isStudentStage(a.q1) && a.q8 === 'unemployed') return 'jobless';
   if(a.q1 === 'teen') return 'teen';
   if(a.q1 === 'midlife') return 'midlife';
   if(a.q1 === 'senior') return 'senior';
@@ -1795,7 +1802,7 @@ function setOf(a){
 }
 
 function extraNote(a){
-  if(a.q8==='unemployed') return '另外，你填的是失业 / 待业状态，所以「先拿到钱」和「先领到该领的」会排在找方向之前——这不是短视，是给你争取时间。';
+  if(!isStudentStage(a.q1) && a.q8==='unemployed') return '另外，你填的是失业 / 待业状态，所以「先拿到钱」和「先领到该领的」会排在找方向之前——这不是短视，是给你争取时间。';
   if(a.q1==='senior') return '另外，50 岁以上这个阶段，稳定和不透支身体比上限更重要，风险高的路会被排到后面。';
   if(a.q1==='teen') return '另外，中学生阶段不给你变现类路线——先积累和看清地图，比急着挣钱划算得多。';
   if(a.q2==='need_money') return '另外，「下个月就要见到钱」这个硬约束会直接筛掉长周期的选项，不管它多有价值。';
@@ -1824,7 +1831,11 @@ function majorBlock(m){
 function empathyHTML(a){
   const ls = [];
 
-  if(a.q8==='unemployed')
+  if(isStudentStage(a.q1) && a.q8==='unemployed')
+    ls.push('你填的是「学业中断过」。停一段时间不是污点，只是节奏被打乱了。下面按你现在能用的时间和手里的东西给建议，不拿职场那套要求你。');
+  else if(isStudentStage(a.q1) && a.q8==='caregive')
+    ls.push('家里有事、学业受影响，这不是你不够努力。下面避开需要全天投入的路，先给你能稳住节奏的做法。');
+  else if(a.q8==='unemployed')
     ls.push('你写的是「失业 / 待业中」。先说一句：这不是你能力出了问题，是岗位和你暂时没对上。这份方案会先帮你把生活稳住，再谈方向——顺序反了，什么都做不动。');
   else if(a.q8==='caregive')
     ls.push('你正在照顾家庭，准备回去工作。这段空档不是空白，只是账本上没写工资。下面的路线会避开需要全天投入的事，先帮你把回去的路铺好。');
@@ -2464,6 +2475,14 @@ const JOBS = [
 
 const STAGE_LABEL = {teen:'中学生',campus_early:'大一大二',campus_late:'大三大四',early:'毕业1–3年',shift:'工作3年以上',midlife:'35–50岁',senior:'50岁以上'};
 const STATE_LABEL = {working:'在职',unemployed:'失业/待业',between:'想换没动',freelance:'自由职业',caregive:'照顾家庭'};
+// 学生沿用同一套答案值，但对外显示必须是学生语境，不能冒出「在职 / 失业」
+function stateLabel(a){
+  if(isStudentStage(a.q1)){
+    return ({working:'在上学', unemployed:'学业中断过', between:'在上学，想着毕业后',
+             freelance:'边上学边实习', caregive:'家里有事'})[a.q8] || '在上学';
+  }
+  return STATE_LABEL[a.q8] || '在职';
+}
 const MONEY_LABEL = {need_money:'下月要见钱',support:'有1–2年缓冲',free:'暂无经济压力'};
 function fmt(n){ return (Math.round(n/100)*100).toLocaleString('zh-CN'); }
 
@@ -2474,7 +2493,7 @@ function jobScore(j, a){
   const stageOK = a.q1 && (j.fit.includes(stageKey) || j.fit.includes(a.q1));
   const stateOK = a.q8 && j.state && j.state.includes(a.q8);
   if(stageOK){ s += 5; why = '和你的阶段「' + (STAGE_LABEL[a.q1]||'') + '」对得上'; }
-  if(stateOK){ s += 4; if(!why) why = '适合你「' + (STATE_LABEL[a.q8]||'') + '」的状态'; }
+  if(stateOK){ s += 4; if(!why) why = '适合你「' + stateLabel(a) + '」的状态'; }
   if(j.fast && (a.q2==='need_money' || a.q8==='unemployed')){
     s += 5; why = '你说下月要见钱，这类上手最快';
   }
@@ -2534,7 +2553,7 @@ function renderJobs(){
   const hasDiag = !!a.q1;
   let link = '';
   if(hasDiag){
-    link = `按你在短期目标里填的 <b>「${STAGE_LABEL[a.q1]||''}」·「${STATE_LABEL[a.q8]||'在职'}」·「${MONEY_LABEL[a.q2]||''}」</b>，已把更该先看的排到前面，理由写在卡片里。`;
+    link = `按你在短期目标里填的 <b>「${STAGE_LABEL[a.q1]||''}」·「${stateLabel(a)}」·「${MONEY_LABEL[a.q2]||''}」</b>，已把更该先看的排到前面，理由写在卡片里。`;
   }else{
     link = '还没做过短期诊断。先做 3 分钟诊断，我会按你的阶段、状态和手上的东西重排这份名单；现在先看这座城市的整体行情。';
   }
